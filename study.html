@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مذاكرة الفاينل</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="tabs" id="tabs" role="tablist" aria-label="الأقسام">
+  <button data-tab="r" role="tab">قبل الشرح</button>
+  <button data-tab="c" role="tab">السؤال والحل</button>
+  <button data-tab="l" role="tab">الشرح والملاحظات</button>
+</div>
+
+<main class="app" id="app">
+  <aside class="panel side" id="pR" data-p="r" aria-label="قبل الشرح والقوانين"></aside>
+  <section class="panel center" id="pC" data-p="c" aria-label="السؤال والحل">
+    <div class="center-inner" id="cIn"></div>
+  </section>
+  <aside class="panel side" id="pL" data-p="l" aria-label="الشرح والملاحظات"></aside>
+</main>
+
+<nav class="dock" id="dock" aria-label="أدوات التنقل والتحكم">
+  <div class="grp">
+    <a class="ib" id="bHome" href="index.html" data-tip="كل المواد"></a>
+  </div>
+  <div class="grp">
+    <button class="ib wide" id="bLec" data-tip="اختار المحاضرة"><span class="ico"></span><span id="lecLbl"></span></button>
+    <button class="ib" id="bSearch" data-tip="بحث (/)"></button>
+  </div>
+  <div class="grp">
+    <button class="ib" id="bPrev" data-tip="السابق (→)"></button>
+    <span class="count" id="counter"></span>
+    <button class="ib" id="bNext" data-tip="التالي (←)"></button>
+  </div>
+  <div class="grp">
+    <button class="ib" id="bTest" data-tip="اختبر نفسك (T)"></button>
+    <button class="ib" id="bReveal" data-tip="اكشف الخطوة الجاية (Space)"></button>
+  </div>
+  <div class="grp">
+    <button class="ib" id="bOk" data-tip="فاهمه (M)"></button>
+    <button class="ib" id="bRv" data-tip="محتاج مراجعة (R)"></button>
+    <button class="ib" id="bFilter" data-tip="الترتيب والفلترة"></button>
+  </div>
+  <div class="grp">
+    <button class="ib" id="bExam" data-tip="اعمل امتحان (E)"></button>
+  </div>
+  <div class="grp">
+    <button class="ib" id="bView" data-tip="اظهر أو اخفي الأقسام"></button>
+  </div>
+  <div class="grp">
+    <button class="ib" id="bFm" data-tip="صغّر الخط (-)"></button>
+    <span class="fsz" id="fsIco" aria-hidden="true"></span>
+    <button class="ib" id="bFp" data-tip="كبّر الخط (+)"></button>
+    <button class="ib" id="bDark" data-tip="ليلي أو نهاري"></button>
+    <button class="ib" id="bKeys" data-tip="الاختصارات (?)"></button>
+  </div>
+</nav>
+
+<div class="pop" id="popLec" hidden></div>
+<div class="pop" id="popFilter" hidden></div>
+<div class="pop" id="popKeys" hidden></div>
+<div class="pop" id="popView" hidden></div>
+<div class="pop pop-search" id="popSearch" hidden></div>
+
+<script src="katex/katex.min.js"></script>
+<script src="js/icons.js"></script>
+<script src="data/catalog.js"></script>
+<script src="js/load.js"></script>
+</body>
+</html>

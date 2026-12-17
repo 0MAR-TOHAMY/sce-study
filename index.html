@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مذاكرة — هندسة النظم والحاسبات</title>
+<link rel="stylesheet" href="css/hub.css">
+</head>
+<body>
+<header class="hub-h">
+  <h1 id="hTitle"></h1>
+  <p>اختار السنة، وبعدين المادة من الترم بتاعها.</p>
+</header>
+<nav class="years" id="years" role="tablist" aria-label="السنين"></nav>
+<main class="terms" id="terms"></main>
+
+<script src="js/icons.js"></script>
+<script src="data/catalog.js"></script>
+<script>
+(function () {
+  const C = window.CATALOG, I = window.ICONS;
+  const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const count = (y) => y.terms.reduce((n, t) => n + t.subjects.length, 0);
+  const fmt = (d) => new Date(d + "T00:00:00").toLocaleDateString("ar-EG-u-nu-latn", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  document.getElementById("hTitle").textContent = C.title;
+
+  const fromHash = +((location.hash.match(/^#y(\d)$/) || [])[1]);
+  const latest = [...C.years].reverse().find((y) => count(y)) || C.years[0];
+  let cur = C.years.find((y) => y.n === fromHash) || latest;
+
+  function draw() {
+    document.getElementById("years").innerHTML = C.years.map((y) =>
+      '<button role="tab" aria-selected="' + (y === cur) + '" class="yr' + (y === cur ? " on" : "") + '" data-y="' + y.n + '">' + esc(y.t) +
+      '<span class="n">' + count(y) + "</span></button>").join("");
+    document.getElementById("terms").innerHTML = cur.terms.map((t) => {
+      let h = '<section class="term"><h2>' + esc(t.t) + '<span>' + (t.subjects.length ? t.subjects.length + " مواد" : "") + "</span></h2>";
+      if (!t.subjects.length) return h + '<div class="empty">لسه مفيش مواد هنا.</div></section>';
+      h += '<div class="subs">';
+      t.subjects.forEach((s) => {
+        const tag = s.ready ? "a" : "div";
+        h += "<" + tag + ' class="sub' + (s.ready ? " ready" : "") + '"' + (s.ready ? ' href="study.html?s=' + s.id + '"' : "") + ">" +
+          '<span class="code">' + esc(s.code) + '</span><span class="body"><b>' + esc(s.name) + "</b>" +
+          (s.en ? '<small dir="ltr">' + esc(s.en) + "</small>" : "") +
+          (s.exam ? '<span class="date">' + I.calendar + "الفاينل " + fmt(s.exam) + "</span>" : "") + "</span>" +
+          (s.ready ? '<span class="go">ذاكر' + I.arrowL + "</span>" : '<span class="soon">' + I.soon + "قريبًا</span>") +
+          "</" + tag + ">";
+      });
+      return h + "</div></section>";
+    }).join("");
+  }
+  document.getElementById("years").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-y]");
+    if (!b) return;
+    cur = C.years.find((y) => y.n === +b.dataset.y);
+    history.replaceState(null, "", "#y" + cur.n);
+    draw();
+  });
+  draw();
+})();
+</script>
+</body>
+</html>
