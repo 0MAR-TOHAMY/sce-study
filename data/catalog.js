@@ -14,7 +14,7 @@ window.CATALOG = {
         {
           t: "الترم الأول", subjects: [
             { id: "arch", code: "ARCH", name: "بنية حاسب", en: "Computer Architecture", exam: "2027-01-02", ready: true, files: ["tables", "explain"] },
-            { id: "net", code: "NET", name: "Networks", en: "", exam: "2027-01-04" },
+            { id: "net", code: "NET", name: "شبكات وبرمجياتها", en: "Computer Networks", exam: "2027-01-04", ready: true, files: [] },
             { id: "comp", code: "COMP", name: "Compiler", en: "", exam: "2027-01-06" },
             { id: "sec", code: "SEC", name: "Systems and Information Security", en: "", exam: "2027-01-09" },
             { id: "cad", code: "CAD", name: "تصميم وتصنيع حاسب", en: "", exam: "2027-01-11" }
