@@ -19,7 +19,7 @@ window.SUBJECT={
        "h": "تعريفات لازم تبقى عارفها",
        "list": [
         "الـ <b><bdi dir=\"ltr\"><strong>CAD</strong></bdi></b>: استخدام الكمبيوتر في إنشاء التصميم أو تعديله أو تحليله أو تحسينه. فايدته: إنتاجية أعلى، وجودة أحسن، وتوثيق، وقاعدة بيانات للتصنيع. اسمه في الإلكترونيات <bdi dir=\"ltr\"><strong>EDA</strong></bdi>، وفي الميكانيكا <bdi dir=\"ltr\"><strong>MDA</strong></bdi>.",
-        "الـ <b><bdi dir=\"ltr\">Graph</bdi></b>: رسم الدايرة كـ <bdi dir=\"ltr\">nodes</bdi> متوصلة بـ <bdi dir=\"ltr\">branches</bdi>. أي عنصر (مقاومة أو ملف أو مكثف أو مصدر جهد) = <bdi dir=\"ltr\">branch</bdi>، ومصدر التيار بيتشال <bdi dir=\"ltr\"><code>(open circuit)</code></bdi>.",
+        "الـ <b><bdi dir=\"ltr\">Graph</bdi></b>: رسم الدايرة كـ <bdi dir=\"ltr\">nodes</bdi> متوصلة بـ <bdi dir=\"ltr\">branches</bdi>. أي عنصر (مقاومة أو ملف أو مكثف) = <bdi dir=\"ltr\">branch</bdi>. مصدر الجهد اللي على التوالي مع عنصر بيبقى جزء من فرعه، ومصدر التيار اللي على التوازي مع عنصر بيبقى جزء من فرعه برضه. ومصدر التيار اللي لوحده بيتشال <bdi dir=\"ltr\"><code>(open circuit)</code></bdi>.",
         "الـ <b><bdi dir=\"ltr\">Node</bdi></b>: نقطة مشتركة بين فرعين أو أكتر. والـ <b><bdi dir=\"ltr\">Branch</bdi></b>: خط بين <bdi dir=\"ltr\">node</bdi> و<bdi dir=\"ltr\">node</bdi>.",
         "نوع <b><bdi dir=\"ltr\">Connected</bdi></b>: فيه <bdi dir=\"ltr\">path</bdi> بين أي اتنين <bdi dir=\"ltr\">nodes</bdi>. ونوع <b><bdi dir=\"ltr\">Directed</bdi></b> <bdi dir=\"ltr\"><code>(oriented)</code></bdi>: كل الفروع عليها أسهم.",
         "الـ <b><bdi dir=\"ltr\">Subgraph</bdi></b>: جزء من الـ <bdi dir=\"ltr\">graph</bdi> بشيل <bdi dir=\"ltr\">nodes</bdi> أو <bdi dir=\"ltr\">branches</bdi>، ونوعيه <bdi dir=\"ltr\">Tree</bdi> و<bdi dir=\"ltr\">Co-tree</bdi>.",
@@ -46,26 +46,26 @@ window.SUBJECT={
       },
       {
        "type": "prob",
-       "h": "العدّ ومصفوفة A — فاينل 2025-2026 Q1 [5]",
-       "cnt": "جه مرة: فاينل 2025-2026 Q1",
+       "h": "العدّ ومصفوفة A — بداية فاينل 2025-2026 Q1",
+       "cnt": "العدّ جه في فاينل 2025-2026 Q1، ومصفوفة A تدريب على نفس الفكرة",
        "lvl": 1,
-       "q": "(1) A circuit has a 1 A current source, a 1 V\n    voltage source and 6 resistors. The given tree has 3\n    branches (A, B, E). Find the number of branches,\n    nodes and links of its graph.\n(2) For the graph below (4 nodes, 6 branches), write\n    the complete incidence matrix A, then the reduced\n    matrix A_r with node 4 as reference.\n\na: 1→2   b: 2→3   c: 3→4   d: 1→3   e: 4→1   f: 2→4",
+       "q": "(1) In the network of Figure (1), branches A to F\n    are 1 Ω resistors. A 1 A current source is in\n    parallel with A, and a 1 V source is in series with\n    the resistor of F. Using A, B and E as the tree,\n    find the number of branches, nodes and links.\n(2) For the graph below (4 nodes, 6 branches), write\n    the complete incidence matrix A, then the reduced\n    matrix A_r with node 4 as reference.\n\na: 1→2   b: 2→3   c: 3→4   d: 1→3   e: 4→1   f: 2→4",
        "qfig": "<svg viewBox=\"0 0 400 262\" width=\"100%\" style=\"max-width:380px;display:block;margin:auto;direction:ltr\" role=\"img\" font-family=\"IBM Plex Sans Arabic, sans-serif\"><line x1=\"59.38623068725162\" y1=\"189.61257137277488\" x2=\"190.6137693127484\" y2=\"44.38742862722512\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"127.8,113.9 121.9,127.7 114.6,121.2\" fill=\"currentColor\"/><text x=\"136.871347002543\" y=\"127.72712078543042\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">a</text><line x1=\"209.3862306872516\" y1=\"44.38742862722512\" x2=\"340.6137693127484\" y2=\"189.61257137277488\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"277.8,120.1 264.6,112.8 271.9,106.3\" fill=\"currentColor\"/><text x=\"263.128652997457\" y=\"127.72712078543042\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">b</text><line x1=\"337.1231056468696\" y1=\"194.50585840933104\" x2=\"212.87689435313038\" y2=\"141.49414159066896\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"271.1,166.4 286.2,167.5 282.4,176.4\" fill=\"currentColor\"/><text x=\"281.2790189607645\" y=\"153.2835493107081\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">c</text><line x1=\"64\" y1=\"200\" x2=\"336\" y2=\"200\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"204.2,200.0 189.9,204.9 189.9,195.1\" fill=\"currentColor\"/><text x=\"200\" y=\"216\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">d</text><line x1=\"187.12310564686962\" y1=\"141.49414159066896\" x2=\"62.876894353130396\" y2=\"194.50585840933104\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"121.1,169.6 132.4,159.6 136.2,168.5\" fill=\"currentColor\"/><text x=\"118.72098103923547\" y=\"153.2835493107081\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">e</text><line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"122\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"200.0,89.2 195.1,74.9 204.9,74.9\" fill=\"currentColor\"/><text x=\"214\" y=\"85\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">f</text><circle cx=\"50\" cy=\"200\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"50\" y=\"201\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">1</text><circle cx=\"200\" cy=\"34\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"200\" y=\"35\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">2</text><circle cx=\"350\" cy=\"200\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"350\" y=\"201\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">3</text><circle cx=\"200\" cy=\"136\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"200\" y=\"137\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">4</text></svg>",
        "steps": [
         {
          "d": "عدّ الـ branches",
-         "p": "B = 6 + 1 = 7",
-         "tip": "الـ <bdi dir=\"ltr\"><strong>6</strong></bdi> مقاومات ومصدر الجهد بيتحسبوا <bdi dir=\"ltr\">branches</bdi>. مصدر التيار بيتشال لأنه <bdi dir=\"ltr\">open circuit</bdi>، فمبيتعدش."
+         "p": "A, B, C, D, E, F  →  B = 6",
+         "tip": "الـ <bdi dir=\"ltr\"><strong>1V</strong></bdi> والـ <bdi dir=\"ltr\">1Ω</bdi> اللي على التوالي هما الفرع <bdi dir=\"ltr\"><strong>F</strong></bdi>، فرع واحد. والـ <bdi dir=\"ltr\"><strong>1A</strong></bdi> موازي لـ <bdi dir=\"ltr\"><strong>A</strong></bdi>، فهو جزء من الفرع <bdi dir=\"ltr\"><strong>A</strong></bdi> (الـ <bdi dir=\"ltr\"><strong>J</strong></bdi> بتاعه)، مش فرع لوحده."
         },
         {
          "d": "طلّع عدد الـ nodes من الـ tree",
          "p": "Twigs = N − 1  →  3 = N − 1  →  N = 4",
-         "tip": "الـ <bdi dir=\"ltr\">tree</bdi> فيها <bdi dir=\"ltr\"><strong>3</strong></bdi> فروع، يعني <bdi dir=\"ltr\">3 twigs</bdi>. استخدمنا القانون بالعكس: عرفنا الـ <bdi dir=\"ltr\">twigs</bdi> فطلّعنا <bdi dir=\"ltr\"><strong>N</strong></bdi>."
+         "tip": "الـ <bdi dir=\"ltr\">tree</bdi> فيها <bdi dir=\"ltr\"><strong>3</strong></bdi> فروع <bdi dir=\"ltr\"><code>(A</code></bdi> و<bdi dir=\"ltr\"><strong>B</strong></bdi> و<bdi dir=\"ltr\"><strong>E</strong></bdi>)، وعرفنا الـ <bdi dir=\"ltr\">twigs</bdi> فطلّعنا <bdi dir=\"ltr\"><strong>N</strong></bdi>."
         },
         {
          "d": "احسب الـ links",
-         "p": "Links = 7 − 4 + 1 = 4",
-         "tip": "الـ <bdi dir=\"ltr\">links</bdi> هي اللي بتحدد عدد صفوف مصفوفة الـ <bdi dir=\"ltr\">tie-set</bdi>، يعني الـ <bdi dir=\"ltr\"><strong>B</strong></bdi> هيبقى فيها <bdi dir=\"ltr\"><strong>4</strong></bdi> صفوف."
+         "p": "Links = 6 − 4 + 1 = 3",
+         "tip": "الـ <bdi dir=\"ltr\">links</bdi> هي <bdi dir=\"ltr\"><strong>C</strong></bdi> و<bdi dir=\"ltr\"><strong>D</strong></bdi> و<bdi dir=\"ltr\"><strong>F</strong></bdi>، يعني الـ <bdi dir=\"ltr\">tie-set matrix</bdi> فيها <bdi dir=\"ltr\"><strong>3</strong></bdi> صفوف."
         },
         {
          "d": "اكتب A عمود عمود",
@@ -89,7 +89,8 @@ window.SUBJECT={
        "k": "fix",
        "h": "خد بالك",
        "list": [
-        "مصدر التيار لوحده مبيتعدش <bdi dir=\"ltr\"><code>branch (open circuit)</code></bdi>، ومصدر الجهد بيتعد.",
+        "مصدر الجهد على التوالي مع مقاومة = فرع واحد، ومصدر التيار على التوازي مع مقاومة = جزء من فرعها. متعدّهمش فروع زيادة، وده اللي في فاينل <bdi dir=\"ltr\"><code>2025-2026 (B = 6</code></bdi> مش <bdi dir=\"ltr\"><strong>7</strong></bdi>).",
+        "مصدر التيار اللي لوحده بين <bdi dir=\"ltr\">nodes</bdi> من غير عنصر معاه بيتشال <bdi dir=\"ltr\"><code>(open circuit)</code></bdi>.",
         "لو السؤال إدّاك الـ <bdi dir=\"ltr\">tree</bdi>، عدد فروعها = <bdi dir=\"ltr\"><code>N − 1</code></bdi>، فمنه تطلّع <bdi dir=\"ltr\"><strong>N</strong></bdi>.",
         "عدد الـ <bdi dir=\"ltr\"><code>links =</code></bdi> عدد صفوف <bdi dir=\"ltr\"><strong>B</strong></bdi>، وعدد الـ <bdi dir=\"ltr\"><code>twigs =</code></bdi> عدد صفوف <bdi dir=\"ltr\"><strong>C</strong></bdi>."
        ]
@@ -130,7 +131,7 @@ window.SUBJECT={
       },
       {
        "type": "prob",
-       "h": "مصفوفتا B وC من الـ tree — فاينل 2025-2026 Q1 [10]",
+       "h": "مصفوفتا B وC من الـ tree — تدريب على فاينل 2025-2026 Q1",
        "cnt": "على نمط فاينل 2025-2026 Q1، بأرقام جديدة (الفكرة جت مرة على الأقل)",
        "lvl": 1,
        "q": "For the graph below and the tree {a, b, c}:\n(1) Write the fundamental tie-set matrix B.\n(2) Write the fundamental cut-set matrix C.\n(3) Check your answer using the relation between C_L\n    and B_T.\n\na: 1→2   b: 2→3   c: 3→4   d: 1→3   e: 4→1   f: 2→4",
@@ -282,7 +283,7 @@ window.SUBJECT={
       },
       {
        "type": "prob",
-       "h": "حل بالـ loops — فاينل 2025-2026 Q1 [15]",
+       "h": "حل بالـ loops — على نمط فاينل 2025-2026 Q1 [15]",
        "cnt": "على نمط فاينل 2025-2026 Q1، بأرقام جديدة (الفكرة جت مرة على الأقل)",
        "q": "The circuit below has 4 nodes (ground = 0) and 6\nbranches.\n(1) For the tree {a, b, d}, write the tie-set matrix\n    B.\n(2) Write Z, E and I_B, and form the loop equation.\n(3) Find the link currents.\n(4) Find the current and voltage of every branch,\n    and check KCL at node 1.\n\na: 0→1   E = 6 V   (Z = 0)\nb: 1→2   1 Ω\nc: 2→0   2 Ω\nd: 2→3   1 Ω\ne: 3→0   2 Ω ,  IB = 1 A\nf: 1→3   2 Ω",
        "steps": [
@@ -1091,7 +1092,7 @@ window.SUBJECT={
         },
         {
          "d": "الناتج",
-         "p": "—",
+         "p": "assign Fa = (~A & ~C) | B | (A & C);\nassign Fb = ~A | (~B & ~C) | (B & C);\nassign Fc = A | ~B | C;\nassign Fd = (~A & ~C) | (B & ~C) | (~A & B) | (A & ~B & C);\nassign Fe = (~A & ~C) | (B & ~C);\nassign Ff = (~B & ~C) | (A & ~B) | (A & ~C);\nassign Fg = (B & ~C) | (~A & B) | (A & ~B);",
          "tip": "الطريقة واحدة لأي دالة: جدول ← <bdi dir=\"ltr\"><code>K-map ← assign</code></bdi>. ولو السؤال مش طالب تبسيط، الـ <bdi dir=\"ltr\"><strong>SOP</strong></bdi> الكامل من الـ <bdi dir=\"ltr\">minterms</bdi> صح برضه."
         }
        ],
@@ -1193,7 +1194,7 @@ window.SUBJECT={
        "type": "prob",
        "h": "فاينل 2025-2026 Q4: F = Σ(4,5,7,12,13,15)",
        "cnt": "جه مرة: فاينل 2025-2026 Q4",
-       "q": "Model F = Σ(4,5,7,12,13,15) (inputs A, B, C, D)\nusing a continuous assignment with the conditional\noperator ?: only.\n\n(2) Model F = Σ(1,3,4,6) (inputs A, B, C) with ?: in\n    one line.",
+       "q": "(1) Model F = Σ(4,5,7,12,13,15) (inputs A, B, C, D)\nusing a continuous assignment with the conditional\noperator ?: only.\n\n(2) Model F = Σ(1,3,4,6) (inputs A, B, C) with ?: in\n    one line.",
        "steps": [
         {
          "d": "حوّل لـ binary",
@@ -1416,7 +1417,7 @@ window.SUBJECT={
         },
         {
          "d": "الناتج",
-         "p": "—",
+         "p": "module rca_2bit (output wire [1:0] Sum, output wire Cout,\n                input  wire [1:0] A, B, input wire Cin);\n  wire C1;\n  full_adder FA0 (.A(A[0]), .B(B[0]), .Ci(Cin), .S(Sum[0]), .Co(C1));\n  full_adder FA1 (Sum[1], Cout, A[1], B[1], C1);\nendmodule",
          "tip": "الـ <bdi dir=\"ltr\">positional</bdi> أقصر، بس لو الترتيب اتلخبط الدايرة بتشتغل غلط من غير <bdi dir=\"ltr\">error</bdi>. عشان كده الـ <bdi dir=\"ltr\">explicit</bdi> أأمن."
         }
        ],
@@ -1451,7 +1452,7 @@ window.SUBJECT={
         },
         {
          "d": "الناتج",
-         "p": "—",
+         "p": "module F_gates (output wire F, input wire A, B, C);\n  wire An, Cn, t1, t2;\n  not G1 (An, A);\n  not G2 (Cn, C);\n  and G3 (t1, An, C);\n  and G4 (t2, A, Cn);\n  or  G5 (F, t1, t2);\nendmodule",
          "tip": "أقصر حل: <bdi dir=\"ltr\"><code>xor G1 (F, A, C);</code></bdi>. والـ <bdi dir=\"ltr\"><strong>B</strong></bdi> بيفضل في الـ <bdi dir=\"ltr\">ports</bdi> حتى لو مش مستخدم، لأن السؤال قال <bdi dir=\"ltr\">3 inputs</bdi>."
         }
        ],
@@ -1533,7 +1534,7 @@ window.SUBJECT={
         },
         {
          "d": "الناتج",
-         "p": "—",
+         "p": "module rca_4bit (output wire [3:0] Sum, output wire Cout,\n                input  wire [3:0] A, B, input wire Cin);\n  wire C1, C2, C3;\n  full_adder FA0 (Sum[0], C1,   A[0], B[0], Cin);\n  full_adder FA1 (Sum[1], C2,   A[1], B[1], C1);\n  full_adder FA2 (Sum[2], C3,   A[2], B[2], C2);\n  full_adder FA3 (Sum[3], Cout, A[3], B[3], C3);\nendmodule",
          "tip": "الـ <bdi dir=\"ltr\">carry</bdi> بيمشي من بت للتانية زي الموجة <bdi dir=\"ltr\"><code>(ripple)</code></bdi>، فالـ <bdi dir=\"ltr\">delay</bdi> بيزيد مع عدد البتات."
         }
        ],
@@ -1738,7 +1739,7 @@ window.SUBJECT={
      "b": [
       {
        "type": "prob",
-       "h": "الـ Blocking ضد الـ Non-blocking — فاينل 2025-2026 Q3 الجزء 1",
+       "h": "الـ Shift register بالـ non-blocking — فاينل 2025-2026 Q3 الجزء 1",
        "cnt": "جه مرة: فاينل 2025-2026 Q3 الجزء 1",
        "q": "Model a 4-bit shift register built from D flip-flops\nusing a single procedural block and non-blocking\nassignments.\n\ninputs : Clock, Din\noutput : Q[3:0]",
        "steps": [
@@ -1759,7 +1760,7 @@ window.SUBJECT={
         },
         {
          "d": "الناتج",
-         "p": "—",
+         "p": "module shift_reg_4bit (output reg  [3:0] Q,\n                       input  wire       Clock, Din);\n  always @(posedge Clock) begin\n    Q[0] <= Din;\n    Q[1] <= Q[0];\n    Q[2] <= Q[1];\n    Q[3] <= Q[2];\n  end\nendmodule",
          "tip": "نفس الكود في سطر: <bdi dir=\"ltr\"><code>Q <= {Q[2:0], Din};</code></bdi>. ولو استخدمت <bdi dir=\"ltr\"><code>=</code></bdi> بنفس الترتيب، الـ <bdi dir=\"ltr\">4 flip-flops</bdi> هياخدوا <bdi dir=\"ltr\"><code>Din</code></bdi> في <bdi dir=\"ltr\">clock</bdi> واحدة."
         }
        ],
@@ -1819,7 +1820,7 @@ window.SUBJECT={
         },
         {
          "d": "الناتج",
-         "p": "—",
+         "p": "module F_case (output reg F, input wire A, B, C, D);\n  always @(A or B or C or D)\n    case ({A, B, C, D})\n      4'd4, 4'd5, 4'd7, 4'd12, 4'd13, 4'd15 : F = 1'b1;\n      default                               : F = 1'b0;\n    endcase\nendmodule",
          "tip": "الجزء التاني من نفس السؤال (بالـ <bdi dir=\"ltr\"><code>?:</code></bdi>): <bdi dir=\"ltr\"><code>assign F = B ? (C ? D : 1'b1) : 1'b0;</code></bdi>، وده متشرح في شابتر <bdi dir=\"ltr\"><strong>3</strong></bdi>."
         },
         {
@@ -1853,7 +1854,7 @@ window.SUBJECT={
         },
         {
          "d": "الناتج",
-         "p": "—",
+         "p": "module F_casez (output reg F, input wire A, B, C, D);\n  always @(A or B or C or D)\n    casez ({A, B, C, D})\n      4'b?10? : F = 1'b1;\n      4'b?111 : F = 1'b1;\n      default : F = 1'b0;\n    endcase\nendmodule",
          "tip": "الـ <bdi dir=\"ltr\"><code>casez</code></bdi> بيختصر الحالات بنفس فكرة الـ <bdi dir=\"ltr\">K-map</bdi>: اللي بيتغير جوه المجموعة بيبقى ?."
         }
        ],
@@ -1947,12 +1948,8 @@ window.SUBJECT={
         {
          "d": "الـ stimulus",
          "p": "  integer i;\n  initial begin\n    for (i = 0; i < 8; i = i + 1) begin\n      {A_TB, B_TB, C_TB} = i;\n      #10 $display(\"ABC = %b%b%b  F = %b\", A_TB, B_TB, C_TB, F_TB);\n    end\n    $finish;\n  end\nendmodule",
-         "tip": "الـ <bdi dir=\"ltr\"><strong>for</strong></bdi> بتلف على الـ <bdi dir=\"ltr\"><strong>8</strong></bdi> حالات، والـ <bdi dir=\"ltr\"><code>#10</code></bdi> بتدّي الدايرة وقت قبل الطباعة، وفي الآخر <bdi dir=\"ltr\"><code>$finish</code></bdi>."
-        },
-        {
-         "d": "الناتج",
-         "p": "—",
-         "tip": "ممكن بدل الـ <bdi dir=\"ltr\"><strong>for</strong></bdi> تكتب كل حالة بإيدك: <bdi dir=\"ltr\"><code>#10 A_TB = 0; B_TB = 0; C_TB = 1;</code></bdi> وهكذا."
+         "tip": "الـ <bdi dir=\"ltr\"><strong>for</strong></bdi> بتلف على الـ <bdi dir=\"ltr\"><strong>8</strong></bdi> حالات، والـ <bdi dir=\"ltr\"><code>#10</code></bdi> بتدّي الدايرة وقت قبل الطباعة، وفي الآخر <bdi dir=\"ltr\"><code>$finish</code></bdi>. ممكن بدل الـ <bdi dir=\"ltr\"><strong>for</strong></bdi> تكتب كل حالة بإيدك: <bdi dir=\"ltr\"><code>#10 A_TB = 0; B_TB = 0; C_TB = 1;</code></bdi> وهكذا.",
+         "tag": "final"
         }
        ],
        "lvl": 3
