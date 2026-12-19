@@ -394,3 +394,12 @@ pre .sy{color:#8a4fd6}
 .en-b .gt{margin-bottom:8px}
 .bdg-o{background:var(--hlO);color:#b45a0c}
 [data-theme=dark] .bdg-o{color:#fdba74}
+
+/* ---------- minimal: no borders on side cards, no boxes inside the solution ---------- */
+.card{border:0}
+.prob .row pre,.prob .row pre.vl,.prob .row.final pre{background:transparent;border:0;border-radius:0;padding:2px 0;margin-inline-start:1.4em}
+.prob .row.final pre{color:#1d7a47;font-weight:700}
+[data-theme=dark] .prob .row.final pre{color:#6ee7a8}
+.qn{display:inline-block;background:var(--hlB);color:var(--acc);border-radius:6px;padding:0 5px;font-weight:700;line-height:1.35}
+pre strong,.row.li strong{font-weight:700}
+.qpre strong{color:var(--ink)}

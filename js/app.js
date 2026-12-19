@@ -117,7 +117,7 @@
   const VLK = /^(module|endmodule|input|output|inout|wire|reg|integer|real|time|assign|always|initial|begin|end|fork|join|if|else|case|casez|casex|endcase|default|for|while|repeat|forever|disable|posedge|negedge|or|and|nand|nor|xor|xnor|not|buf|primitive|endprimitive|table|endtable|parameter)$/;
   const isVL = (p) => /\b(module|assign|always|initial|primitive|endmodule)\b|\$display|<=/.test(p || "");
   function hlCode(p) {
-    if (!isVL(p)) return esc(p);
+    if (!isVL(p)) return emph(esc(p), false);
     return String(p).split("\n").map((line) => {
       const ci = line.indexOf("//"); const code = ci >= 0 ? line.slice(0, ci) : line, cm = ci >= 0 ? line.slice(ci) : "";
       const body = code.split(/(\b[A-Za-z_]\w*\b|\d*'[bBhHdDoO][0-9a-fA-FxXzZ_?]+|\$\w+|`\w+|#\d+)/).map((tok, i) => {
@@ -129,6 +129,20 @@
       }).join("");
       return body + (cm ? '<span class="cm">' + esc(cm) + "</span>" : "");
     }).join("\n");
+  }
+  /* light emphasis on question and answer text: part badges, task verbs, values */
+  const VERBS = /\b(Find|Write|Draw|Calculate|Compute|Design|Model|Explain|Define|Compare|List|Show|Check|Verify|Describe|Derive|Give|State|Complete|Declare|Access|Name|Determine|Solve|Trace|Instantiate|Implement|Mention|Discuss|Prove|Sketch|Illustrate|Convert)\b/g;
+  const VALS = /(\b\d*'[bBhHdDoO][0-9a-fA-FxXzZ_?]+\b)|(\b\d+(?:\.\d+)?\s?(?:V|A|Ω|ohm|s|ns|ms|µs|us|bits?|bytes?|cores|MHz|GHz|Kbps|Mbps|bps|KB|MB|GB|%)(?![\w]))/g;
+  function emph(html, verbs) {
+    return String(html).split(/(<[^>]+>)/).map((t) => {
+      if (!t || t[0] === "<") return t;
+      let o = t.replace(VALS, (m, lit, val) => lit ? '<mark class="hl hl-b">' + lit + "</mark>" : '<mark class="hl hl-o">' + val + "</mark>");
+      if (verbs) o = o.replace(VERBS, "<strong>$1</strong>");
+      return o;
+    }).join("");
+  }
+  function qHtml(q) {
+    return emph(esc(q), true).split("\n").map((l) => l.replace(/^(\s*)(\(\d+\)|\(?[a-hA-H]\)|\d+[.)]|Q\d+[-:.]?)(\s)/, '$1<span class="qn">$2</span>$3')).join("\n");
   }
   const BADGE = { final: ["g", "الإجابة"], check: ["v", "مراجعة"], code: ["b", "Verilog"], given: ["o", "المعطيات"] };
   /* bold the lead term of an English answer line ("Term: ..." or "Term — ...") when the data did not mark it */
@@ -171,7 +185,7 @@
           if (isBlank(html)) { g.intro = it.ar; return; }
         }
         if (!g) { g = { title: null, intro: null, rows: [] }; groups.push(g); }
-        const r = { i: rows.length, n: g.rows.length + 1, html: leadBold(strip(html)), note: it.ar };
+        const r = { i: rows.length, n: g.rows.length + 1, html: emph(leadBold(strip(html)), false), note: it.ar };
         rows.push(r); g.rows.push(r);
       });
     }
@@ -252,7 +266,7 @@
     if (m === "ok") meta += ' <mark class="hl hl-g">فاهمه</mark>';
     if (m === "rv") meta += ' <mark class="hl hl-p">محتاج مراجعة</mark>';
     if (meta) h += '<div class="meta">' + meta + "</div>";
-    if (q.b.q) h += '<div class="lbl">السؤال</div><div class="block"><pre>' + esc(q.b.q) + "</pre></div>";
+    if (q.b.q) h += '<div class="lbl">السؤال</div><div class="block"><pre class="qpre">' + qHtml(q.b.q) + "</pre></div>";
     if (q.b.qfig) h += '<div class="block fig">' + q.b.qfig + "</div>";
     h += answerHtml(q);
     c.innerHTML = h;
