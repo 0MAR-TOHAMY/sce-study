@@ -50,6 +50,7 @@
   const st = Object.assign({
     order: "lec",        // lec | cnt
     src: "all",          // all | final
+    lvl: "all",          // all | 1 | 2 (subjects whose questions carry b.lvl)
     show: "all",         // all | review | todo
     test: false,
     panels: { r: true, c: true, l: true },
@@ -68,11 +69,14 @@
   const save = () => LS.set(NS + "state", st);
   const saveM = () => LS.set(NS + "mastery", mastery);
 
+  const HAS_LVL = ALL.some((q) => q.b.lvl);
+  const LVL_TXT = { 1: "مستوى 1: لازم تحفظه", 2: "مستوى 2: جه في آخر امتحانين", 3: "مستوى 3: قراءة سريعة" };
   const isFinal = (q) => /فاينل/.test((q.b.h || "") + " " + (q.b.cnt || ""));
 
   function buildList() {
     let l = ALL.slice();
     if (st.src === "final") l = l.filter(isFinal);
+    if (st.lvl !== "all" && HAS_LVL) l = l.filter((q) => q.b.lvl && q.b.lvl <= +st.lvl);
     if (st.show === "review") l = l.filter((q) => mastery[q.id] === "rv");
     if (st.show === "todo") l = l.filter((q) => mastery[q.id] !== "ok");
     if (st.order === "cnt") l.sort((a, b) => b.cnt - a.cnt || a.li - b.li);
@@ -213,6 +217,7 @@
     let h = '<div class="crumb">' + esc(q.lec.t) + " · " + esc(q.stage) + "</div>";
     h += '<h2 class="qt">' + esc(q.b.h || q.stage) + "</h2>";
     let meta = q.b.cnt ? countHtml(q.b.cnt) : "";
+    if (q.b.lvl) meta += ' <mark class="hl ' + (q.b.lvl === 1 ? "hl-o" : q.b.lvl === 2 ? "hl-b" : "hl-v") + '">' + LVL_TXT[q.b.lvl] + "</mark>";
     if (m === "ok") meta += ' <mark class="hl hl-g">فاهمه</mark>';
     if (m === "rv") meta += ' <mark class="hl hl-p">محتاج مراجعة</mark>';
     if (meta) h += '<div class="meta">' + meta + "</div>";
@@ -307,7 +312,7 @@
     revealed = 0; active = -1;
     renderRight(q); renderCenter(q); renderLeft(q); applyReveal(); paintHL(); hidePop();
     $("#counter").textContent = (idx + 1) + " / " + list.length;
-    $("#bFilter").classList.toggle("on", st.src !== "all" || st.show !== "all" || st.order !== "lec");
+    $("#bFilter").classList.toggle("on", st.src !== "all" || st.show !== "all" || st.order !== "lec" || st.lvl !== "all");
     $("#lecLbl").textContent = "محاضرة " + (q.li + 1);
     $("#bPrev").disabled = idx === 0;
     $("#bNext").disabled = idx === list.length - 1;
@@ -390,7 +395,7 @@
     openPop("#popLec", h);
     $("#popLec").querySelectorAll("[data-li]").forEach((b) => b.addEventListener("click", () => {
       const li = +b.dataset.li;
-      if (st.order !== "lec" || st.show !== "all" || st.src !== "all") { st.order = "lec"; st.show = "all"; st.src = "all"; buildList(); }
+      if (st.order !== "lec" || st.show !== "all" || st.src !== "all" || st.lvl !== "all") { st.order = "lec"; st.show = "all"; st.src = "all"; st.lvl = "all"; buildList(); }
       idx = list.findIndex((q) => q.li === li);
       closePops(); render();
     }));
@@ -401,6 +406,8 @@
     const nRv = ALL.filter((q) => mastery[q.id] === "rv").length;
     const nTodo = ALL.filter((q) => mastery[q.id] !== "ok").length;
     const h = "<h5>الترتيب</h5>" + row("order", "lec", "بترتيب المحاضرات") + row("order", "cnt", "الأكتر تكرار في الامتحانات الأول") +
+      (HAS_LVL ? "<h5>الأولوية</h5>" + row("lvl", "all", "كل المستويات") + row("lvl", "1", "مستوى 1 بس: لازم تحفظه (" + ALL.filter((q) => q.b.lvl === 1).length + ")") +
+        row("lvl", "2", "مستوى 1 و2 (" + ALL.filter((q) => q.b.lvl && q.b.lvl <= 2).length + ")") : "") +
       "<h5>المصدر</h5>" + row("src", "all", "كل الامتحانات (فاينل وميد)") + row("src", "final", "أسئلة الفاينل بس (" + ALL.filter(isFinal).length + ")") +
       "<h5>اعرض</h5>" + row("show", "all", "كل الأسئلة (" + ALL.length + ")") + row("show", "todo", "اللي لسه مش فاهمه (" + nTodo + ")") +
       row("show", "review", "اللي محتاج مراجعة بس (" + nRv + ")");
@@ -453,7 +460,7 @@
         esc(x.q.b.h || x.q.stage) + "</b><small>" + esc(x.q.stage) + (isFinal(x.q) ? " · فاينل" : "") + "</small></span></button>").join("");
     };
     const go2 = (id) => {
-      if (!list.some((q) => q.id === id)) { st.order = "lec"; st.show = "all"; st.src = "all"; buildList(); }
+      if (!list.some((q) => q.id === id)) { st.order = "lec"; st.show = "all"; st.src = "all"; st.lvl = "all"; buildList(); }
       idx = list.findIndex((q) => q.id === id);
       closePops(); render(); save();
     };
@@ -657,7 +664,7 @@
   window.APP = {
     SUB, ALL, NS, LS, esc, icon, mastery, answerHtml,
     setMastery(id, v) { if (v) mastery[id] = v; else delete mastery[id]; saveM(); buildList(); render(); },
-    isFinal, open(id) { st.order = "lec"; st.show = "all"; st.src = "all"; buildList(); const n = list.findIndex((q) => q.id === id); if (n >= 0) { idx = n; render(); } },
+    isFinal, open(id) { st.order = "lec"; st.show = "all"; st.src = "all"; st.lvl = "all"; buildList(); const n = list.findIndex((q) => q.id === id); if (n >= 0) { idx = n; render(); } },
   };
 
   /* ---------------- start ---------------- */
