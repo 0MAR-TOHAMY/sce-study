@@ -3,7 +3,7 @@
    a "—" means the original answer says nothing about that cell.
    Key = question id. Rows: [point, A, B, ...], note = Arabic explanation. */
 window.TABLES = {
-  "net-ch2-0-1": {
+  "net-ch2-0-4": {
     cols: ["Point", "Bit-oriented", "Byte-oriented"],
     rows: [
       { c: ["Control information", "Coded at bit level", "Coded at byte level"], note: "الفرق كله في وحدة القياس: bit ولا byte." },
@@ -11,7 +11,7 @@ window.TABLES = {
       { c: ["Example", "HDLC", "BISYNC"], note: "مثال واحد لكل نوع كفاية." },
     ],
   },
-  "net-ch2-1-0": {
+  "net-ch2-1-1": {
     cols: ["Point", "Implicit", "Explicit"],
     rows: [
       { c: ["Corrupted frame at S", "S acknowledges only correctly received frames (sends nothing)", "S returns a NAK"], note: "الـ implicit الـ receiver بيسكت، والـ explicit بيطلب." },
@@ -20,7 +20,7 @@ window.TABLES = {
       { c: ["Link utilization", "Lower", "Better — improvement depends on the BER"], note: "ارسم الحالات: error free، و I-frame بايظ، و ACK بايظ (الـ S بيرمي النسخة المكررة ويبعت ACK تاني)." },
     ],
   },
-  "net-ch2-3-0": {
+  "net-ch2-3-3": {
     cols: ["Point", "Idle ARQ", "Selective repeat", "Go-back-N"],
     rows: [
       { c: ["Link utilization", "Lowest", "Highest: resends only the corrupted frame", "Medium: resends correctly received frames too"], note: "الجدول متجمع من سلايد 28 و29 و38 و41." },
@@ -29,14 +29,14 @@ window.TABLES = {
       { c: ["Buffer size", "Minimum", "Largest", "Minimum at S (sequence maintained)"], note: "ده لو السؤال طلب الـ buffer." },
     ],
   },
-  "net-ch3-0-3": {
+  "net-ch3-0-5": {
     cols: ["Point", "Non-persistent", "1-persistent", "p-persistent"],
     rows: [
       { c: ["Probability of collision", "Low", "High", "Between"], note: "الجدول مستنتج من سلايد 6–8. الملخص المتداول بيقول collision الأول متوسط." },
       { c: ["Link utilization", "Low", "Medium", "High"], note: "الـ p-persistent هو الحل الوسط." },
     ],
   },
-  "net-ch3-2-4": {
+  "net-ch3-2-5": {
     cols: ["Point", "10 base 2", "10 base 5"],
     rows: [
       { c: ["Bit rate", "10 Mbps", "10 Mbps"], note: "الـ 10 في الاسم هي الـ rate." },
@@ -46,7 +46,7 @@ window.TABLES = {
       { c: ["MAC", "CSMA/CD", "CSMA/CD"], note: "الاتنين Ethernet." },
     ],
   },
-  "net-ch4-0-0": {
+  "net-ch4-0-1": {
     cols: ["Point", "Repeater", "Bridge / Layer 2 switch", "Router"],
     rows: [
       { c: ["Operating layer", "L1 (physical)", "L2 (MAC)", "L3 (network)"], note: "الـ switch = multi-port bridge." },
@@ -55,4 +55,7 @@ window.TABLES = {
       { c: ["Function", "Regenerates signals", "Examines MAC address, filters / forwards", "Routes using structured L3 address (network + host)"], note: "ده لو طلب الوظيفة." },
     ],
   },
+  /* Slide parts with no past-exam question (2026-12-19) */
+  "net-ch4-0-4": {"cols": ["Point", "Transparent bridge", "Source routing bridge"], "rows": [{"c": ["Also called / used in", "Spanning tree bridge; Ethernet", "Token Ring (part of IEEE 802.5)"], "note": "الـ Transparent لـ Ethernet، والـ Source routing لـ Token Ring."}, {"c": ["Routing decision by", "The bridge", "The sending station (route written in the frame)"], "note": "الفرق الأساسي: مين بيقرر الطريق."}, {"c": ["Visibility to stations", "Invisible: stations see one extended network", "—"], "note": "الأجهزة مابتحسش بوجود الـ transparent bridge."}, {"c": ["Forwarding table", "Creates and maintains a comprehensive table of all destinations", "Not required"], "note": "الـ source routing بينفّذ التعليمات اللي في الـ frame بس."}, {"c": ["Complexity", "More complex", "Simpler"], "note": "عشان الجدول، الـ transparent أعقد."}]},
+  "net-ch4-4-1": {"cols": ["Point", "Store and forward", "Cut-through"], "rows": [{"c": ["Operation", "Receives the whole frame, adds source to table, looks up destination, queues it on the output port", "Starts forwarding as soon as the source and destination addresses are received"], "note": "الأول بيستنى الـ frame كله، والتاني بيبدأ بعد العناوين على طول."}, {"c": ["Latency", "Over 1 ms for a 1500-octet frame at 10 Mbps", "Less than 50 µs"], "note": "1500 × 8 = 12000 bit على 10 Mbps = 1.2 ms."}, {"c": ["Corrupted frames", "Filtered (error detected)", "Forwarded"], "note": "الـ cut-through بيبعت قبل ما يشوف الـ FCS."}, {"c": ["Not useful when", "—", "Destination port busy (frame queued anyway); ports at different data rates"], "note": "لازم الـ ports نفس السرعة، والـ port اللي رايح له فاضي."}, {"c": ["High error rate", "—", "Changes over to store-and-forward mode above a threshold"], "note": "لو الأخطاء كترت، يرجع store and forward."}]},
 };
