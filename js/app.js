@@ -112,7 +112,7 @@
   /* ---------------- answer model: groups of rows ---------------- */
   const HEAD = /^(<p[^>]*>)?\s*<b>([^<]*?):?\s*<\/b>\s*[:—–-]?\s*/;
   /* rich subjects: Verilog colouring and step badges */
-  const RICH = !!SUB.rich;
+  const RICH = true; /* clearer answers on every subject */
   if (RICH) document.body.classList.add("rich");
   const VLK = /^(module|endmodule|input|output|inout|wire|reg|integer|real|time|assign|always|initial|begin|end|fork|join|if|else|case|casez|casex|endcase|default|for|while|repeat|forever|disable|posedge|negedge|or|and|nand|nor|xor|xnor|not|buf|primitive|endprimitive|table|endtable|parameter)$/;
   const isVL = (p) => /\b(module|assign|always|initial|primitive|endmodule)\b|\$display|<=/.test(p || "");
@@ -130,7 +130,12 @@
       return body + (cm ? '<span class="cm">' + esc(cm) + "</span>" : "");
     }).join("\n");
   }
-  const BADGE = { final: ["g", "الإجابة"], check: ["v", "مراجعة"], code: ["b", "Verilog"] };
+  const BADGE = { final: ["g", "الإجابة"], check: ["v", "مراجعة"], code: ["b", "Verilog"], given: ["o", "المعطيات"] };
+  /* bold the lead term of an English answer line ("Term: ..." or "Term — ...") when the data did not mark it */
+  function leadBold(h) {
+    if (/<b>|<strong>/.test(h)) return h;
+    return h.replace(/^((?:<p[^>]*>)?\s*(?:\d+[.)]\s*)?)([A-Za-z][^:<—]{1,40}?)(\s*(?::|—|–)\s)/, (m, pre, term, sep) => pre + "<strong>" + term + "</strong>" + sep);
+  }
   const strip = (h) => h.replace(/^(<p[^>]*>)?\s*(\d+\s*[-.)]\s*)/, "$1");
   const isBlank = (h) => !h.replace(/<[^>]+>/g, "").trim();
 
@@ -147,10 +152,12 @@
     if (q.kind === "prob") {
       const g = { title: null, intro: null, rows: [] };
       q.b.steps.forEach((s) => {
-        const tag = !RICH ? "" : s.tag || (/^(الناتج|الإجابة|الحل النهائي)/.test(s.d) ? "final" : /^راجع|المراجعة/.test(s.d) ? "check" : isVL(s.p) ? "code" : "");
+        const tag = s.tag || (/^(الناتج|الإجابة|الحل النهائي)/.test(s.d) ? "final" : /^راجع|المراجعة|تحقق/.test(s.d) ? "check" : /^(المعطيات|المطلوب)/.test(s.d) ? "given" : isVL(s.p) ? "code" : "");
         const pre = s.p ? "<pre" + (tag === "code" ? ' class="vl"' : "") + ">" + (RICH ? hlCode(s.p) : esc(s.p)) + "</pre>" : "";
         const r = { i: rows.length, n: g.rows.length + 1, t: s.d, tag, html: pre + (s.fig ? '<div class="sfig">' + s.fig + "</div>" : ""), note: s.tip, prob: true }; rows.push(r); g.rows.push(r);
       });
+      const last = g.rows[g.rows.length - 1];
+      if (last && !g.rows.some((r) => r.tag === "final") && (!last.tag || last.tag === "code")) last.tag = "final";
       groups.push(g);
     } else if (q.kind === "theory") {
       let g = null;
@@ -164,7 +171,7 @@
           if (isBlank(html)) { g.intro = it.ar; return; }
         }
         if (!g) { g = { title: null, intro: null, rows: [] }; groups.push(g); }
-        const r = { i: rows.length, n: g.rows.length + 1, html: strip(html), note: it.ar };
+        const r = { i: rows.length, n: g.rows.length + 1, html: leadBold(strip(html)), note: it.ar };
         rows.push(r); g.rows.push(r);
       });
     }

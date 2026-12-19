@@ -354,17 +354,43 @@ body.exam-on .dock,body.exam-on .pop{display:none}
 a.ib{color:inherit;text-decoration:none}
 
 /* rich answers (subjects with SUBJECT.rich): code chips, code blocks, step badges, final answer */
-body.rich code{font-family:"Cascadia Mono",Consolas,ui-monospace,monospace;font-size:.86em;background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:0 .3em;white-space:nowrap}
-body.rich mark.hl code{background:transparent;border:0;padding:0}
-body.rich .prob .row pre{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-inline-start:1.4em}
-body.rich .prob .row pre.vl{background:color-mix(in srgb,var(--hlB) 30%,var(--bg));border-color:color-mix(in srgb,#8fb2ef 55%,transparent)}
-body.rich .prob .row.final pre{background:color-mix(in srgb,var(--hlG) 55%,var(--bg));border-color:color-mix(in srgb,#5fbf8a 60%,transparent);font-weight:600}
-body.rich pre .k{color:var(--acc);font-weight:700}
-body.rich pre .cm{color:var(--mute);font-style:italic;font-weight:400}
-body.rich pre .nb{color:#c26a12}
-body.rich pre .sy{color:#8a4fd6}
+code{font-family:"Cascadia Mono",Consolas,ui-monospace,monospace;font-size:.86em;background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:0 .3em;white-space:nowrap}
+mark.hl code{background:transparent;border:0;padding:0}
+.prob .row pre{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-inline-start:1.4em}
+.prob .row pre.vl{background:color-mix(in srgb,var(--hlB) 30%,var(--bg));border-color:color-mix(in srgb,#8fb2ef 55%,transparent)}
+.prob .row.final pre{background:color-mix(in srgb,var(--hlG) 55%,var(--bg));border-color:color-mix(in srgb,#5fbf8a 60%,transparent);font-weight:600}
+pre .k{color:var(--acc);font-weight:700}
+pre .cm{color:var(--mute);font-style:italic;font-weight:400}
+pre .nb{color:#c26a12}
+pre .sy{color:#8a4fd6}
 .bdg{display:inline-block;font-size:.68rem;font-weight:700;line-height:1.6;border-radius:999px;padding:0 8px;margin-inline-start:6px;vertical-align:1px}
 .bdg-g{background:var(--hlG);color:#1d7a47}.bdg-b{background:var(--hlB);color:var(--acc)}.bdg-v{background:var(--hlV);color:#6b46c1}
 [data-theme="dark"] .bdg-g{color:#6ee7a8}[data-theme="dark"] .bdg-v{color:#c4b5fd}
-body.rich .en-b .gt{display:inline-block;background:var(--hlB);color:var(--acc);border-radius:999px;padding:1px 10px;font-size:.78rem;font-weight:700;margin-bottom:6px}
-body.rich .en-b .row.li b{font-weight:700}
+.en-b .gt{display:inline-block;background:var(--hlB);color:var(--acc);border-radius:999px;padding:1px 10px;font-size:.78rem;font-weight:700;margin-bottom:6px}
+.en-b .row.li b{font-weight:700}
+
+/* ---------- calmer, clearer panels (all subjects) ---------- */
+.note{padding-block:7px;line-height:1.7}
+.note+.note{margin-top:4px}
+.notes::before{top:16px;bottom:16px}
+.note .dot{margin-top:2px}
+.note.on .ex{line-height:1.85}
+.tl{margin-bottom:18px;text-align:right}
+.tl-t{font-size:.8rem;color:var(--acc);background:var(--hlB);display:inline-block;border-radius:999px;padding:1px 10px;margin-bottom:6px;direction:ltr}
+.card{border-style:solid;border-width:1px;border-radius:12px;padding:11px 13px;margin-bottom:12px}
+.card h4{font-size:.82rem;font-weight:700;margin:0 0 8px;padding-bottom:7px;border-bottom:1px dashed color-mix(in srgb,currentColor 18%,transparent)}
+.card ul{list-style:none;padding-inline-start:0}
+.card li{position:relative;padding-inline-start:16px;margin:0;padding-block:5px;line-height:1.7;font-size:.86rem}
+.card li+li{border-top:1px dotted var(--line)}
+.card li::before{content:"";position:absolute;inset-inline-start:2px;top:14px;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.35}
+.c-b li::before{background:#5b8def;opacity:.8}.c-v li::before{background:#8b6ae6;opacity:.8}.c-p li::before{background:#e0668e;opacity:.8}
+.c-b h4{color:var(--acc)}.c-v h4{color:#6b46c1}.c-p h4{color:#c03a68}
+[data-theme=dark] .c-v h4{color:#c4b5fd}[data-theme=dark] .c-p h4{color:#f9a8c9}
+.card .eq{padding-block:4px}
+.card .eq+.eq{border-top:1px dotted var(--line)}
+.row.li{padding:4px 8px;line-height:1.7}
+.row.li+.row.li{margin-top:5px}
+.row.li strong{font-weight:700;color:var(--ink)}
+.en-b .gt{margin-bottom:8px}
+.bdg-o{background:var(--hlO);color:#b45a0c}
+[data-theme=dark] .bdg-o{color:#fdba74}
