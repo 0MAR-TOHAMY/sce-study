@@ -178,6 +178,7 @@
       (mk ? '<span class="pt-m">[' + mk + "]</span>" : "") + "</div>";
     const text = q.b.q.replace(/^\s*Q\d+-\s*/, "").replace(/^\s*[a-hA-H0-9]{1,2}[-)]\s*/, "").replace(/\n {2,}(?=\S)/g, " ");
     h += '<pre class="pt-q">' + esc(text) + "</pre>";
+    if (q.b.qfig) h += '<div class="block fig">' + q.b.qfig + "</div>";
     if (exam.showSrc) h += '<div class="pt-src">' + esc(sourceOf(q) || "") + (predicted(q) ? " · متوقع" : "") + " · " + esc(lecName(q.li)) + "</div>";
     if (exam.graded) {
       const op = openAns.has(id);

@@ -1,123 +1,55 @@
-/* CAD final study data. Built by 05 CAD/05 STUDY/cad_site_build.js from the combined final page (do not edit by hand). */
+/* CAD final study data. Built by 05 CAD/05 STUDY/cad_site_v2.js (do not edit by hand). */
 window.SUBJECT={
  "name": "CAD",
  "date": "2027-01-11",
  "full": "Computer Aided Design (تصميم وتصنيع حاسب)",
  "topics": [
   {
-   "id": "cad-l1",
-   "t": "محاضرة 1 — الـ Graph والمصفوفات",
+   "id": "cad-g",
+   "t": "نظرية الـ Graph — محاضرات 1 و2 و3",
    "st": "done",
-   "src": "المصدر: CAD_Lec_01 وفاينل 2025-2026 Q1. الشرح والأمثلة مولدة.",
+   "src": "CAD_Lec_01 لـ 03، وفاينل 2025-2026 Q1، وميدتيرم 2024 وSheet 2. الأرقام اتراجعت بالحساب.",
    "stages": [
     {
-     "n": "ملخص الحفظ",
+     "n": "النوع 1: العدّ ومصفوفة A",
      "b": [
       {
        "k": "ex",
-       "h": "تعريفات",
+       "h": "تعريفات لازم تبقى عارفها",
        "list": [
-        "الـ <b><bdi dir=\"ltr\">CAD</bdi></b>: استخدام الكمبيوتر في إنشاء التصميم أو تعديله أو تحليله أو تحسينه.",
-        "فايدته: بيزوّد إنتاجية المصمم، ويحسّن جودة التصميم، ويحسّن التواصل بالتوثيق، ويعمل قاعدة بيانات للتصنيع.",
-        "الـ <b><bdi dir=\"ltr\">EDA</bdi></b> <bdi dir=\"ltr\">(Electronic Design Automation)</bdi>: الـ <bdi dir=\"ltr\">CAD</bdi> في التصميم الإلكتروني. والـ <b><bdi dir=\"ltr\">MDA</bdi></b> <bdi dir=\"ltr\">(Mechanical Design Automation)</bdi>: في التصميم الميكانيكي.",
-        "الـ <bdi dir=\"ltr\">graph</bdi> الـ <b><bdi dir=\"ltr\">Connected</bdi></b>: فيه مسار <bdi dir=\"ltr\">(path)</bdi> بين أي <bdi dir=\"ltr\">node</bdi> وأي <bdi dir=\"ltr\">node</bdi> تانية، مش لازم فرع مباشر. وعكسه <bdi dir=\"ltr\">Unconnected</bdi>.",
-        "الـ <bdi dir=\"ltr\">graph</bdi> الـ <b><bdi dir=\"ltr\">Directed</bdi></b> <bdi dir=\"ltr\">(oriented)</bdi>: كل الفروع عليها أسهم. وعكسه <bdi dir=\"ltr\">Undirected (unoriented)</bdi>."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "فايدة المصفوفات",
-       "list": [
-        "بتوصف التوصيلات واتجاهات الفروع بالكامل.",
-        "بتكتب <bdi dir=\"ltr\">KCL</bdi> و <bdi dir=\"ltr\">KVL</bdi> بشكل مختصر.",
-        "مناسبة للتخزين والحساب على الكمبيوتر."
-       ]
-      },
-      {
-       "k": "fix",
-       "h": "ملاحظة على السلايد",
-       "list": [
-        "سلايد <bdi dir=\"ltr\">21</bdi> مكتوب فيه إن الـ <bdi dir=\"ltr\">+1</bdi> للـ «<bdi dir=\"ltr\">link</bdi>» في الـ <bdi dir=\"ltr\">f-cut set</bdi>. المقصود الـ <b><bdi dir=\"ltr\">twig</bdi></b>، لأن مصفوفة الوحدة في مثال سلايد <bdi dir=\"ltr\">23</bdi> على أعمدة الـ <bdi dir=\"ltr\">twigs</bdi>. وكل <bdi dir=\"ltr\">f-cut set</bdi> فيه <bdi dir=\"ltr\">twig</bdi> واحد بس، وعددهم <bdi dir=\"ltr\">N − 1</bdi>."
-       ]
-      }
-     ]
-    },
-    {
-     "n": "الفكرة والقوانين",
-     "b": [
-      {
-       "k": "ex",
-       "h": "الفكرة في سطرين",
-       "list": [
-        "الـ <b><bdi dir=\"ltr\">Branch</bdi></b> هو أي عنصر: مقاومة أو ملف أو مكثف أو مصدر جهد.",
-        "مصدر <b>التيار</b> بيتشال من الـ <bdi dir=\"ltr\">graph</bdi>، يعني بيتحول <bdi dir=\"ltr\">open circuit</bdi>.",
-        "الـ <b><bdi dir=\"ltr\">Node</bdi></b> هي النقطة اللي الفروع بتتقابل عندها.",
-        "الـ <b><bdi dir=\"ltr\">Tree</bdi></b> فيها كل الـ <bdi dir=\"ltr\">nodes</bdi>، و<bdi dir=\"ltr\">connected</bdi>، ومفيهاش ولا <bdi dir=\"ltr\">loop</bdi>.",
-        "الـ <b><bdi dir=\"ltr\">Twig</bdi></b> جوه الـ <bdi dir=\"ltr\">tree</bdi>، والـ <b><bdi dir=\"ltr\">Link</bdi></b> برّاها، ومجموعة الـ <bdi dir=\"ltr\">links</bdi> اسمها <b><bdi dir=\"ltr\">Co-tree</bdi></b>."
+        "الـ <b><bdi dir=\"ltr\">CAD</bdi></b>: استخدام الكمبيوتر في إنشاء التصميم أو تعديله أو تحليله أو تحسينه. فايدته: إنتاجية أعلى، وجودة أحسن، وتوثيق، وقاعدة بيانات للتصنيع. اسمه في الإلكترونيات <bdi dir=\"ltr\">EDA</bdi>، وفي الميكانيكا <bdi dir=\"ltr\">MDA</bdi>.",
+        "الـ <b><bdi dir=\"ltr\">Graph</bdi></b>: رسم الدايرة كـ <bdi dir=\"ltr\">nodes</bdi> متوصلة بـ <bdi dir=\"ltr\">branches</bdi>. أي عنصر (مقاومة أو ملف أو مكثف أو مصدر جهد) = <bdi dir=\"ltr\">branch</bdi>، ومصدر التيار بيتشال <bdi dir=\"ltr\">(open circuit)</bdi>.",
+        "الـ <b><bdi dir=\"ltr\">Node</bdi></b>: نقطة مشتركة بين فرعين أو أكتر. والـ <b><bdi dir=\"ltr\">Branch</bdi></b>: خط بين <bdi dir=\"ltr\">node</bdi> و<bdi dir=\"ltr\">node</bdi>.",
+        "نوع <b><bdi dir=\"ltr\">Connected</bdi></b>: فيه <bdi dir=\"ltr\">path</bdi> بين أي اتنين <bdi dir=\"ltr\">nodes</bdi>. ونوع <b><bdi dir=\"ltr\">Directed</bdi></b> <bdi dir=\"ltr\">(oriented)</bdi>: كل الفروع عليها أسهم.",
+        "الـ <b><bdi dir=\"ltr\">Subgraph</bdi></b>: جزء من الـ <bdi dir=\"ltr\">graph</bdi> بشيل <bdi dir=\"ltr\">nodes</bdi> أو <bdi dir=\"ltr\">branches</bdi>، ونوعيه <bdi dir=\"ltr\">Tree</bdi> و<bdi dir=\"ltr\">Co-tree</bdi>.",
+        "الـ <b><bdi dir=\"ltr\">Tree</bdi></b>: فيها كل الـ <bdi dir=\"ltr\">nodes</bdi>، و<bdi dir=\"ltr\">connected</bdi>، ومن غير ولا <bdi dir=\"ltr\">loop</bdi>. فروعها <b><bdi dir=\"ltr\">twigs</bdi></b>، والباقي <b><bdi dir=\"ltr\">links</bdi></b>، ومجموعة الـ <bdi dir=\"ltr\">links</bdi> هي الـ <b><bdi dir=\"ltr\">Co-tree</bdi></b> <bdi dir=\"ltr\">(complement of the tree)</bdi>.",
+        "ميزة المصفوفات: بتوصف التوصيلات والاتجاهات بالكامل، وبتكتب <bdi dir=\"ltr\">KCL</bdi> و<bdi dir=\"ltr\">KVL</bdi> باختصار، ومناسبة للكمبيوتر."
        ]
       },
       {
        "k": "law",
-       "h": "قوانين العدّ",
+       "h": "قوانين العدّ والحجم",
        "tex": [
-        "\\text{Twigs}=N-1",
-        "\\text{Links}=B-N+1"
+        "\\text{Twigs} = N - 1",
+        "\\text{Links} = B - N + 1",
+        "A:\\ N \\times B\\qquad A_r:\\ (N-1)\\times B"
        ]
       },
       {
        "k": "ex",
-       "h": "قواعد ملء المصفوفات",
+       "h": "ملء مصفوفة A",
        "list": [
-        "مصفوفة <b><bdi dir=\"ltr\">A</bdi></b>: الصفوف <bdi dir=\"ltr\">nodes</bdi> والأعمدة <bdi dir=\"ltr\">branches</bdi>. السهم خارج <bdi dir=\"ltr\"><code>+1</code></bdi>، وداخل <bdi dir=\"ltr\"><code>−1</code></bdi>، ومش موصل <bdi dir=\"ltr\"><code>0</code></bdi>.",
-        "مصفوفة <b><bdi dir=\"ltr\">B</bdi></b> <bdi dir=\"ltr\">(tie-set)</bdi>: لكل <bdi dir=\"ltr\">link</bdi> صف. اللفة في اتجاه الـ <bdi dir=\"ltr\">link</bdi>، والفرع اللي معاها <bdi dir=\"ltr\"><code>+1</code></bdi> واللي عكسها <bdi dir=\"ltr\"><code>−1</code></bdi>.",
-        "مصفوفة <b><bdi dir=\"ltr\">C</bdi></b> <bdi dir=\"ltr\">(cut-set)</bdi>: لكل <bdi dir=\"ltr\">twig</bdi> صف. شيله، والفروع اللي بتعدي بين المجموعتين: مع اتجاهه <bdi dir=\"ltr\"><code>+1</code></bdi> وعكسه <bdi dir=\"ltr\"><code>−1</code></bdi>."
-       ]
-      }
-     ]
-    },
-    {
-     "n": "تكملة من السلايدز",
-     "b": [
-      {
-       "k": "ex",
-       "h": "تعريفات كمان (سلايد 3 و4 و5)",
-       "list": [
-        "مخرجات الـ <bdi dir=\"ltr\">CAD</bdi> غالبًا ملفات إلكترونية للطباعة أو التشغيل على الماكينات <bdi dir=\"ltr\">(machining)</bdi> أو أي عملية تصنيع.",
-        "اسمه كمان <bdi dir=\"ltr\">computer-aided drafting</bdi>: رسم الـ <bdi dir=\"ltr\">technical drawing</bdi> بالكمبيوتر.",
-        "الـ <bdi dir=\"ltr\">Graph</bdi> بيمثل الدايرة بالرسم، وفايدته تحليل الدواير المعقدة. هو مجموعة <bdi dir=\"ltr\">nodes</bdi> متوصلة بـ <bdi dir=\"ltr\">branches</bdi>.",
-        "الـ <bdi dir=\"ltr\">Node</bdi> نقطة مشتركة بين فرعين أو أكتر، وساعات بيوصلها فرع واحد بس.",
-        "الـ <bdi dir=\"ltr\">Branch</bdi> خط بيوصل بين <bdi dir=\"ltr\">node</bdi> ون<bdi dir=\"ltr\">ode</bdi>."
+        "الصفوف <bdi dir=\"ltr\">nodes</bdi> والأعمدة <bdi dir=\"ltr\">branches</bdi>.",
+        "لو السهم <b>خارج</b> من الـ <bdi dir=\"ltr\">node</bdi> يبقى <bdi dir=\"ltr\">+1</bdi>، ولو <b>داخل</b> عليها <bdi dir=\"ltr\">−1</bdi>، ولو مش موصل <bdi dir=\"ltr\">0</bdi>."
        ]
       },
-      {
-       "k": "ex",
-       "h": "الـ Subgraph (سلايد 11 و13)",
-       "list": [
-        "الـ <bdi dir=\"ltr\">Subgraph</bdi> جزء من الـ <bdi dir=\"ltr\">graph</bdi>، بنطلعه بشيل شوية <bdi dir=\"ltr\">nodes</bdi> أو <bdi dir=\"ltr\">branches</bdi>. ليه نوعين: <bdi dir=\"ltr\">Tree</bdi> و<bdi dir=\"ltr\">Co-tree</bdi>.",
-        "الـ <bdi dir=\"ltr\">Co-tree</bdi> هو الفروع اللي اتشالت وإحنا بنعمل الـ <bdi dir=\"ltr\">tree</bdi>، عشان كده اسمه <bdi dir=\"ltr\">Complement of a tree</bdi>."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "تعريف الـ f-loop والـ f-cut set (سلايد 18 و21)",
-       "list": [
-        "الـ <bdi dir=\"ltr\">f-loop (fundamental loop): loop</bdi> فيها <bdi dir=\"ltr\">link</bdi> واحد بس ومعاه <bdi dir=\"ltr\">twig</bdi> أو أكتر. عددهم = عدد الـ <bdi dir=\"ltr\">links</bdi>.",
-        "مصفوفة <bdi dir=\"ltr\">B</bdi> بتربط تيارات الفروع بتيارات الـ <bdi dir=\"ltr\">links</bdi>.",
-        "الـ <bdi dir=\"ltr\">f-cut set</bdi>: أقل عدد فروع لو شلناهم الـ <bdi dir=\"ltr\">graph</bdi> يتقسم لـ <bdi dir=\"ltr\">two isolated subgraphs</bdi>. فيه <bdi dir=\"ltr\">twig</bdi> واحد بس ومعاه <bdi dir=\"ltr\">links</bdi>. عددهم = عدد الـ <bdi dir=\"ltr\">twigs</bdi>.",
-        "مصفوفة <bdi dir=\"ltr\">C</bdi> بتربط جهود الفروع بجهود الـ <bdi dir=\"ltr\">twigs</bdi>.",
-        "العناصر في التلات مصفوفات قيمتها <bdi dir=\"ltr\">+1</bdi> أو <bdi dir=\"ltr\">−1</bdi> أو <bdi dir=\"ltr\">0</bdi> بس."
-       ]
-      }
-     ]
-    },
-    {
-     "n": "العدّ من نص السؤال",
-     "b": [
       {
        "type": "prob",
-       "h": "فاينل 2025-2026 Q1",
+       "h": "العدّ ومصفوفة A — فاينل 2025-2026 Q1 [5]",
        "cnt": "جه مرة: فاينل 2025-2026 Q1",
-       "q": "A circuit has a 1 A current source, a 1 V voltage\nsource and 6 resistors.\nThe given tree has branches A, B, E.\nHow many branches, nodes and links does its graph\nhave?",
+       "lvl": 1,
+       "q": "(1) A circuit has a 1 A current source, a 1 V\n    voltage source and 6 resistors. The given tree has 3\n    branches (A, B, E). Find the number of branches,\n    nodes and links of its graph.\n(2) For the graph below (4 nodes, 6 branches), write\n    the complete incidence matrix A, then the reduced\n    matrix A_r with node 4 as reference.\n\na: 1→2   b: 2→3   c: 3→4   d: 1→3   e: 4→1   f: 2→4",
+       "qfig": "<svg viewBox=\"0 0 400 262\" width=\"100%\" style=\"max-width:380px;display:block;margin:auto;direction:ltr\" role=\"img\" font-family=\"IBM Plex Sans Arabic, sans-serif\"><line x1=\"59.38623068725162\" y1=\"189.61257137277488\" x2=\"190.6137693127484\" y2=\"44.38742862722512\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"127.8,113.9 121.9,127.7 114.6,121.2\" fill=\"currentColor\"/><text x=\"136.871347002543\" y=\"127.72712078543042\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">a</text><line x1=\"209.3862306872516\" y1=\"44.38742862722512\" x2=\"340.6137693127484\" y2=\"189.61257137277488\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"277.8,120.1 264.6,112.8 271.9,106.3\" fill=\"currentColor\"/><text x=\"263.128652997457\" y=\"127.72712078543042\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">b</text><line x1=\"337.1231056468696\" y1=\"194.50585840933104\" x2=\"212.87689435313038\" y2=\"141.49414159066896\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"271.1,166.4 286.2,167.5 282.4,176.4\" fill=\"currentColor\"/><text x=\"281.2790189607645\" y=\"153.2835493107081\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">c</text><line x1=\"64\" y1=\"200\" x2=\"336\" y2=\"200\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"204.2,200.0 189.9,204.9 189.9,195.1\" fill=\"currentColor\"/><text x=\"200\" y=\"216\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">d</text><line x1=\"187.12310564686962\" y1=\"141.49414159066896\" x2=\"62.876894353130396\" y2=\"194.50585840933104\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"121.1,169.6 132.4,159.6 136.2,168.5\" fill=\"currentColor\"/><text x=\"118.72098103923547\" y=\"153.2835493107081\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">e</text><line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"122\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"200.0,89.2 195.1,74.9 204.9,74.9\" fill=\"currentColor\"/><text x=\"214\" y=\"85\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">f</text><circle cx=\"50\" cy=\"200\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"50\" y=\"201\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">1</text><circle cx=\"200\" cy=\"34\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"200\" y=\"35\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">2</text><circle cx=\"350\" cy=\"200\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"350\" y=\"201\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">3</text><circle cx=\"200\" cy=\"136\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"200\" y=\"137\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">4</text></svg>",
        "steps": [
         {
          "d": "عدّ الـ branches",
@@ -135,418 +67,160 @@ window.SUBJECT={
          "tip": "الـ <bdi dir=\"ltr\">links</bdi> هي اللي بتحدد عدد صفوف مصفوفة الـ <bdi dir=\"ltr\">tie-set</bdi>، يعني الـ <bdi dir=\"ltr\">B</bdi> هيبقى فيها <bdi dir=\"ltr\">4</bdi> صفوف."
         },
         {
-         "d": "الناتج",
-         "p": "B = 7      N = 4      Links = 4",
-         "tip": "يعني مصفوفة الـ <bdi dir=\"ltr\">tie-set</bdi> فيها <bdi dir=\"ltr\">4</bdi> صفوف:"
-        }
-       ],
-       "lvl": 1
-      }
-     ]
-    },
-    {
-     "n": "مصفوفة A",
-     "b": [
-      {
-       "type": "prob",
-       "h": "مصفوفة A",
-       "cnt": "مثال تدريب متوقع على الفكرة",
-       "q": "A graph has 4 nodes and 5 branches with the\ndirections below.\nWrite the complete incidence matrix A.\n\na: 1→2     b: 2→3     c: 3→4     d: 4→1     e: 2→4",
-       "steps": [
-        {
-         "d": "عمود a",
-         "p": "a: 1→2   →   row1 = +1 , row2 = −1",
-         "tip": "الفرع خارج من <bdi dir=\"ltr\">node 1</bdi> فبنكتب <bdi dir=\"ltr\">+1</bdi>، وداخل لـ <bdi dir=\"ltr\">node 2</bdi> فبنكتب <bdi dir=\"ltr\">−1</bdi>، والباقي أصفار."
-        },
-        {
-         "d": "نفس الطريقة للأعمدة <code>b c d</code>",
-         "p": "b: row2 +1, row3 −1\nc: row3 +1, row4 −1\nd: row4 +1, row1 −1",
-         "tip": "خلي بالك من <bdi dir=\"ltr\">d</bdi>: بداية السهم عند <bdi dir=\"ltr\">4</bdi>، فالـ <bdi dir=\"ltr\">+1</bdi> في صف <bdi dir=\"ltr\">4</bdi> مش في صف <bdi dir=\"ltr\">1</bdi>."
-        },
-        {
-         "d": "عمود e",
-         "p": "e: 2→4   →   row2 = +1 , row4 = −1",
-         "tip": "الـ <bdi dir=\"ltr\">e</bdi> بيبدأ من <bdi dir=\"ltr\">2</bdi> وبيخلص عند <bdi dir=\"ltr\">4</bdi>، فالـ <bdi dir=\"ltr\">+1</bdi> في صف <bdi dir=\"ltr\">2</bdi> والـ <bdi dir=\"ltr\">−1</bdi> في صف <bdi dir=\"ltr\">4</bdi>."
+         "d": "اكتب A عمود عمود",
+         "p": "        a    b    c    d    e    f\n1   [  +1    0    0   +1   −1    0 ]\n2   [  −1   +1    0    0    0   +1 ]\n3   [   0   −1   +1   −1    0    0 ]\n4   [   0    0   −1    0   +1   −1 ]",
+         "tip": "عمود <bdi dir=\"ltr\">a (1→2): +1</bdi> في صف <bdi dir=\"ltr\">1</bdi> و<bdi dir=\"ltr\">−1</bdi> في صف <bdi dir=\"ltr\">2</bdi>، والباقي أصفار. وبنفس الطريقة لكل عمود. خد بالك من <bdi dir=\"ltr\">e (4→1)</bdi>: الـ <bdi dir=\"ltr\">+1</bdi> في صف <bdi dir=\"ltr\">4</bdi>."
         },
         {
          "d": "راجع",
          "p": "sum of every column = 0",
-         "tip": "كل عمود لازم يبقى فيه <bdi dir=\"ltr\">+1</bdi> واحدة و<bdi dir=\"ltr\">−1</bdi> واحدة بس. لو المجموع مش صفر يبقى فيه إشارة غلط."
+         "tip": "كل عمود فيه <bdi dir=\"ltr\">+1</bdi> واحدة و<bdi dir=\"ltr\">−1</bdi> واحدة بس. لو المجموع مش صفر يبقى فيه إشارة غلط."
         },
         {
-         "d": "الناتج",
-         "p": "        a    b    c    d    e\n1   [  +1    0    0   −1    0 ]\n2   [  −1   +1    0    0   +1 ]\n3   [   0   −1   +1    0    0 ]\n4   [   0    0   −1   +1   −1 ]",
-         "tip": "ده الحل النهائي."
+         "d": "الـ Reduced A_r",
+         "p": "        a    b    c    d    e    f\n1   [  +1    0    0   +1   −1    0 ]\n2   [  −1   +1    0    0    0   +1 ]\n3   [   0   −1   +1   −1    0    0 ]",
+         "tip": "شلنا صف الـ <bdi dir=\"ltr\">reference (node 4)</bdi>، فبقت <bdi dir=\"ltr\">3 × 6</bdi>. الصف المشال ممكن نرجّعه: = سالب مجموع الصفوف الباقية."
         }
-       ],
-       "lvl": 3
-      }
-     ]
-    },
-    {
-     "n": "مصفوفة B (Tie-set)",
-     "b": [
-      {
-       "type": "prob",
-       "h": "مصفوفة B (Tie-set) من غير رسم",
-       "cnt": "مثال تدريب متوقع على الفكرة",
-       "q": "For the same graph, take the tree {a, b, c}.\nWrite the fundamental tie-set matrix B without\ndrawing.",
-       "steps": [
-        {
-         "d": "صف d: امشي على الـ link",
-         "p": "d: 4→1   →   d = +1",
-         "tip": "اللفة اتجاهها هو اتجاه الـ <bdi dir=\"ltr\">link</bdi> نفسه، فالـ <bdi dir=\"ltr\">link</bdi> دايمًا <bdi dir=\"ltr\">+1</bdi> في صفه."
-        },
-        {
-         "d": "ارجع من آخر الـ link لأوله على الـ tree",
-         "p": "1→2 (a +1) , 2→3 (b +1) , 3→4 (c +1) , e = 0",
-         "tip": "وصلنا عند <bdi dir=\"ltr\">1</bdi>، ولازم نرجع لـ <bdi dir=\"ltr\">4</bdi> على فروع الـ <bdi dir=\"ltr\">tree</bdi> بس. التلاتة ماشيين مع أسهمهم فكلهم <bdi dir=\"ltr\">+1</bdi>. والـ <bdi dir=\"ltr\">e</bdi> مش في اللفة فهو <bdi dir=\"ltr\">0</bdi>."
-        },
-        {
-         "d": "صف e",
-         "p": "e: 2→4 (+1) , 4→3 (c −1) , 3→2 (b −1) , a = d = 0",
-         "tip": "المرة دي بنرجع من <bdi dir=\"ltr\">4</bdi> لـ <bdi dir=\"ltr\">2</bdi>، فبنمشي عكس سهم <bdi dir=\"ltr\">c</bdi> وعكس سهم <bdi dir=\"ltr\">b</bdi>، والاتنين <bdi dir=\"ltr\">−1</bdi>."
-        },
-        {
-         "d": "راجع",
-         "p": "link part = I",
-         "tip": "جزء الـ <bdi dir=\"ltr\">links</bdi> (<bdi dir=\"ltr\"><code>d e</code></bdi>) لازم يطلع مصفوفة وحدة، لأن كل <bdi dir=\"ltr\">loop</bdi> فيه <bdi dir=\"ltr\">link</bdi> واحد بس."
-        },
-        {
-         "d": "الناتج",
-         "p": "        a    b    c  |  d    e\nd   [  +1   +1   +1  | +1    0 ]\ne   [   0   −1   −1  |  0   +1 ]",
-         "tip": "ده الحل النهائي."
-        }
-       ],
-       "lvl": 3
-      }
-     ]
-    },
-    {
-     "n": "مصفوفة C (Cut-set)",
-     "b": [
-      {
-       "type": "prob",
-       "h": "مصفوفة C (Cut-set)",
-       "cnt": "مثال تدريب متوقع على الفكرة",
-       "q": "For the same graph and tree {a, b, c}, write the\nfundamental cut-set matrix C.",
-       "steps": [
-        {
-         "d": "شيل twig a وقسّم الـ nodes",
-         "p": "{1} | {2,3,4}",
-         "tip": "الـ <bdi dir=\"ltr\">tree</bdi> خط واحد <bdi dir=\"ltr\">1</bdi>—<bdi dir=\"ltr\">2</bdi>—<bdi dir=\"ltr\">3</bdi>—<bdi dir=\"ltr\">4</bdi>، فلما نشيل <bdi dir=\"ltr\">a</bdi> (اللي بين <bdi dir=\"ltr\">1</bdi> و<bdi dir=\"ltr\">2</bdi>) الـ <bdi dir=\"ltr\">node 1</bdi> بتفضل لوحدها."
-        },
-        {
-         "d": "صف a",
-         "p": "a +1 , d (4→1) −1 , e 0",
-         "tip": "الـ <bdi dir=\"ltr\">a</bdi> رايح من <bdi dir=\"ltr\">{1}</bdi> للمجموعة التانية، وده الاتجاه المرجعي. الـ <bdi dir=\"ltr\">d</bdi> جاي العكس فـ <bdi dir=\"ltr\">−1</bdi>. والـ <bdi dir=\"ltr\">e</bdi> طرفيه <bdi dir=\"ltr\">2</bdi> و<bdi dir=\"ltr\">4</bdi> في نفس المجموعة فـ <bdi dir=\"ltr\">0</bdi>."
-        },
-        {
-         "d": "صف b",
-         "p": "{1,2} | {3,4}   →   b +1 , d −1 , e (2→4) +1",
-         "tip": "الـ <bdi dir=\"ltr\">e</bdi> المرة دي بيعدي من <bdi dir=\"ltr\">{1,2}</bdi> لـ <bdi dir=\"ltr\">{3,4}</bdi>، يعني نفس اتجاه <bdi dir=\"ltr\">b</bdi>، فـ <bdi dir=\"ltr\">+1</bdi>."
-        },
-        {
-         "d": "صف c",
-         "p": "{1,2,3} | {4}   →   c +1 , d −1 , e +1",
-         "tip": "الـ <bdi dir=\"ltr\">node 4</bdi> لوحدها، فأي فرع لامسها بيعدي، وهما <bdi dir=\"ltr\"><code>c d e</code></bdi>."
-        },
-        {
-         "d": "راجع بالعلاقة بين B وC",
-         "p": "C_L = −B_Tᵀ",
-         "tip": "خدنا جزء الـ <bdi dir=\"ltr\">twigs</bdi> من <bdi dir=\"ltr\">B</bdi> وقلبناه وعكسنا الإشارة، وطلع نفس جزء الـ <bdi dir=\"ltr\">links</bdi> في <bdi dir=\"ltr\">C</bdi>. ده تأكيد إن الاتنين صح."
-        },
-        {
-         "d": "الناتج",
-         "p": "        a    b    c  |  d    e\na   [  +1    0    0  | −1    0 ]\nb   [   0   +1    0  | −1   +1 ]\nc   [   0    0   +1  | −1   +1 ]",
-         "tip": "ده الحل النهائي."
-        }
-       ],
-       "lvl": 3
-      }
-     ]
-    },
-    {
-     "n": "أخطاء شائعة",
-     "b": [
-      {
-       "k": "fix",
-       "h": "أخطاء تاخد بالك منها",
-       "list": [
-        "العمود <bdi dir=\"ltr\"><code>[0, −1, +1, 0]</code></bdi> معناه <bdi dir=\"ltr\"><code>3→2</code></bdi>، مش <bdi dir=\"ltr\"><code>2→3</code></bdi>. دور على الـ <bdi dir=\"ltr\">+1</bdi> الأول، لأنها البداية.",
-        "في الـ <bdi dir=\"ltr\">cut-set</bdi>، لو طرفين الفرع في نفس المجموعة يبقى مش بيعدي وقيمته <bdi dir=\"ltr\">0</bdi>.",
-        "سلايد <bdi dir=\"ltr\">21</bdi> كاتب «<bdi dir=\"ltr\">link</bdi>» في قاعدة الـ <bdi dir=\"ltr\">cut-set</bdi>، والظاهر إن المقصود <bdi dir=\"ltr\">twig</bdi>. ده استنتاج، مش تصحيح من الدكتور."
-       ]
-      }
-     ]
-    },
-    {
-     "n": "سؤال شامل",
-     "b": [
-      {
-       "type": "prob",
-       "h": "سؤال شامل على المحاضرة — فاينل 2025-2026 Q1 [15]",
-       "cnt": "على نمط فاينل 2025-2026 Q1، بأرقام جديدة (الفكرة جت مرة على الأقل)",
-       "q": "A graph has 4 nodes and 6 branches with the\ndirections below.\n(1) Find the number of twigs and links.\n(2) Write the complete incidence matrix A (4 × 6).\n(3) For the tree {a, b, c}, write the tie-set matrix\n    B.\n(4) Write the cut-set matrix C for the same tree.\n(5) Check your answer using the relation between C_L\n    and B_T.\n\na: 1→2     b: 2→3     c: 3→4     d: 1→3     e: 4→1     f: 2→4",
-       "steps": [
-        {
-         "d": "أولًا: العدّ",
-         "p": "Twigs = N − 1 = 4 − 1 = 3\nLinks = B − N + 1 = 6 − 4 + 1 = 3",
-         "tip": "عوّضنا في قانوني العدّ: <bdi dir=\"ltr\">N = 4</bdi> و <bdi dir=\"ltr\">B = 6</bdi>. ومفيش مصادر تيار نشيلها، فكل الفروع بتتعد."
-        },
-        {
-         "d": "ثانيًا: مصفوفة A",
-         "p": "        a    b    c    d    e    f\n1   [  +1    0    0   +1   −1    0 ]\n2   [  −1   +1    0    0    0   +1 ]\n3   [   0   −1   +1   −1    0    0 ]\n4   [   0    0   −1    0   +1   −1 ]",
-         "tip": "كل عمود فيه <bdi dir=\"ltr\">+1</bdi> عند بداية السهم و <bdi dir=\"ltr\">−1</bdi> عند نهايته، والباقي أصفار. راجع إن مجموع كل عمود صفر."
-        },
-        {
-         "d": "ثالثًا: مصفوفة B",
-         "p": "        a    b    c  |  d    e    f\nd   [  −1   −1    0  | +1    0    0 ]\ne   [  +1   +1   +1  |  0   +1    0 ]\nf   [   0   −1   −1  |  0    0   +1 ]",
-         "tip": "لكل <bdi dir=\"ltr\">link</bdi>: بنمشي عليه وبعدين نرجع لأوله على الـ <bdi dir=\"ltr\">tree</bdi>. الفرع اللي ماشي مع اللفة <bdi dir=\"ltr\">+1</bdi> واللي عكسها <bdi dir=\"ltr\">−1</bdi>، وجزء الـ <bdi dir=\"ltr\">links</bdi> لازم يطلع <bdi dir=\"ltr\">I</bdi>."
-        },
-        {
-         "d": "رابعًا: مصفوفة C",
-         "p": "        a    b    c  |  d    e    f\na   [  +1    0    0  | +1   −1    0 ]\nb   [   0   +1    0  | +1   −1   +1 ]\nc   [   0    0   +1  |  0   −1   +1 ]",
-         "tip": "لكل <bdi dir=\"ltr\">twig</bdi>: بنشيله ونشوف المجموعتين. الفروع اللي بتعدي بينهم بتاخد <bdi dir=\"ltr\">+1</bdi> لو في نفس اتجاه الـ <bdi dir=\"ltr\">twig</bdi> و <bdi dir=\"ltr\">−1</bdi> لو عكسه، وجزء الـ <bdi dir=\"ltr\">twigs</bdi> لازم يطلع <bdi dir=\"ltr\">I</bdi>."
-        },
-        {
-         "d": "خامسًا: المراجعة",
-         "p": "B_T = [ −1  −1   0 ]          −B_Tᵀ = [ +1  −1   0 ]\n      [ +1  +1  +1 ]                  [ +1  −1  +1 ]\n      [  0  −1  −1 ]                  [  0  −1  +1 ]   = C_L  ✔",
-         "tip": "قلبنا <bdi dir=\"ltr\">B_T</bdi> وعكسنا إشارته، وطلع نفس <bdi dir=\"ltr\">C_L</bdi> اللي في <bdi dir=\"ltr\">C</bdi>. لو اختلفوا يبقى فيه غلطة في واحدة من المصفوفتين."
-        }
-       ],
-       "lvl": 1
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "cad-l2",
-   "t": "محاضرة 2 — حساب C وB من A",
-   "st": "done",
-   "src": "المصدر: CAD_Lec_02 وSheet 2 Q1. الحسابات اتراجعت.",
-   "stages": [
-    {
-     "n": "القوانين",
-     "b": [
-      {
-       "k": "ex",
-       "h": "الـ Reduced incidence matrix",
-       "list": [
-        "بنختار <bdi dir=\"ltr\">reference node</bdi> ونشيل صفها من <bdi dir=\"ltr\">A</bdi>، والناتج اسمه <bdi dir=\"ltr\"><code>A_r</code></bdi> وحجمه <bdi dir=\"ltr\">(N − 1) × B</bdi>. ولو عايز ترجّع الصف اللي اتشال:"
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "الـ Reduced incidence matrix",
-       "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">Missing row = −(sum of the other rows)</pre>"
-      },
-      {
-       "k": "law",
-       "h": "حساب C وB من A",
-       "tex": [
-        "A_r=[\\,A_T\\mid A_L\\,]",
-        "C_L=A_T^{-1}A_L\\qquad C=[\\,I\\mid C_L\\,]",
-        "B_T=-C_L^{\\,T}\\qquad B=[\\,B_T\\mid I\\,]"
-       ]
-      },
-      {
-       "k": "law",
-       "h": "قوانين KCL وKVL بالمصفوفات",
-       "tex": [
-        "A\\cdot J_B=0\\quad(\\text{KCL})",
-        "B\\cdot V_B=0\\quad(\\text{KVL})",
-        "J_B=B^{T}\\, I_L"
-       ]
-      }
-     ]
-    },
-    {
-     "n": "تكملة من السلايدز",
-     "b": [
-      {
-       "k": "ex",
-       "h": "الـ Reference node (سلايد 2)",
-       "list": [
-        "أي <bdi dir=\"ltr\">node</bdi> في <bdi dir=\"ltr\">graph</bdi> متوصل ينفع تبقى <bdi dir=\"ltr\">reference</bdi>. وجهود باقي الـ <bdi dir=\"ltr\">nodes</bdi> بتتقاس بالنسبة لها، والـ <bdi dir=\"ltr\">nodes</bdi> دي اسمها <bdi dir=\"ltr\">buses</bdi>.",
-        "لما نشيل صف الـ <bdi dir=\"ltr\">reference</bdi> من <bdi dir=\"ltr\">A</bdi> بتبقى <bdi dir=\"ltr\">Reduced incidence matrix</bdi>، حجمها <bdi dir=\"ltr\">(N − 1) × B</bdi>."
-       ]
-      },
-      {
-       "k": "law",
-       "h": "القوانين زي ما في السلايدز (سلايد 3 و4)",
-       "tex": [
-        "A\\,J_B = 0\\ \\text{(KCL)}",
-        "B\\,V_B = 0\\ \\text{(KVL)}",
-        "i_b = B^{T}\\,i_L"
-       ]
-      }
-     ]
-    },
-    {
-     "n": "الحساب على الآلة",
-     "b": [
-      {
-       "k": "ex",
-       "h": "على fx-991ES PLUS",
-       "list": [
-        "اضغط <bdi dir=\"ltr\"><code>MODE 6</code></bdi> (المصفوفات).",
-        "اختار <bdi dir=\"ltr\"><code>1</code></bdi> <bdi dir=\"ltr\">(MatA)</bdi> والحجم، وادخل <bdi dir=\"ltr\"><code>A_T</code></bdi> صف صف بـ <bdi dir=\"ltr\"><code>=</code></bdi>، وبعدين <bdi dir=\"ltr\"><code>AC</code></bdi>.",
-        "اضغط <bdi dir=\"ltr\"><code>SHIFT 4 1</code></bdi> واختار <bdi dir=\"ltr\"><code>2</code></bdi> <bdi dir=\"ltr\">(MatB)</bdi>، وادخل <bdi dir=\"ltr\"><code>A_L</code></bdi>، وبعدين <bdi dir=\"ltr\"><code>AC</code></bdi>.",
-        "الحساب: <bdi dir=\"ltr\"><code>SHIFT 4 3</code></bdi> ثم <bdi dir=\"ltr\"><code>x⁻¹</code></bdi> ثم <bdi dir=\"ltr\"><code>×</code></bdi> ثم <bdi dir=\"ltr\"><code>SHIFT 4 4</code></bdi> ثم <bdi dir=\"ltr\"><code>=</code></bdi>.",
-        "السالب بزرار <bdi dir=\"ltr\"><code>(-)</code></bdi> مش زرار الطرح."
        ]
       },
       {
        "k": "fix",
        "h": "خد بالك",
        "list": [
-        "لو الآلة قالت إن <bdi dir=\"ltr\"><code>A_T</code></bdi> ملهاش معكوس، يبقى الفروع اللي اخترتها مش <bdi dir=\"ltr\">tree</bdi>.",
-        "رتّب الأعمدة <bdi dir=\"ltr\">twigs</bdi> الأول وبعدين <bdi dir=\"ltr\">links</bdi> قبل ما تقسم.",
-        "اتأكد إن الآلة مسموحة في الامتحان."
+        "مصدر التيار لوحده مبيتعدش <bdi dir=\"ltr\">branch (open circuit)</bdi>، ومصدر الجهد بيتعد.",
+        "لو السؤال إدّاك الـ <bdi dir=\"ltr\">tree</bdi>، عدد فروعها = <bdi dir=\"ltr\">N − 1</bdi>، فمنه تطلّع <bdi dir=\"ltr\">N</bdi>.",
+        "عدد الـ <bdi dir=\"ltr\">links =</bdi> عدد صفوف <bdi dir=\"ltr\">B</bdi>، وعدد الـ <bdi dir=\"ltr\">twigs =</bdi> عدد صفوف <bdi dir=\"ltr\">C</bdi>."
        ]
       }
      ]
     },
     {
-     "n": "مثالنا بالحساب",
+     "n": "النوع 2: B وC من الـ graph والـ tree",
      "b": [
       {
-       "type": "prob",
-       "h": "نفس graph الـ Lec 1 بالحساب",
-       "cnt": "مثال تدريب متوقع على الفكرة",
-       "q": "Remove the row of node 4 (reference) from A of the\nLec 1 graph.\nFor the tree {a, b, c}, find C_L = A_T⁻¹ A_L and\nB_T.",
-       "steps": [
-        {
-         "d": "اكتب A_r وقسّمها",
-         "p": "        a    b    c  |  d    e\n1   [  +1    0    0  | −1    0 ]\n2   [  −1   +1    0  |  0   +1 ]\n3   [   0   −1   +1  |  0    0 ]",
-         "tip": "الـ <bdi dir=\"ltr\">reduced</bdi> يعني شلنا صف واحد <bdi dir=\"ltr\">(node 4)</bdi>. أعمدة الـ <bdi dir=\"ltr\">twigs</bdi> على الشمال <bdi dir=\"ltr\">(A_T)</bdi> وأعمدة الـ <bdi dir=\"ltr\">links</bdi> على اليمين <bdi dir=\"ltr\">(A_L)</bdi>."
-        },
-        {
-         "d": "احسب على الآلة",
-         "p": "C_L = A_T⁻¹ · A_L",
-         "tip": "على <bdi dir=\"ltr\">fx-991ES</bdi>: اضغط <bdi dir=\"ltr\">MODE 6</bdi>، وادخل <bdi dir=\"ltr\">A_T</bdi> في <bdi dir=\"ltr\">MatA</bdi> و<bdi dir=\"ltr\">A_L</bdi> في <bdi dir=\"ltr\">MatB</bdi>، وبعدين <bdi dir=\"ltr\">MatA⁻</bdi>¹ × <bdi dir=\"ltr\">MatB</bdi>. استخدم زرار (-) للسالب."
-        },
-        {
-         "d": "الناتج",
-         "p": "C_L = [ −1  0 ]\n      [ −1  1 ]\n      [ −1  1 ]",
-         "tip": "ده نفس جزء الـ <bdi dir=\"ltr\">links</bdi> اللي طلّعناه بإيدنا في مثال الـ <bdi dir=\"ltr\">cut-set</bdi>، يعني القانون والرسم بيدّوا نفس النتيجة."
-        },
-        {
-         "d": "طلّع B_T",
-         "p": "B_T = −C_Lᵀ = [ 1   1   1 ]\n              [ 0  −1  −1 ]",
-         "tip": "قلبنا <bdi dir=\"ltr\">C_L</bdi> (الصفوف بقت أعمدة) وعكسنا الإشارة. وطلع نفس جزء الـ <bdi dir=\"ltr\">twigs</bdi> في <bdi dir=\"ltr\">B</bdi> بتاع مثال الـ <bdi dir=\"ltr\">tie-set</bdi>."
-        },
-        {
-         "d": "الناتج",
-         "p": "—",
-         "tip": "القانون بيدّيك <bdi dir=\"ltr\">C</bdi> و<bdi dir=\"ltr\">B</bdi> من <bdi dir=\"ltr\">A</bdi> من غير ما ترسم <bdi dir=\"ltr\">graph</bdi>، وده المطلوب لما السؤال يدّيك <bdi dir=\"ltr\">A</bdi> بدل الرسمة."
-        }
-       ],
-       "lvl": 3
-      }
-     ]
-    },
-    {
-     "n": "تيارات الفروع وKCL",
-     "b": [
+       "k": "law",
+       "h": "شكل المصفوفتين والعلاقة بينهم",
+       "tex": [
+        "B = [\\,B_T \\mid I\\,]\\qquad C = [\\,I \\mid C_L\\,]",
+        "C_L = -B_T^{T}",
+        "B_T = -C_L^{T}"
+       ]
+      },
+      {
+       "k": "ex",
+       "h": "إزاي تملا B (tie-set)",
+       "list": [
+        "لكل <b><bdi dir=\"ltr\">link</bdi></b> صف واحد <bdi dir=\"ltr\">(f-loop: link</bdi> واحد ومعاه <bdi dir=\"ltr\">twigs</bdi>). عددهم = عدد الـ <bdi dir=\"ltr\">links</bdi>.",
+        "امشي على الـ <bdi dir=\"ltr\">link</bdi> في اتجاه سهمه، وارجع لأوله على الـ <bdi dir=\"ltr\">tree</bdi> بس. الفرع اللي ماشي مع اللفة <bdi dir=\"ltr\">+1</bdi>، وعكسها <bdi dir=\"ltr\">−1</bdi>، وبرّاها <bdi dir=\"ltr\">0</bdi>.",
+        "جزء الـ <bdi dir=\"ltr\">links</bdi> بيطلع <b>مصفوفة وحدة <bdi dir=\"ltr\">I</bdi></b> دايمًا، لأن كل <bdi dir=\"ltr\">loop</bdi> فيها <bdi dir=\"ltr\">link</bdi> واحد.",
+        "المصفوفة <bdi dir=\"ltr\">B</bdi> بتربط تيارات الفروع بتيارات الـ <bdi dir=\"ltr\">links</bdi>."
+       ]
+      },
+      {
+       "k": "ex",
+       "h": "إزاي تملا C (cut-set)",
+       "list": [
+        "لكل <b><bdi dir=\"ltr\">twig</bdi></b> صف واحد <bdi dir=\"ltr\">(f-cut set: twig</bdi> واحد ومعاه <bdi dir=\"ltr\">links</bdi>). عددهم = عدد الـ <bdi dir=\"ltr\">twigs</bdi>.",
+        "شيل الـ <bdi dir=\"ltr\">twig</bdi>، الـ <bdi dir=\"ltr\">tree</bdi> تتقسم مجموعتين <bdi dir=\"ltr\">nodes</bdi>. أي فرع بيعدي بين المجموعتين: لو في نفس اتجاه الـ <bdi dir=\"ltr\">twig +1</bdi>، وعكسه <bdi dir=\"ltr\">−1</bdi>.",
+        "جزء الـ <bdi dir=\"ltr\">twigs</bdi> بيطلع <b>مصفوفة وحدة <bdi dir=\"ltr\">I</bdi></b>.",
+        "المصفوفة <bdi dir=\"ltr\">C</bdi> بتربط جهود الفروع بجهود الـ <bdi dir=\"ltr\">twigs</bdi>."
+       ]
+      },
       {
        "type": "prob",
-       "h": "تيارات الفروع وKCL",
-       "cnt": "مثال تدريب متوقع على الفكرة",
-       "q": "For the tree {a, b, c} the link currents are known\n(below).\nFind all branch currents using J_B = Bᵀ I_L, check\nKCL at node 2,\nand write the KVL equations from the rows of B.\n\nId = 2 A      Ie = 3 A\n\n        a    b    c  |  d    e\nd   [  +1   +1   +1  | +1    0 ]   = B\ne   [   0   −1   −1  |  0   +1 ]",
+       "h": "مصفوفتا B وC من الـ tree — فاينل 2025-2026 Q1 [10]",
+       "cnt": "على نمط فاينل 2025-2026 Q1، بأرقام جديدة (الفكرة جت مرة على الأقل)",
+       "lvl": 1,
+       "q": "For the graph below and the tree {a, b, c}:\n(1) Write the fundamental tie-set matrix B.\n(2) Write the fundamental cut-set matrix C.\n(3) Check your answer using the relation between C_L\n    and B_T.\n\na: 1→2   b: 2→3   c: 3→4   d: 1→3   e: 4→1   f: 2→4",
+       "qfig": "<svg viewBox=\"0 0 400 262\" width=\"100%\" style=\"max-width:380px;display:block;margin:auto;direction:ltr\" role=\"img\" font-family=\"IBM Plex Sans Arabic, sans-serif\"><line x1=\"59.38623068725162\" y1=\"189.61257137277488\" x2=\"190.6137693127484\" y2=\"44.38742862722512\" stroke=\"#2f6fde\" stroke-width=\"3\"/><polygon points=\"127.8,113.9 121.9,127.7 114.6,121.2\" fill=\"#2f6fde\"/><text x=\"136.871347002543\" y=\"127.72712078543042\" fill=\"#2f6fde\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">a</text><line x1=\"209.3862306872516\" y1=\"44.38742862722512\" x2=\"340.6137693127484\" y2=\"189.61257137277488\" stroke=\"#2f6fde\" stroke-width=\"3\"/><polygon points=\"277.8,120.1 264.6,112.8 271.9,106.3\" fill=\"#2f6fde\"/><text x=\"263.128652997457\" y=\"127.72712078543042\" fill=\"#2f6fde\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">b</text><line x1=\"337.1231056468696\" y1=\"194.50585840933104\" x2=\"212.87689435313038\" y2=\"141.49414159066896\" stroke=\"#2f6fde\" stroke-width=\"3\"/><polygon points=\"271.1,166.4 286.2,167.5 282.4,176.4\" fill=\"#2f6fde\"/><text x=\"281.2790189607645\" y=\"153.2835493107081\" fill=\"#2f6fde\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">c</text><line x1=\"64\" y1=\"200\" x2=\"336\" y2=\"200\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"204.2,200.0 189.9,204.9 189.9,195.1\" fill=\"currentColor\"/><text x=\"200\" y=\"216\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">d</text><line x1=\"187.12310564686962\" y1=\"141.49414159066896\" x2=\"62.876894353130396\" y2=\"194.50585840933104\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"121.1,169.6 132.4,159.6 136.2,168.5\" fill=\"currentColor\"/><text x=\"118.72098103923547\" y=\"153.2835493107081\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">e</text><line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"122\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"200.0,89.2 195.1,74.9 204.9,74.9\" fill=\"currentColor\"/><text x=\"214\" y=\"85\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">f</text><circle cx=\"50\" cy=\"200\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"50\" y=\"201\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">1</text><circle cx=\"200\" cy=\"34\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"200\" y=\"35\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">2</text><circle cx=\"350\" cy=\"200\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"350\" y=\"201\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">3</text><circle cx=\"200\" cy=\"136\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"200\" y=\"137\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">4</text><line x1=\"10\" y1=\"248\" x2=\"34\" y2=\"248\" stroke=\"#2f6fde\" stroke-width=\"3\"/><text x=\"40\" y=\"248\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"start\" dominant-baseline=\"middle\">tree (twigs)</text><line x1=\"140\" y1=\"248\" x2=\"164\" y2=\"248\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><text x=\"170\" y=\"248\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"start\" dominant-baseline=\"middle\">links</text></svg>",
        "steps": [
         {
-         "d": "اقرا B بالأعمدة",
-         "p": "ja = +Id\njb = +Id − Ie\njc = +Id − Ie\njd = +Id\nje = +Ie",
-         "tip": "كل <bdi dir=\"ltr\">loop</bdi> فيه <bdi dir=\"ltr\">link</bdi> واحد، فتيار الـ <bdi dir=\"ltr\">link</bdi> هو تيار اللفة. وعمود كل فرع بيقول هو في أنهي لفة وبأنهي إشارة، وده معنى <bdi dir=\"ltr\">J_B = Bᵀ I_L</bdi>."
+         "d": "صف d في B",
+         "p": "d: 1→3 (+1)\nback: 3→2 (b −1) , 2→1 (a −1)\nrow d = [ −1  −1   0 | 1  0  0 ]",
+         "tip": "الـ <bdi dir=\"ltr\">d</bdi> رايح من <bdi dir=\"ltr\">1</bdi> لـ <bdi dir=\"ltr\">3</bdi>. نرجع من <bdi dir=\"ltr\">3</bdi> لـ <bdi dir=\"ltr\">1</bdi> على الـ <bdi dir=\"ltr\">tree</bdi>: من <bdi dir=\"ltr\">3</bdi> لـ <bdi dir=\"ltr\">2</bdi> عكس سهم <bdi dir=\"ltr\">b</bdi>، ومن <bdi dir=\"ltr\">2</bdi> لـ <bdi dir=\"ltr\">1</bdi> عكس سهم <bdi dir=\"ltr\">a</bdi>.",
+         "fig": "<svg viewBox=\"0 0 400 262\" width=\"100%\" style=\"max-width:380px;display:block;margin:auto;direction:ltr\" role=\"img\" font-family=\"IBM Plex Sans Arabic, sans-serif\"><line x1=\"59.38623068725162\" y1=\"189.61257137277488\" x2=\"190.6137693127484\" y2=\"44.38742862722512\" stroke=\"#2f6fde\" stroke-width=\"3\"/><polygon points=\"127.8,113.9 121.9,127.7 114.6,121.2\" fill=\"#2f6fde\"/><text x=\"136.871347002543\" y=\"127.72712078543042\" fill=\"#2f6fde\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">a</text><line x1=\"209.3862306872516\" y1=\"44.38742862722512\" x2=\"340.6137693127484\" y2=\"189.61257137277488\" stroke=\"#2f6fde\" stroke-width=\"3\"/><polygon points=\"277.8,120.1 264.6,112.8 271.9,106.3\" fill=\"#2f6fde\"/><text x=\"263.128652997457\" y=\"127.72712078543042\" fill=\"#2f6fde\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">b</text><line x1=\"337.1231056468696\" y1=\"194.50585840933104\" x2=\"212.87689435313038\" y2=\"141.49414159066896\" stroke=\"#2f6fde\" stroke-width=\"3\"/><polygon points=\"271.1,166.4 286.2,167.5 282.4,176.4\" fill=\"#2f6fde\"/><text x=\"281.2790189607645\" y=\"153.2835493107081\" fill=\"#2f6fde\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">c</text><line x1=\"64\" y1=\"200\" x2=\"336\" y2=\"200\" stroke=\"#d9534f\" stroke-width=\"3\"/><polygon points=\"204.2,200.0 189.9,204.9 189.9,195.1\" fill=\"#d9534f\"/><text x=\"200\" y=\"216\" fill=\"#d9534f\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">d</text><line x1=\"187.12310564686962\" y1=\"141.49414159066896\" x2=\"62.876894353130396\" y2=\"194.50585840933104\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"121.1,169.6 132.4,159.6 136.2,168.5\" fill=\"currentColor\"/><text x=\"118.72098103923547\" y=\"153.2835493107081\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">e</text><line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"122\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"200.0,89.2 195.1,74.9 204.9,74.9\" fill=\"currentColor\"/><text x=\"214\" y=\"85\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">f</text><circle cx=\"50\" cy=\"200\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"50\" y=\"201\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">1</text><circle cx=\"200\" cy=\"34\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"200\" y=\"35\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">2</text><circle cx=\"350\" cy=\"200\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"350\" y=\"201\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">3</text><circle cx=\"200\" cy=\"136\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"200\" y=\"137\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">4</text></svg>"
         },
         {
-         "d": "عوّض",
-         "p": "ja = 2   jb = −1   jc = −1   jd = 2   je = 3   (A)",
-         "tip": "السالب معناه إن التيار الحقيقي ماشي عكس سهم الفرع."
+         "d": "صفوف e وf",
+         "p": "e: 4→1 (+1)   back 1→2→3→4 (a, b, c all +1)\nf: 2→4 (+1)   back 4→3 (c −1), 3→2 (b −1)",
+         "tip": "لفة <bdi dir=\"ltr\">e</bdi> بترجع من <bdi dir=\"ltr\">1</bdi> لـ <bdi dir=\"ltr\">4</bdi> مع الأسهم كلها. ولفة <bdi dir=\"ltr\">f</bdi> بترجع من <bdi dir=\"ltr\">4</bdi> لـ <bdi dir=\"ltr\">2</bdi> عكس <bdi dir=\"ltr\">c</bdi> وعكس <bdi dir=\"ltr\">b</bdi>."
         },
         {
-         "d": "راجع KCL عند node 2",
-         "p": "row 2 of A = [ −1  +1   0   0  +1 ]\n−ja + jb + je = −2 − 1 + 3 = 0   ✔",
-         "tip": "كل صف في <bdi dir=\"ltr\">A</bdi> هو معادلة <bdi dir=\"ltr\">KCL</bdi> للـ <bdi dir=\"ltr\">node</bdi> بتاعته: الداخل بسالب والخارج بموجب، والمجموع لازم يطلع صفر."
+         "d": "مصفوفة B",
+         "p": "        a    b    c  |  d    e    f\nd   [  −1   −1    0  | +1    0    0 ]\ne   [  +1   +1   +1  |  0   +1    0 ]\nf   [   0   −1   −1  |  0    0   +1 ]",
+         "tip": "جزء الـ <bdi dir=\"ltr\">links (d e f)</bdi> طلع <bdi dir=\"ltr\">I</bdi>. ده أول تأكيد إن الصفوف صح."
         },
         {
-         "d": "معادلات KVL من صفوف B",
-         "p": "row d:  va + vb + vc + vd = 0\nrow e: −vb − vc + ve = 0",
-         "tip": "كل صف في <bdi dir=\"ltr\">B</bdi> هو <bdi dir=\"ltr\">loop</bdi>، فبنضرب كل رقم في جهد فرعه ونساوي بصفر، وده <bdi dir=\"ltr\">B·V_B = 0</bdi>."
+         "d": "صف b في C",
+         "p": "remove b:  {1,2} | {3,4}\nb +1 , d (1→3) +1 , e (4→1) −1 , f (2→4) +1",
+         "tip": "شيلنا <bdi dir=\"ltr\">b</bdi> فالـ <bdi dir=\"ltr\">nodes 1</bdi> و<bdi dir=\"ltr\">2</bdi> بقوا مجموعة لوحدهم. الـ <bdi dir=\"ltr\">b</bdi> رايح من <bdi dir=\"ltr\">{1,2}</bdi> لـ <bdi dir=\"ltr\">{3,4}</bdi>، والـ <bdi dir=\"ltr\">d</bdi> والـ <bdi dir=\"ltr\">f</bdi> في نفس الاتجاه، والـ <bdi dir=\"ltr\">e</bdi> عكسه.",
+         "fig": "<svg viewBox=\"0 0 400 262\" width=\"100%\" style=\"max-width:380px;display:block;margin:auto;direction:ltr\" role=\"img\" font-family=\"IBM Plex Sans Arabic, sans-serif\"><circle cx=\"50\" cy=\"200\" r=\"24\" fill=\"rgba(47,111,222,.13)\"/><circle cx=\"200\" cy=\"34\" r=\"24\" fill=\"rgba(47,111,222,.13)\"/><line x1=\"59.38623068725162\" y1=\"189.61257137277488\" x2=\"190.6137693127484\" y2=\"44.38742862722512\" stroke=\"#2f6fde\" stroke-width=\"3\"/><polygon points=\"127.8,113.9 121.9,127.7 114.6,121.2\" fill=\"#2f6fde\"/><text x=\"136.871347002543\" y=\"127.72712078543042\" fill=\"#2f6fde\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">a</text><line x1=\"209.3862306872516\" y1=\"44.38742862722512\" x2=\"340.6137693127484\" y2=\"189.61257137277488\" stroke=\"#2f6fde\" stroke-width=\"3\"/><polygon points=\"277.8,120.1 264.6,112.8 271.9,106.3\" fill=\"#2f6fde\"/><text x=\"263.128652997457\" y=\"127.72712078543042\" fill=\"#2f6fde\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">b</text><line x1=\"337.1231056468696\" y1=\"194.50585840933104\" x2=\"212.87689435313038\" y2=\"141.49414159066896\" stroke=\"#2f6fde\" stroke-width=\"3\"/><polygon points=\"271.1,166.4 286.2,167.5 282.4,176.4\" fill=\"#2f6fde\"/><text x=\"281.2790189607645\" y=\"153.2835493107081\" fill=\"#2f6fde\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">c</text><line x1=\"64\" y1=\"200\" x2=\"336\" y2=\"200\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"204.2,200.0 189.9,204.9 189.9,195.1\" fill=\"currentColor\"/><text x=\"200\" y=\"216\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">d</text><line x1=\"187.12310564686962\" y1=\"141.49414159066896\" x2=\"62.876894353130396\" y2=\"194.50585840933104\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"121.1,169.6 132.4,159.6 136.2,168.5\" fill=\"currentColor\"/><text x=\"118.72098103923547\" y=\"153.2835493107081\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">e</text><line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"122\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"200.0,89.2 195.1,74.9 204.9,74.9\" fill=\"currentColor\"/><text x=\"214\" y=\"85\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">f</text><circle cx=\"50\" cy=\"200\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"50\" y=\"201\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">1</text><circle cx=\"200\" cy=\"34\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"200\" y=\"35\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">2</text><circle cx=\"350\" cy=\"200\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"350\" y=\"201\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">3</text><circle cx=\"200\" cy=\"136\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"200\" y=\"137\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">4</text></svg>"
         },
         {
-         "d": "الناتج",
-         "p": "—",
-         "tip": "يعني تيارات الـ <bdi dir=\"ltr\">links</bdi> بس كفاية تطلّع تيار كل الفروع، وده أساس طريقة الـ <bdi dir=\"ltr\">loops</bdi> في محاضرة <bdi dir=\"ltr\">3</bdi>."
+         "d": "مصفوفة C",
+         "p": "        a    b    c  |  d    e    f\na   [  +1    0    0  | +1   −1    0 ]\nb   [   0   +1    0  | +1   −1   +1 ]\nc   [   0    0   +1  |  0   −1   +1 ]",
+         "tip": "صف <bdi dir=\"ltr\">a</bdi>: الـ <bdi dir=\"ltr\">node 1</bdi> لوحدها، وصف <bdi dir=\"ltr\">c</bdi>: الـ <bdi dir=\"ltr\">node 4</bdi> لوحدها. وجزء الـ <bdi dir=\"ltr\">twigs</bdi> طلع <bdi dir=\"ltr\">I</bdi>."
+        },
+        {
+         "d": "المراجعة",
+         "p": "B_T = [ −1  −1   0 ]          −B_Tᵀ = [ +1  −1   0 ]\n      [ +1  +1  +1 ]                  [ +1  −1  +1 ]\n      [  0  −1  −1 ]                  [  0  −1  +1 ]   = C_L  ✔",
+         "tip": "قلبنا <bdi dir=\"ltr\">B_T</bdi> (الصفوف بقت أعمدة) وعكسنا الإشارة، فطلع <bdi dir=\"ltr\">C_L</bdi> بالظبط. لو اختلفوا يبقى فيه غلطة في واحدة منهم."
         }
-       ],
-       "lvl": 3
-      }
-     ]
-    },
-    {
-     "n": "مثال Sheet 2 Q1",
-     "b": [
-      {
-       "type": "prob",
-       "h": "سؤال Sheet 2 Q1 (ميدتيرم 2024)",
-       "cnt": "جه في الميدترمات (مرة على الأقل)",
-       "q": "The reduced incidence matrix A (3 × 6) is given\nbelow.\nColumns a, b, d form the identity matrix.\nFind the cut-set matrix C and the tie-set matrix B,\nand verify with the graph.\n\n      a   b   c   d   e   f\n1 [  +1   0  +1   0   0  −1 ]\n2 [   0  +1  −1   0  +1  +1 ]\n3 [   0   0   0  +1  −1   0 ]",
-       "steps": [
-        {
-         "d": "اختار الـ tree",
-         "p": "Tree = a, b, d   (A_T = I)",
-         "tip": "لو أعمدة شوية فروع طالعة مصفوفة وحدة، يبقى <bdi dir=\"ltr\">A_T⁻</bdi>¹ = <bdi dir=\"ltr\">I</bdi>، فالحساب بيبقى أسهل."
-        },
-        {
-         "d": "احسب C_L",
-         "p": "C_L = I · A_L = A_L",
-         "tip": "لما <bdi dir=\"ltr\">A_T = I</bdi>، الـ <bdi dir=\"ltr\">C_L</bdi> هي هي أعمدة الـ <bdi dir=\"ltr\">links</bdi> (<bdi dir=\"ltr\"><code>c e f</code></bdi>) زي ما هي."
-        },
-        {
-         "d": "طلّع B_T",
-         "p": "B_T = −C_Lᵀ",
-         "tip": "عمود <bdi dir=\"ltr\">c</bdi> في <bdi dir=\"ltr\">C_L</bdi> هو <bdi dir=\"ltr\">[+1, −1, 0]</bdi>، فصف <bdi dir=\"ltr\">c</bdi> في <bdi dir=\"ltr\">B_T</bdi> هو <bdi dir=\"ltr\">[−1, +1, 0]</bdi>."
-        },
-        {
-         "d": "الناتج",
-         "p": "        a   b   d | c   e   f\na    [ +1   0   0 | +1   0  −1 ]\nb    [  0  +1   0 | −1  +1  +1 ]\nd    [  0   0  +1 |  0  −1   0 ]   = C\n\nc    [ −1  +1   0 | +1   0   0 ]\ne    [  0  −1  +1 |  0  +1   0 ]\nf    [ +1  −1   0 |  0   0  +1 ]   = B",
-         "tip": "ده الحل النهائي."
-        }
-       ],
-       "lvl": 2
-      }
-     ]
-    },
-    {
-     "n": "خلي بالك",
-     "b": [
+       ]
+      },
       {
        "k": "fix",
-       "h": "خلي بالك",
+       "h": "خد بالك",
        "list": [
-        "لو <bdi dir=\"ltr\">A_T</bdi> ملهاش معكوس على الآلة، يبقى الأعمدة اللي اخترتها مش <bdi dir=\"ltr\">tree</bdi>.",
-        "الصف الناقص من <bdi dir=\"ltr\">A_r</bdi> هو سالب مجموع باقي الصفوف."
+        "رتّب الأعمدة: الـ <bdi dir=\"ltr\">twigs</bdi> الأول وبعدين الـ <bdi dir=\"ltr\">links</bdi>، عشان الـ <bdi dir=\"ltr\">I</bdi> تبان.",
+        "اللفة اتجاهها هو اتجاه الـ <bdi dir=\"ltr\">link</bdi>، فالـ <bdi dir=\"ltr\">link</bdi> دايمًا <bdi dir=\"ltr\">+1</bdi> في صفه.",
+        "لو حلّيت <bdi dir=\"ltr\">B</bdi> بس، تقدر تكتب <bdi dir=\"ltr\">C</bdi> على طول بـ <bdi dir=\"ltr\">C_L = −B_Tᵀ</bdi> من غير ما ترسم <bdi dir=\"ltr\">cuts</bdi>.",
+        "سلايد <bdi dir=\"ltr\">21</bdi> مكتوب فيه إن الـ <bdi dir=\"ltr\">+1</bdi> للـ «<bdi dir=\"ltr\">link</bdi>» في الـ <bdi dir=\"ltr\">f-cut set</bdi>، والمقصود الـ <bdi dir=\"ltr\">twig</bdi>."
        ]
       }
      ]
     },
     {
-     "n": "سؤال شامل",
+     "n": "النوع 3: C وB من A المعطاة (بالآلة)",
      "b": [
       {
+       "k": "law",
+       "h": "القوانين",
+       "tex": [
+        "\\text{row}_{ref} = -(\\text{sum of the other rows})",
+        "A_r = [\\,A_T \\mid A_L\\,]",
+        "C_L = A_T^{-1} A_L\\qquad C = [\\,I \\mid C_L\\,]",
+        "B_T = -C_L^{T}\\qquad B = [\\,B_T \\mid I\\,]"
+       ]
+      },
+      {
+       "k": "ex",
+       "h": "الحساب على fx-991ES PLUS",
+       "list": [
+        "اضغط <bdi dir=\"ltr\">MODE 6 (Matrix)</bdi>، وعرّف <bdi dir=\"ltr\">MatA</bdi> بحجم <bdi dir=\"ltr\">A_T</bdi> (مثلًا <bdi dir=\"ltr\">3×3</bdi>) وادخل قيمها، و<bdi dir=\"ltr\">MatB</bdi> بحجم <bdi dir=\"ltr\">A_L</bdi>.",
+        "ارجع للشاشة واكتب <bdi dir=\"ltr\">MatA⁻</bdi>¹ × <bdi dir=\"ltr\">MatB</bdi> (من <bdi dir=\"ltr\">SHIFT 4</bdi>) ويطلع <bdi dir=\"ltr\">C_L</bdi>.",
+        "للسالب استخدم زرار <bdi dir=\"ltr\">(−)</bdi> مش زرار الطرح.",
+        "لو أعمدة الـ <bdi dir=\"ltr\">tree</bdi> في <bdi dir=\"ltr\">A</bdi> طالعة <bdi dir=\"ltr\">I</bdi>، يبقى <bdi dir=\"ltr\">A_T⁻</bdi>¹ = <bdi dir=\"ltr\">I</bdi> و<bdi dir=\"ltr\">C_L = A_L</bdi> على طول من غير آلة <bdi dir=\"ltr\">(Sheet 2 Q1)</bdi>."
+       ]
+      },
+      {
+       "k": "ex",
+       "h": "الـ Reference node",
+       "list": [
+        "أي <bdi dir=\"ltr\">node</bdi> ينفع تبقى <bdi dir=\"ltr\">reference</bdi>، وجهود الباقيين <bdi dir=\"ltr\">(buses)</bdi> بتتقاس بالنسبة لها. لو شلنا صفها من <bdi dir=\"ltr\">A</bdi> تبقى <b><bdi dir=\"ltr\">Reduced incidence matrix</bdi></b>."
+       ]
+      },
+      {
        "type": "prob",
-       "h": "سؤال شامل على المحاضرة — ميدتيرم",
-       "cnt": "جه في الميدترمات (مرة على الأقل)",
+       "h": "حساب C وB من A — ميدتيرم [15]",
+       "cnt": "جه في الميدترمات (Sheet 2 Q1 وميدتيرم 2024)",
        "q": "The reduced incidence matrix of a 4-node graph is\ngiven\n(reference node = 4).\n(1) Find the missing row and the direction of each\n    branch.\n(2) For the tree {a, b, c}, compute C_L = A_T⁻¹ A_L\n    and write C.\n(3) Derive B from C.\n(4) Verify one row of C and one row of B from the\n    graph.\n\n        a    b    c    d    e    f\n1   [  +1    0    0   +1    0   −1 ]\n2   [  −1   +1    0    0   +1    0 ]\n3   [   0    0   −1   −1   −1    0 ]",
        "steps": [
         {
          "d": "أولًا: الصف الناقص والاتجاهات",
          "p": "row 4 = −(row1 + row2 + row3) = [ 0  −1  +1   0   0  +1 ]\n\na: 1→2   b: 2→4   c: 4→3   d: 1→3   e: 2→3   f: 4→1",
-         "tip": "مجموع كل عمود في <bdi dir=\"ltr\">A</bdi> الكاملة صفر، فالصف الناقص = سالب مجموع الباقي. والاتجاه بيتقرا من العمود: الـ <bdi dir=\"ltr\">+1</bdi> بداية السهم والـ <bdi dir=\"ltr\">−1</bdi> نهايته."
+         "tip": "مجموع كل عمود في <bdi dir=\"ltr\">A</bdi> الكاملة صفر، فالصف الناقص = سالب مجموع الباقي. والاتجاه بيتقرا من العمود: الـ <bdi dir=\"ltr\">+1</bdi> بداية السهم والـ <bdi dir=\"ltr\">−1</bdi> نهايته.",
+         "fig": "<svg viewBox=\"0 0 400 262\" width=\"100%\" style=\"max-width:380px;display:block;margin:auto;direction:ltr\" role=\"img\" font-family=\"IBM Plex Sans Arabic, sans-serif\"><line x1=\"59.38623068725162\" y1=\"189.61257137277488\" x2=\"190.6137693127484\" y2=\"44.38742862722512\" stroke=\"#2f6fde\" stroke-width=\"3\"/><polygon points=\"127.8,113.9 121.9,127.7 114.6,121.2\" fill=\"#2f6fde\"/><text x=\"136.871347002543\" y=\"127.72712078543042\" fill=\"#2f6fde\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">a</text><line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"122\" stroke=\"#2f6fde\" stroke-width=\"3\"/><polygon points=\"200.0,89.2 195.1,74.9 204.9,74.9\" fill=\"#2f6fde\"/><text x=\"214\" y=\"85\" fill=\"#2f6fde\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">b</text><line x1=\"212.87689435313038\" y1=\"141.49414159066896\" x2=\"337.1231056468696\" y2=\"194.50585840933104\" stroke=\"#2f6fde\" stroke-width=\"3\"/><polygon points=\"278.9,169.6 263.8,168.5 267.6,159.6\" fill=\"#2f6fde\"/><text x=\"268.7209810392355\" y=\"182.7164506892919\" fill=\"#2f6fde\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">c</text><line x1=\"64\" y1=\"200\" x2=\"336\" y2=\"200\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"204.2,200.0 189.9,204.9 189.9,195.1\" fill=\"currentColor\"/><text x=\"200\" y=\"216\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">d</text><line x1=\"209.3862306872516\" y1=\"44.38742862722512\" x2=\"340.6137693127484\" y2=\"189.61257137277488\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"277.8,120.1 264.6,112.8 271.9,106.3\" fill=\"currentColor\"/><text x=\"263.128652997457\" y=\"127.72712078543042\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">e</text><line x1=\"187.12310564686962\" y1=\"141.49414159066896\" x2=\"62.876894353130396\" y2=\"194.50585840933104\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"121.1,169.6 132.4,159.6 136.2,168.5\" fill=\"currentColor\"/><text x=\"118.72098103923547\" y=\"153.2835493107081\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">f</text><circle cx=\"50\" cy=\"200\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"50\" y=\"201\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">1</text><circle cx=\"200\" cy=\"34\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"200\" y=\"35\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">2</text><circle cx=\"350\" cy=\"200\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"350\" y=\"201\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">3</text><circle cx=\"200\" cy=\"136\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"200\" y=\"137\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">4</text><line x1=\"10\" y1=\"248\" x2=\"34\" y2=\"248\" stroke=\"#2f6fde\" stroke-width=\"3\"/><text x=\"40\" y=\"248\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"start\" dominant-baseline=\"middle\">tree (twigs)</text><line x1=\"140\" y1=\"248\" x2=\"164\" y2=\"248\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><text x=\"170\" y=\"248\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"start\" dominant-baseline=\"middle\">links</text></svg>"
         },
         {
          "d": "ثانيًا: C",
@@ -561,178 +235,128 @@ window.SUBJECT={
         {
          "d": "رابعًا: المراجعة بالرسم",
          "p": "cut b:  {1,2} | {3,4}  →  b +1 , d +1 , e +1 , f −1   ✔\nloop d: 1→3 , then 3→4 (c −1) , 4→2 (b −1) , 2→1 (a −1)   ✔",
-         "tip": "قطع <bdi dir=\"ltr\">b</bdi> بيفصل <bdi dir=\"ltr\">{1,2}</bdi> عن <bdi dir=\"ltr\">{3,4}</bdi>، ولفة <bdi dir=\"ltr\">d</bdi> بترجع على الـ <bdi dir=\"ltr\">tree</bdi> عكس الأسهم. الاتنين طابقوا اللي طلع بالحساب."
+         "tip": "قطع <bdi dir=\"ltr\">b</bdi> بيفصل <bdi dir=\"ltr\">{1,2}</bdi> عن <bdi dir=\"ltr\">{3,4}</bdi>، ولفة <bdi dir=\"ltr\">d</bdi> بترجع على الـ <bdi dir=\"ltr\">tree</bdi> عكس الأسهم. الاتنين طابقوا اللي طلع بالحساب.",
+         "fig": "<svg viewBox=\"0 0 400 262\" width=\"100%\" style=\"max-width:380px;display:block;margin:auto;direction:ltr\" role=\"img\" font-family=\"IBM Plex Sans Arabic, sans-serif\"><circle cx=\"50\" cy=\"200\" r=\"24\" fill=\"rgba(47,111,222,.13)\"/><circle cx=\"200\" cy=\"34\" r=\"24\" fill=\"rgba(47,111,222,.13)\"/><line x1=\"59.38623068725162\" y1=\"189.61257137277488\" x2=\"190.6137693127484\" y2=\"44.38742862722512\" stroke=\"#2f6fde\" stroke-width=\"3\"/><polygon points=\"127.8,113.9 121.9,127.7 114.6,121.2\" fill=\"#2f6fde\"/><text x=\"136.871347002543\" y=\"127.72712078543042\" fill=\"#2f6fde\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">a</text><line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"122\" stroke=\"#2f6fde\" stroke-width=\"3\"/><polygon points=\"200.0,89.2 195.1,74.9 204.9,74.9\" fill=\"#2f6fde\"/><text x=\"214\" y=\"85\" fill=\"#2f6fde\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">b</text><line x1=\"212.87689435313038\" y1=\"141.49414159066896\" x2=\"337.1231056468696\" y2=\"194.50585840933104\" stroke=\"#2f6fde\" stroke-width=\"3\"/><polygon points=\"278.9,169.6 263.8,168.5 267.6,159.6\" fill=\"#2f6fde\"/><text x=\"268.7209810392355\" y=\"182.7164506892919\" fill=\"#2f6fde\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">c</text><line x1=\"64\" y1=\"200\" x2=\"336\" y2=\"200\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"204.2,200.0 189.9,204.9 189.9,195.1\" fill=\"currentColor\"/><text x=\"200\" y=\"216\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">d</text><line x1=\"209.3862306872516\" y1=\"44.38742862722512\" x2=\"340.6137693127484\" y2=\"189.61257137277488\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"277.8,120.1 264.6,112.8 271.9,106.3\" fill=\"currentColor\"/><text x=\"263.128652997457\" y=\"127.72712078543042\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">e</text><line x1=\"187.12310564686962\" y1=\"141.49414159066896\" x2=\"62.876894353130396\" y2=\"194.50585840933104\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"121.1,169.6 132.4,159.6 136.2,168.5\" fill=\"currentColor\"/><text x=\"118.72098103923547\" y=\"153.2835493107081\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">f</text><circle cx=\"50\" cy=\"200\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"50\" y=\"201\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">1</text><circle cx=\"200\" cy=\"34\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"200\" y=\"35\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">2</text><circle cx=\"350\" cy=\"200\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"350\" y=\"201\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">3</text><circle cx=\"200\" cy=\"136\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"200\" y=\"137\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">4</text></svg>"
         }
        ],
        "lvl": 2
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "cad-l3",
-   "t": "محاضرة 3 — حل الدايرة",
-   "st": "done",
-   "src": "المصدر: CAD_Lec_03 (سلايد 2–9). الحلول متحسبة ومتراجعة بالكمبيوتر، والسلايد نفسه مفيهوش حل رقمي من الدكتور.",
-   "stages": [
-    {
-     "n": "الفكرة والقوانين",
-     "b": [
+      },
       {
-       "k": "ex",
-       "h": "الفكرة",
+       "k": "fix",
+       "h": "خد بالك",
        "list": [
-        "كل فرع بنعتبره <b>فرع عام</b>: مقاومة <bdi dir=\"ltr\"><code>Z</code></bdi>، ومعاها مصدر جهد <bdi dir=\"ltr\"><code>E</code></bdi>، ومصدر تيار <bdi dir=\"ltr\"><code>I_B</code></bdi> موازي ليها.",
-        "الـ <bdi dir=\"ltr\"><code>J</code></bdi> هو تيار الفرع في اتجاه سهمه، والـ <bdi dir=\"ltr\"><code>V</code></bdi> = جهد البداية ناقص جهد النهاية.",
-        "فيه طريقتين للحل: بالـ <b><bdi dir=\"ltr\">loops</bdi></b> (بنستخدم <bdi dir=\"ltr\">B</bdi> ونطلّع تيارات الـ <bdi dir=\"ltr\">links</bdi>)، وبالـ <b><bdi dir=\"ltr\">cut-set</bdi></b> (بنستخدم <bdi dir=\"ltr\">C</bdi> ونطلّع جهود الـ <bdi dir=\"ltr\">twigs</bdi>)."
-       ]
-      },
-      {
-       "k": "law",
-       "h": "قانون الفرع",
-       "tex": [
-        "V_B = Z_B\\,(J_B + I_B) - E_B"
-       ]
-      },
-      {
-       "k": "law",
-       "h": "طريقة الـ loops",
-       "tex": [
-        "(B\\,Z_B\\,B^{T})\\,I_L = B\\,E_B - B\\,Z_B\\,I_B",
-        "J_B = B^{T}\\,I_L"
-       ]
-      },
-      {
-       "k": "law",
-       "h": "طريقة الـ cut-set",
-       "tex": [
-        "(C\\,Y_B\\,C^{T})\\,V_T = C\\,I_B - C\\,Y_B\\,E_B",
-        "V_B = C^{T}\\,V_T\\qquad J_B = Y_B\\,(V_B + E_B) - I_B"
+        "اتجاه الفرع من عمود <bdi dir=\"ltr\">A</bdi>: الـ <bdi dir=\"ltr\">+1</bdi> بداية السهم والـ <bdi dir=\"ltr\">−1</bdi> نهايته. ولو العمود فيه رقم واحد بس، الطرف التاني هو الـ <bdi dir=\"ltr\">reference</bdi>.",
+        "الـ <bdi dir=\"ltr\">A_T</bdi> هي أعمدة الـ <bdi dir=\"ltr\">tree</bdi> بنفس ترتيبها، مش أول تلات أعمدة وخلاص.",
+        "راجع صف من <bdi dir=\"ltr\">C</bdi> وصف من <bdi dir=\"ltr\">B</bdi> على الرسمة، عشان غلطة إشارة في الآلة متعديش."
        ]
       }
      ]
     },
     {
-     "n": "الاشتقاق زي السلايدز",
+     "n": "النوع 4: حل الدايرة بالـ loops",
      "b": [
       {
-       "k": "ex",
-       "h": "رموز الفرع (سلايد 2 و3)",
-       "list": [
-        "الرمز <bdi dir=\"ltr\">E_B</bdi> مصدر الجهد في الفرع، و<bdi dir=\"ltr\">I_B</bdi> مصدر التيار، و<bdi dir=\"ltr\">Z_B</bdi> الـ <bdi dir=\"ltr\">impedance</bdi>، و<bdi dir=\"ltr\">J_B</bdi> التيار في الفرع.",
-        "الـ <bdi dir=\"ltr\">V_B</bdi> و<bdi dir=\"ltr\">J_B</bdi> و<bdi dir=\"ltr\">I_B</bdi> و<bdi dir=\"ltr\">E_B</bdi> متجهات <bdi dir=\"ltr\">B × 1</bdi>، والـ <bdi dir=\"ltr\">Z_B</bdi> هي <bdi dir=\"ltr\">branch impedance matrix</bdi> حجمها <bdi dir=\"ltr\">B × B</bdi>.",
-        "السلايدز بتكتب كمان <bdi dir=\"ltr\">I_s</bdi> بدل <bdi dir=\"ltr\">I_B</bdi>، و<bdi dir=\"ltr\">V_S</bdi> بدل <bdi dir=\"ltr\">E_B</bdi>."
-       ]
-      },
-      {
        "k": "law",
-       "h": "طريقة الـ loops خطوة خطوة (سلايد 3 لـ 5)",
+       "h": "القوانين",
        "tex": [
-        "(1)\\ V_B = Z_B(J_B + I_B) - E_B",
-        "(2)\\ B\\,V_B = 0",
-        "(3)\\ J_B = B^{T} I_L",
-        "(4)\\ B Z_B (J_B + I_B) - B E_B = 0",
-        "\\Rightarrow\\ B Z_B B^{T} I_L = B E_B - B Z_B I_B"
+        "V_B = Z_B\\,(J_B + I_B) - E_B",
+        "B\\,V_B = 0\\qquad A\\,J_B = 0",
+        "J_B = B^{T} I_L",
+        "(B\\,Z_B\\,B^{T})\\,I_L = B\\,E_B - B\\,Z_B\\,I_B"
        ]
       },
       {
        "k": "ex",
-       "h": "معنى كل معادلة",
+       "h": "الفكرة والاختصارات",
        "list": [
-        "كل صف في <bdi dir=\"ltr\">B</bdi> هو <bdi dir=\"ltr\">loop</bdi>، فـ <bdi dir=\"ltr\">KVL</bdi> بتقول إن مجموع جهود فروعها = صفر، وده <bdi dir=\"ltr\">B V_B = 0</bdi>.",
-        "كل عمود في <bdi dir=\"ltr\">B</bdi> بيكتب تيار فرع بدلالة تيارات الـ <bdi dir=\"ltr\">loops</bdi>. عشان كده <bdi dir=\"ltr\">J_B = Bᵀ I_L</bdi>، واسمها <bdi dir=\"ltr\">loop transformation equation</bdi>."
+        "كل فرع عام: مقاومة <bdi dir=\"ltr\">Z</bdi>، ومعاها مصدر جهد <bdi dir=\"ltr\">E</bdi>، ومصدر تيار <bdi dir=\"ltr\">I_B</bdi> موازي ليها. والـ <bdi dir=\"ltr\">J</bdi> تيار الفرع في اتجاه سهمه.",
+        "الاشتقاق: عوّض <bdi dir=\"ltr\">V_B</bdi> في <bdi dir=\"ltr\">B V_B = 0</bdi>، وبعدين عوّض <bdi dir=\"ltr\">J_B = Bᵀ I_L</bdi> (اسمها <bdi dir=\"ltr\">loop transformation equation</bdi>).",
+        "اختصار <b><bdi dir=\"ltr\">B Z Bᵀ</bdi></b>: العنصر على القطر = مجموع مقاومات اللفة، واللي برّه = مقاومة الفروع المشتركة بين اللفتين <bdi dir=\"ltr\">(+</bdi> لو الاتنين ماشيين مع بعض، <bdi dir=\"ltr\">−</bdi> لو عكس).",
+        "الـ <bdi dir=\"ltr\">Z</bdi> مصفوفة قطرية بنفس ترتيب أعمدة <bdi dir=\"ltr\">B</bdi>، ومصدر الجهد مقاومته <bdi dir=\"ltr\">0</bdi>.",
+        "حل المعادلات على الآلة: <bdi dir=\"ltr\">MODE 5</bdi> ثم <bdi dir=\"ltr\">1</bdi> لمجهولين أو <bdi dir=\"ltr\">2</bdi> لتلاتة."
        ]
       },
-      {
-       "k": "law",
-       "h": "طريقة الـ cut-set خطوة خطوة (سلايد 6 لـ 8)",
-       "tex": [
-        "(5)\\ C\\,J_B = 0\\ \\text{(KCL)}",
-        "(6)\\ V_B = C^{T} E_N",
-        "(7)\\ J_B = Y_B V_B + Y_B E_B - I_B",
-        "(8)\\ C Y_B V_B + C Y_B E_B - C I_B = 0",
-        "\\Rightarrow\\ C Y_B C^{T} E_N = C\\,(I_B - Y_B E_B)"
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "معنى كل معادلة",
-       "list": [
-        "كل صف في <bdi dir=\"ltr\">C</bdi> بيمثل <bdi dir=\"ltr\">node pair</bdi>، و<bdi dir=\"ltr\">KCL</bdi> عليه بتقول إن مجموع التيارات = صفر، وده <bdi dir=\"ltr\">C J_B = 0</bdi>.",
-        "كل عمود في <bdi dir=\"ltr\">C</bdi> بيكتب جهد فرع بدلالة جهود الـ <bdi dir=\"ltr\">node pairs</bdi> (جهود الـ <bdi dir=\"ltr\">twigs</bdi>)، فـ <bdi dir=\"ltr\">V_B = Cᵀ E_N</bdi>. والـ <bdi dir=\"ltr\">E_N</bdi> هو نفسه <bdi dir=\"ltr\">V_T</bdi>.",
-        "الـ <bdi dir=\"ltr\">Y_B</bdi> هي <bdi dir=\"ltr\">branch admittance matrix</bdi> حجمها <bdi dir=\"ltr\">B × B</bdi>، و<bdi dir=\"ltr\">Y = 1/Z</bdi>."
-       ]
-      }
-     ]
-    },
-    {
-     "n": "مثال المحاضرة بالـ loops",
-     "b": [
       {
        "type": "prob",
-       "h": "مثال المحاضرة بالـ loops",
-       "cnt": "مثال تدريب متوقع على الفكرة",
-       "q": "Lecture 3, slide 9: a 10 V source and four resistors\n(5 Ω, 5 Ω, 10 Ω, 5 Ω), branches named as below.\nUsing the loop (tie-set) method, find all branch\ncurrents and voltages.\n\ns : 0→1   E = 10 V\nr1: 1→2   5 Ω\nr2: 2→0   5 Ω\nr3: 2→3   10 Ω\nr4: 3→0   5 Ω\n\nTree = s, r1, r3      Links = r2, r4",
+       "h": "حل بالـ loops — فاينل 2025-2026 Q1 [15]",
+       "cnt": "على نمط فاينل 2025-2026 Q1، بأرقام جديدة (الفكرة جت مرة على الأقل)",
+       "q": "The circuit below has 4 nodes (ground = 0) and 6\nbranches.\n(1) For the tree {a, b, d}, write the tie-set matrix\n    B.\n(2) Write Z, E and I_B, and form the loop equation.\n(3) Find the link currents.\n(4) Find the current and voltage of every branch,\n    and check KCL at node 1.\n\na: 0→1   E = 6 V   (Z = 0)\nb: 1→2   1 Ω\nc: 2→0   2 Ω\nd: 2→3   1 Ω\ne: 3→0   2 Ω ,  IB = 1 A\nf: 1→3   2 Ω",
        "steps": [
         {
-         "d": "اكتب B",
-         "p": "        s   r1   r2   r3   r4\nr2  [  1    1    1    0    0 ]\nr4  [  1    1    0    1    1 ]",
-         "tip": "لفة <bdi dir=\"ltr\">r2</bdi> بتمشي <bdi dir=\"ltr\">2→0</bdi> وترجع <bdi dir=\"ltr\">0→1→2</bdi> على <bdi dir=\"ltr\">s</bdi> و <bdi dir=\"ltr\">r1</bdi>. ولفة <bdi dir=\"ltr\">r4</bdi> بتمشي <bdi dir=\"ltr\">3→0</bdi> وترجع <bdi dir=\"ltr\">0→1→2→3</bdi> على <bdi dir=\"ltr\">s</bdi> و <bdi dir=\"ltr\">r1</bdi> و <bdi dir=\"ltr\">r3</bdi>. كلهم مع الأسهم فـ <bdi dir=\"ltr\">+1</bdi>."
+         "d": "أولًا: B",
+         "p": "        a    b    d  |  c    e    f\nc   [  +1   +1    0  | +1    0    0 ]\ne   [  +1   +1   +1  |  0   +1    0 ]\nf   [   0   −1   −1  |  0    0   +1 ]",
+         "tip": "لفة <bdi dir=\"ltr\">c</bdi> بترجع <bdi dir=\"ltr\">0→1→2</bdi> على <bdi dir=\"ltr\">a</bdi> و <bdi dir=\"ltr\">b</bdi>. لفة <bdi dir=\"ltr\">e</bdi> بترجع <bdi dir=\"ltr\">0→1→2→3</bdi> على <bdi dir=\"ltr\">a</bdi> و <bdi dir=\"ltr\">b</bdi> و <bdi dir=\"ltr\">d</bdi>. ولفة <bdi dir=\"ltr\">f (1→3)</bdi> بترجع <bdi dir=\"ltr\">3→2→1</bdi> عكس <bdi dir=\"ltr\">d</bdi> وعكس <bdi dir=\"ltr\">b</bdi>.",
+         "fig": "<svg viewBox=\"0 0 400 262\" width=\"100%\" style=\"max-width:380px;display:block;margin:auto;direction:ltr\" role=\"img\" font-family=\"IBM Plex Sans Arabic, sans-serif\"><line x1=\"187.12310564686962\" y1=\"141.49414159066896\" x2=\"62.876894353130396\" y2=\"194.50585840933104\" stroke=\"#2f6fde\" stroke-width=\"3\"/><polygon points=\"121.1,169.6 132.4,159.6 136.2,168.5\" fill=\"#2f6fde\"/><text x=\"118.72098103923547\" y=\"153.2835493107081\" fill=\"#2f6fde\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">a</text><line x1=\"59.38623068725162\" y1=\"189.61257137277488\" x2=\"190.6137693127484\" y2=\"44.38742862722512\" stroke=\"#2f6fde\" stroke-width=\"3\"/><polygon points=\"127.8,113.9 121.9,127.7 114.6,121.2\" fill=\"#2f6fde\"/><text x=\"136.871347002543\" y=\"127.72712078543042\" fill=\"#2f6fde\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">b</text><line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"122\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"200.0,89.2 195.1,74.9 204.9,74.9\" fill=\"currentColor\"/><text x=\"214\" y=\"85\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">c</text><line x1=\"209.3862306872516\" y1=\"44.38742862722512\" x2=\"340.6137693127484\" y2=\"189.61257137277488\" stroke=\"#2f6fde\" stroke-width=\"3\"/><polygon points=\"277.8,120.1 264.6,112.8 271.9,106.3\" fill=\"#2f6fde\"/><text x=\"263.128652997457\" y=\"127.72712078543042\" fill=\"#2f6fde\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">d</text><line x1=\"337.1231056468696\" y1=\"194.50585840933104\" x2=\"212.87689435313038\" y2=\"141.49414159066896\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"271.1,166.4 286.2,167.5 282.4,176.4\" fill=\"currentColor\"/><text x=\"281.2790189607645\" y=\"153.2835493107081\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">e</text><line x1=\"64\" y1=\"200\" x2=\"336\" y2=\"200\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"204.2,200.0 189.9,204.9 189.9,195.1\" fill=\"currentColor\"/><text x=\"200\" y=\"216\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">f</text><circle cx=\"200\" cy=\"136\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"200\" y=\"137\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">0</text><circle cx=\"50\" cy=\"200\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"50\" y=\"201\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">1</text><circle cx=\"200\" cy=\"34\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"200\" y=\"35\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">2</text><circle cx=\"350\" cy=\"200\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"350\" y=\"201\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">3</text><line x1=\"10\" y1=\"248\" x2=\"34\" y2=\"248\" stroke=\"#2f6fde\" stroke-width=\"3\"/><text x=\"40\" y=\"248\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"start\" dominant-baseline=\"middle\">tree (twigs)</text><line x1=\"140\" y1=\"248\" x2=\"164\" y2=\"248\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><text x=\"170\" y=\"248\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"start\" dominant-baseline=\"middle\">links</text></svg>"
         },
         {
-         "d": "اكتب Z و E و I_B",
-         "p": "Z  = diag(0, 5, 5, 10, 5)\nE  = [10, 0, 0, 0, 0]ᵀ\nIB = 0",
-         "tip": "الـ <bdi dir=\"ltr\">Z</bdi> مصفوفة قطرية بقيمة مقاومة كل فرع بنفس ترتيب الأعمدة. مصدر الجهد مقاومته <bdi dir=\"ltr\">0</bdi>، ومفيش مصادر تيار."
+         "d": "ثانيًا: المعادلة",
+         "p": "Z  = diag(0, 1, 1, 2, 2, 2)      (a, b, d, c, e, f)\nE  = [6, 0, 0, 0, 0, 0]ᵀ\nIB = [0, 0, 0, 0, 1, 0]ᵀ\n\n[  3   1  −1 ] [Ic]   [ 6 ]\n[  1   4  −2 ] [Ie] = [ 4 ]\n[ −1  −2   4 ] [If]   [ 0 ]",
+         "tip": "الـ <bdi dir=\"ltr\">Z</bdi> قطرية بنفس ترتيب الأعمدة. والطرف اليمين = <bdi dir=\"ltr\">B E − B Z I_B</bdi>، والـ <bdi dir=\"ltr\">I_B</bdi> موجود في الفرع <bdi dir=\"ltr\">e</bdi> بس، فـ <bdi dir=\"ltr\">B Z I_B = [0, 2, 0]</bdi>."
         },
         {
-         "d": "كوّن المعادلة",
-         "p": "B Z Bᵀ = [ 10   5 ]       B E = [ 10 ]\n        [  5  20 ]             [ 10 ]",
-         "tip": "الـ <bdi dir=\"ltr\">B Z Bᵀ</bdi>: كل عنصر على القطر = مجموع مقاومات اللفة، واللي برا القطر = مقاومات الفروع المشتركة بين اللفتين بالإشارة."
+         "d": "ثالثًا: تيارات الـ links",
+         "p": "Ic = 2 A     Ie = 1 A     If = 1 A",
+         "tip": "تلات معادلات في تلات مجاهيل: حلهم على الآلة بـ <bdi dir=\"ltr\">MODE 5 2</bdi>."
         },
         {
-         "d": "حل",
-         "p": "10 I2 + 5 I4 = 10\n 5 I2 + 20 I4 = 10\n→  I2 = 6/7 A ,  I4 = 2/7 A",
-         "tip": "معادلتين في مجهولين: حلهم على الآلة بـ <bdi dir=\"ltr\">MODE 5 1</bdi>، أو بالتعويض."
+         "d": "رابعًا: كل الفروع",
+         "p": "        a    b    c    d    e    f\nJ  = [  3    2    2    0    1    1 ]  A\nV  = [ −6    2    4    0    4    2 ]  V\n\nKCL node 1:  −Ja + Jb + Jf = −3 + 2 + 1 = 0   ✔",
+         "tip": "الـ <bdi dir=\"ltr\">J = Bᵀ I_L</bdi> (اقرا <bdi dir=\"ltr\">B</bdi> بالأعمدة)، والـ <bdi dir=\"ltr\">V = Z (J + I_B) − E</bdi>. تيار المقاومة في <bdi dir=\"ltr\">e</bdi> الحقيقي = <bdi dir=\"ltr\">J + I_B = 2 A</bdi>. وعند <bdi dir=\"ltr\">node 1</bdi>: داخل <bdi dir=\"ltr\">a = 3</bdi>، وخارج <bdi dir=\"ltr\">b + f = 2 + 1</bdi>."
         },
         {
-         "d": "تيارات الفروع",
-         "p": "J = Bᵀ IL\nJs = Jr1 = 6/7 + 2/7 = 8/7 A\nJr2 = 6/7 A     Jr3 = Jr4 = 2/7 A",
-         "tip": "عمود <bdi dir=\"ltr\">s</bdi> في <bdi dir=\"ltr\">B</bdi> هو <bdi dir=\"ltr\">[1, 1]</bdi>، فتيّاره مجموع اللفتين. وعمود <bdi dir=\"ltr\">r3</bdi> هو <bdi dir=\"ltr\">[0, 1]</bdi>، فتيّاره لفة <bdi dir=\"ltr\">r4</bdi> بس."
-        },
-        {
-         "d": "الجهود",
-         "p": "V = Z J − E\nVs = −10   Vr1 = 40/7   Vr2 = 30/7   Vr3 = 20/7   Vr4 = 10/7   (V)",
-         "tip": "لكل مقاومة <bdi dir=\"ltr\">V = R × J</bdi>. ولمصدر الجهد <bdi dir=\"ltr\">V = 0 − 10 = −10</bdi>، يعني البداية (الأرضي) أقل من النهاية بـ <bdi dir=\"ltr\">10</bdi>."
-        },
-        {
-         "d": "الناتج",
-         "p": "IL = [6/7, 2/7] A\nJ  = [8/7, 8/7, 6/7, 2/7, 2/7] A        (s, r1, r2, r3, r4)\nV  = [−10, 40/7, 30/7, 20/7, 10/7] V",
-         "tip": "ده الحل النهائي."
+         "d": "راجع KVL بصف من B",
+         "p": "row c:  Va + Vb + Vc = −6 + 2 + 4 = 0   ✔",
+         "tip": "كل صف في <bdi dir=\"ltr\">B</bdi> هو <bdi dir=\"ltr\">loop</bdi>، فـ <bdi dir=\"ltr\">B·V_B = 0</bdi>: مجموع جهود فروع اللفة بالإشارة = صفر."
         }
        ],
-       "lvl": 3
+       "lvl": 1,
+       "qfig": "<svg viewBox=\"0 0 610 270\" width=\"100%\" style=\"max-width:580px;display:block;margin:auto;direction:ltr\" role=\"img\" font-family=\"IBM Plex Sans Arabic, sans-serif\"><line x1=\"70\" y1=\"230\" x2=\"545\" y2=\"230\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"70\" y1=\"230\" x2=\"70\" y2=\"173\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"70\" y1=\"137\" x2=\"70\" y2=\"80\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"70\" cy=\"155\" r=\"18\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"70\" y=\"147\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" dominant-baseline=\"middle\">+</text><text x=\"70\" y=\"164\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" dominant-baseline=\"middle\">−</text><text x=\"44\" y=\"149\" fill=\"currentColor\" font-size=\"12\" text-anchor=\"end\" dominant-baseline=\"middle\">6 V</text><text x=\"44\" y=\"167\" fill=\"#2f6fde\" font-size=\"13\" text-anchor=\"end\" font-weight=\"600\" dominant-baseline=\"middle\">a</text><polygon points=\"96.0,144.8 100.9,159.1 91.1,159.1\" fill=\"#2f6fde\"/><line x1=\"70\" y1=\"80\" x2=\"143\" y2=\"80\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"187\" y1=\"80\" x2=\"260\" y2=\"80\" stroke=\"currentColor\" stroke-width=\"1.6\"/><rect x=\"143\" y=\"72\" width=\"44\" height=\"16\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"165\" y=\"62\" fill=\"currentColor\" font-size=\"12\" text-anchor=\"middle\" dominant-baseline=\"middle\">1 Ω</text><text x=\"165\" y=\"100\" fill=\"#2f6fde\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">b</text><polygon points=\"203.2,80.0 188.9,84.9 188.9,75.1\" fill=\"#2f6fde\"/><line x1=\"260\" y1=\"80\" x2=\"260\" y2=\"133\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"260\" y1=\"177\" x2=\"260\" y2=\"230\" stroke=\"currentColor\" stroke-width=\"1.6\"/><rect x=\"252\" y=\"133\" width=\"16\" height=\"44\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"290\" y=\"147\" fill=\"currentColor\" font-size=\"12\" text-anchor=\"start\" dominant-baseline=\"middle\">2 Ω</text><text x=\"242\" y=\"155\" fill=\"#2f6fde\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">c</text><polygon points=\"276.0,189.2 271.1,174.9 280.9,174.9\" fill=\"#2f6fde\"/><line x1=\"260\" y1=\"80\" x2=\"328\" y2=\"80\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"372\" y1=\"80\" x2=\"440\" y2=\"80\" stroke=\"currentColor\" stroke-width=\"1.6\"/><rect x=\"328\" y=\"72\" width=\"44\" height=\"16\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"350\" y=\"62\" fill=\"currentColor\" font-size=\"12\" text-anchor=\"middle\" dominant-baseline=\"middle\">1 Ω</text><text x=\"350\" y=\"100\" fill=\"#2f6fde\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">d</text><polygon points=\"388.2,80.0 373.9,84.9 373.9,75.1\" fill=\"#2f6fde\"/><line x1=\"440\" y1=\"80\" x2=\"440\" y2=\"133\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"440\" y1=\"177\" x2=\"440\" y2=\"230\" stroke=\"currentColor\" stroke-width=\"1.6\"/><rect x=\"432\" y=\"133\" width=\"16\" height=\"44\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"470\" y=\"147\" fill=\"currentColor\" font-size=\"12\" text-anchor=\"start\" dominant-baseline=\"middle\">2 Ω</text><text x=\"422\" y=\"155\" fill=\"#2f6fde\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">e</text><polygon points=\"456.0,189.2 451.1,174.9 460.9,174.9\" fill=\"#2f6fde\"/><line x1=\"440\" y1=\"80\" x2=\"545\" y2=\"80\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"545\" y1=\"80\" x2=\"545\" y2=\"137\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"545\" y1=\"173\" x2=\"545\" y2=\"230\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"545\" cy=\"155\" r=\"18\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"545\" y1=\"145\" x2=\"545\" y2=\"161\" stroke=\"currentColor\" stroke-width=\"1.6\"/><polygon points=\"545.0,166.0 541.5,155.8 548.5,155.8\" fill=\"currentColor\"/><text x=\"571\" y=\"155\" fill=\"currentColor\" font-size=\"12\" text-anchor=\"start\" dominant-baseline=\"middle\">1 A</text><line x1=\"70\" y1=\"80\" x2=\"70\" y2=\"30\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"70\" y1=\"30\" x2=\"233\" y2=\"30\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"277\" y1=\"30\" x2=\"440\" y2=\"30\" stroke=\"currentColor\" stroke-width=\"1.6\"/><rect x=\"233\" y=\"22\" width=\"44\" height=\"16\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"255\" y=\"12\" fill=\"currentColor\" font-size=\"12\" text-anchor=\"middle\" dominant-baseline=\"middle\">2 Ω</text><text x=\"255\" y=\"50\" fill=\"#2f6fde\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">f</text><polygon points=\"293.2,30.0 278.9,34.9 278.9,25.1\" fill=\"#2f6fde\"/><line x1=\"440\" y1=\"30\" x2=\"440\" y2=\"80\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"70\" cy=\"80\" r=\"3.5\" fill=\"currentColor\"/><text x=\"56\" y=\"80\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">1</text><circle cx=\"260\" cy=\"80\" r=\"3.5\" fill=\"currentColor\"/><text x=\"260\" y=\"66\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">2</text><circle cx=\"440\" cy=\"80\" r=\"3.5\" fill=\"currentColor\"/><text x=\"454\" y=\"68\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">3</text><circle cx=\"260\" cy=\"230\" r=\"3.5\" fill=\"currentColor\"/><line x1=\"248\" y1=\"244\" x2=\"272\" y2=\"244\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"253\" y1=\"249\" x2=\"267\" y2=\"249\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"257\" y1=\"254\" x2=\"263\" y2=\"254\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"290\" y=\"246\" fill=\"currentColor\" font-size=\"12\" text-anchor=\"start\" dominant-baseline=\"middle\">0 (ground)</text></svg>"
       },
       {
-       "k": "ex",
-       "h": "مراجعة سريعة من غير مصفوفات",
-       "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">10 + 5 = 15 Ω  ∥  5 Ω  = 3.75 Ω\n3.75 + 5 = 8.75 Ω\nI = 10 / 8.75 = 8/7 A   ✔</pre>"
+       "k": "fix",
+       "h": "خد بالك",
+       "list": [
+        "الـ <bdi dir=\"ltr\">E</bdi> موجب لما السهم رايح من <bdi dir=\"ltr\">−</bdi> لـ <bdi dir=\"ltr\">+</bdi> جوه المصدر (زي <bdi dir=\"ltr\">a</bdi> هنا: <bdi dir=\"ltr\">0→1</bdi> والـ <bdi dir=\"ltr\">+</bdi> عند <bdi dir=\"ltr\">1</bdi>).",
+        "الـ <bdi dir=\"ltr\">I_B</bdi> بيدخل في الطرف اليمين بس في فرعه، والتيار الحقيقي في المقاومة = <bdi dir=\"ltr\">J + I_B</bdi>.",
+        "جهد مصدر الجهد = <bdi dir=\"ltr\">−E</bdi>، لأن <bdi dir=\"ltr\">V =</bdi> بداية <bdi dir=\"ltr\">−</bdi> نهاية.",
+        "لو عرفت تيارات الـ <bdi dir=\"ltr\">links</bdi> بس، كل الفروع بتطلع من <bdi dir=\"ltr\">J = Bᵀ I_L</bdi>: اقرا <bdi dir=\"ltr\">B</bdi> بالأعمدة."
+       ]
       }
      ]
     },
     {
-     "n": "نفس المثال بالـ cut-set",
+     "n": "النوع 5: حل الدايرة بالـ cut-set",
      "b": [
       {
+       "k": "law",
+       "h": "القوانين",
+       "tex": [
+        "J_B = Y_B\\,(V_B + E_B) - I_B",
+        "C\\,J_B = 0\\qquad V_B = C^{T} V_T",
+        "(C\\,Y_B\\,C^{T})\\,V_T = C\\,I_B - C\\,Y_B\\,E_B"
+       ]
+      },
+      {
+       "k": "ex",
+       "h": "الفكرة والاختصارات",
+       "list": [
+        "كل صف في <bdi dir=\"ltr\">C</bdi> هو <bdi dir=\"ltr\">node pair</bdi>، فـ <bdi dir=\"ltr\">KCL</bdi> عليه = <bdi dir=\"ltr\">C J_B = 0</bdi>. وكل عمود بيكتب جهد فرع بدلالة جهود الـ <bdi dir=\"ltr\">twigs: V_B = Cᵀ V_T</bdi> (السلايدز بتسميها <bdi dir=\"ltr\">E_N</bdi>).",
+        "الـ <bdi dir=\"ltr\">Y_B</bdi> قطرية: <bdi dir=\"ltr\">Y = 1/Z</bdi> لكل فرع.",
+        "لو الـ <bdi dir=\"ltr\">twigs</bdi> كلها رايحة للأرضي، جهود الـ <bdi dir=\"ltr\">twigs</bdi> هي نفسها جهود الـ <bdi dir=\"ltr\">nodes</bdi>.",
+        "اختار الطريقة: الـ <bdi dir=\"ltr\">loops</bdi> أسهل مع مصادر جهد، والـ <bdi dir=\"ltr\">cut-set</bdi> أسهل مع مصادر تيار."
+       ]
+      },
+      {
        "type": "prob",
-       "h": "نفس المثال بالـ cut-set",
-       "cnt": "مثال تدريب متوقع على الفكرة",
-       "q": "Solve the same circuit by the cut-set method.\n(The source is merged with r1, since Y = 1/Z cannot\nbe used for Z = 0.)\n\ng : 0→2   E = 10 V , 5 Ω\nr2: 2→0   5 Ω\nr3: 2→3   10 Ω\nr4: 3→0   5 Ω\n\nTree = r2, r4      Links = g, r3",
+       "h": "حل بالـ cut-set — مثال محاضرة 3 [15]",
+       "cnt": "مثال المحاضرة (سلايد 9)، والفكرة متوقعة في الفاينل",
+       "q": "Lecture 3, slide 9: a 10 V source and four resistors\n(below).\n(1) Merge the source with r1, choose the tree {r2,\n    r4} and write C.\n(2) Write Y, E and form (C Y Cᵀ) V_T = C I_B − C Y\n    E.\n(3) Find the twig voltages, then every branch\n    voltage and current.\n(4) Check the currents with the loop method.\n\ng : 0→2   E = 10 V , 5 Ω\nr2: 2→0   5 Ω\nr3: 2→3   10 Ω\nr4: 3→0   5 Ω\n\nTree = r2, r4      Links = g, r3",
        "steps": [
         {
          "d": "اكتب C",
          "p": "        g   r2   r3   r4\nr2  [ −1    1    1    0 ]     {2} | {0,3}\nr4  [  0    0   −1    1 ]     {3} | {0,2}",
-         "tip": "قطع <bdi dir=\"ltr\">r2</bdi> بيعزل <bdi dir=\"ltr\">node 2</bdi>: الـ <bdi dir=\"ltr\">g</bdi> داخل عليها فـ <bdi dir=\"ltr\">−1</bdi>، والـ <bdi dir=\"ltr\">r3</bdi> خارج منها فـ <bdi dir=\"ltr\">+1</bdi>. وقطع <bdi dir=\"ltr\">r4</bdi> بيعزل <bdi dir=\"ltr\">node 3</bdi>: الـ <bdi dir=\"ltr\">r3</bdi> داخل عليها فـ <bdi dir=\"ltr\">−1</bdi>."
+         "tip": "قطع <bdi dir=\"ltr\">r2</bdi> بيعزل <bdi dir=\"ltr\">node 2</bdi>: الـ <bdi dir=\"ltr\">g</bdi> داخل عليها فـ <bdi dir=\"ltr\">−1</bdi>، والـ <bdi dir=\"ltr\">r3</bdi> خارج منها فـ <bdi dir=\"ltr\">+1</bdi>. وقطع <bdi dir=\"ltr\">r4</bdi> بيعزل <bdi dir=\"ltr\">node 3</bdi>: الـ <bdi dir=\"ltr\">r3</bdi> داخل عليها فـ <bdi dir=\"ltr\">−1</bdi>.",
+         "fig": "<svg viewBox=\"0 0 400 240\" width=\"100%\" style=\"max-width:340px;display:block;margin:auto;direction:ltr\" role=\"img\" font-family=\"IBM Plex Sans Arabic, sans-serif\"><path d=\"M192.2341972528468 178.3512958792702 Q83.43597645297251 159.37601569801836 107.7658027471532 51.64870412072981\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"114.4,133.7 126.4,142.9 118.3,148.3\" fill=\"currentColor\"/><text x=\"103.40518351708076\" y=\"146.06321098861284\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">g</text><path d=\"M107.7658027471532 51.64870412072981 Q166.6410058867569 103.90599607549541 192.2341972528468 178.3512958792702\" fill=\"none\" stroke=\"#2f6fde\" stroke-width=\"3\"/><polygon points=\"160.7,112.9 148.7,103.8 156.8,98.4\" fill=\"#2f6fde\"/><text x=\"145.00769823397295\" y=\"118.32820117735137\" fill=\"#2f6fde\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">r2</text><line x1=\"114\" y1=\"40\" x2=\"286\" y2=\"40\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"204.2,40.0 189.9,44.9 189.9,35.1\" fill=\"currentColor\"/><text x=\"200\" y=\"56\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">r3</text><line x1=\"292.2341972528468\" y1=\"51.64870412072981\" x2=\"207.7658027471532\" y2=\"178.3512958792702\" stroke=\"#2f6fde\" stroke-width=\"3\"/><polygon points=\"247.7,118.5 251.5,103.9 259.6,109.3\" fill=\"#2f6fde\"/><text x=\"236.6871952905945\" y=\"106.12479686039633\" fill=\"#2f6fde\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">r4</text><circle cx=\"200\" cy=\"190\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"200\" y=\"191\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">0</text><circle cx=\"100\" cy=\"40\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"100\" y=\"41\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">2</text><circle cx=\"300\" cy=\"40\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"300\" y=\"41\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">3</text><line x1=\"10\" y1=\"226\" x2=\"34\" y2=\"226\" stroke=\"#2f6fde\" stroke-width=\"3\"/><text x=\"40\" y=\"226\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"start\" dominant-baseline=\"middle\">tree (twigs)</text><line x1=\"140\" y1=\"226\" x2=\"164\" y2=\"226\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><text x=\"170\" y=\"226\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"start\" dominant-baseline=\"middle\">links</text></svg>"
         },
         {
          "d": "اكتب Y و E",
@@ -755,321 +379,272 @@ window.SUBJECT={
          "tip": "نفس التيارات اللي طلعت بالـ <bdi dir=\"ltr\">loops</bdi> بالظبط، وده تأكيد إن الطريقتين صح."
         },
         {
-         "d": "الناتج",
-         "p": "—",
-         "tip": "الطريقتين بيدّوا نفس النتيجة. الـ <bdi dir=\"ltr\">loops</bdi> أسهل لما فيه مصادر جهد، والـ <bdi dir=\"ltr\">cut-set</bdi> أسهل لما فيه مصادر تيار."
+         "d": "المراجعة بالـ loops",
+         "p": "Tree = s, r1, r3   Links = r2, r4\n[10  5] [I2]   [10]\n[ 5 20] [I4] = [10]   →   I2 = 6/7 , I4 = 2/7\nJ = [8/7, 8/7, 6/7, 2/7, 2/7] A   ✔",
+         "tip": "نفس التيارات اللي طلعت بالـ <bdi dir=\"ltr\">cut-set</bdi>. الطريقتين بيدّوا نفس النتيجة دايمًا.",
+         "fig": "<svg viewBox=\"0 0 400 240\" width=\"100%\" style=\"max-width:360px;display:block;margin:auto;direction:ltr\" role=\"img\" font-family=\"IBM Plex Sans Arabic, sans-serif\"><line x1=\"190.10050506338834\" y1=\"180.10050506338834\" x2=\"59.89949493661166\" y2=\"49.89949493661166\" stroke=\"#2f6fde\" stroke-width=\"3\"/><polygon points=\"122.0,112.0 135.6,118.7 128.7,125.6\" fill=\"#2f6fde\"/><text x=\"136.31370849898477\" y=\"103.68629150101523\" fill=\"#2f6fde\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">s</text><line x1=\"64\" y1=\"40\" x2=\"186\" y2=\"40\" stroke=\"#2f6fde\" stroke-width=\"3\"/><polygon points=\"129.2,40.0 114.9,44.9 114.9,35.1\" fill=\"#2f6fde\"/><text x=\"125\" y=\"56\" fill=\"#2f6fde\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">r1</text><line x1=\"200\" y1=\"54\" x2=\"200\" y2=\"176\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"200.0,119.2 195.1,104.9 204.9,104.9\" fill=\"currentColor\"/><text x=\"216\" y=\"115\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">r2</text><line x1=\"214\" y1=\"40\" x2=\"336\" y2=\"40\" stroke=\"#2f6fde\" stroke-width=\"3\"/><polygon points=\"279.2,40.0 264.9,44.9 264.9,35.1\" fill=\"#2f6fde\"/><text x=\"275\" y=\"56\" fill=\"#2f6fde\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">r3</text><line x1=\"340.1005050633883\" y1=\"49.89949493661166\" x2=\"209.89949493661166\" y2=\"180.10050506338834\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"272.0,118.0 278.7,104.4 285.6,111.3\" fill=\"currentColor\"/><text x=\"263.68629150101526\" y=\"103.68629150101523\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">r4</text><circle cx=\"200\" cy=\"190\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"200\" y=\"191\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">0</text><circle cx=\"50\" cy=\"40\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"50\" y=\"41\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">1</text><circle cx=\"200\" cy=\"40\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"200\" y=\"41\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">2</text><circle cx=\"350\" cy=\"40\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"350\" y=\"41\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">3</text><line x1=\"10\" y1=\"226\" x2=\"34\" y2=\"226\" stroke=\"#2f6fde\" stroke-width=\"3\"/><text x=\"40\" y=\"226\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"start\" dominant-baseline=\"middle\">tree (twigs)</text><line x1=\"140\" y1=\"226\" x2=\"164\" y2=\"226\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><text x=\"170\" y=\"226\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"start\" dominant-baseline=\"middle\">links</text></svg>"
         }
        ],
-       "lvl": 3
-      }
-     ]
-    },
-    {
-     "n": "خلي بالك",
-     "b": [
+       "lvl": 1,
+       "qfig": "<svg viewBox=\"0 0 520 250\" width=\"100%\" style=\"max-width:480px;display:block;margin:auto;direction:ltr\" role=\"img\" font-family=\"IBM Plex Sans Arabic, sans-serif\"><line x1=\"70\" y1=\"210\" x2=\"440\" y2=\"210\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"70\" y1=\"210\" x2=\"70\" y2=\"153\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"70\" y1=\"117\" x2=\"70\" y2=\"60\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"70\" cy=\"135\" r=\"18\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"70\" y=\"127\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" dominant-baseline=\"middle\">+</text><text x=\"70\" y=\"144\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" dominant-baseline=\"middle\">−</text><text x=\"44\" y=\"129\" fill=\"currentColor\" font-size=\"12\" text-anchor=\"end\" dominant-baseline=\"middle\">10 V</text><text x=\"44\" y=\"147\" fill=\"#2f6fde\" font-size=\"13\" text-anchor=\"end\" font-weight=\"600\" dominant-baseline=\"middle\">s</text><polygon points=\"96.0,124.8 100.9,139.1 91.1,139.1\" fill=\"#2f6fde\"/><line x1=\"70\" y1=\"60\" x2=\"143\" y2=\"60\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"187\" y1=\"60\" x2=\"260\" y2=\"60\" stroke=\"currentColor\" stroke-width=\"1.6\"/><rect x=\"143\" y=\"52\" width=\"44\" height=\"16\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"165\" y=\"42\" fill=\"currentColor\" font-size=\"12\" text-anchor=\"middle\" dominant-baseline=\"middle\">5 Ω</text><text x=\"165\" y=\"80\" fill=\"#2f6fde\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">r1</text><polygon points=\"203.2,60.0 188.9,64.9 188.9,55.1\" fill=\"#2f6fde\"/><line x1=\"260\" y1=\"60\" x2=\"260\" y2=\"113\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"260\" y1=\"157\" x2=\"260\" y2=\"210\" stroke=\"currentColor\" stroke-width=\"1.6\"/><rect x=\"252\" y=\"113\" width=\"16\" height=\"44\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"290\" y=\"127\" fill=\"currentColor\" font-size=\"12\" text-anchor=\"start\" dominant-baseline=\"middle\">5 Ω</text><text x=\"242\" y=\"135\" fill=\"#2f6fde\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">r2</text><polygon points=\"276.0,169.2 271.1,154.9 280.9,154.9\" fill=\"#2f6fde\"/><line x1=\"260\" y1=\"60\" x2=\"328\" y2=\"60\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"372\" y1=\"60\" x2=\"440\" y2=\"60\" stroke=\"currentColor\" stroke-width=\"1.6\"/><rect x=\"328\" y=\"52\" width=\"44\" height=\"16\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"350\" y=\"42\" fill=\"currentColor\" font-size=\"12\" text-anchor=\"middle\" dominant-baseline=\"middle\">10 Ω</text><text x=\"350\" y=\"80\" fill=\"#2f6fde\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">r3</text><polygon points=\"388.2,60.0 373.9,64.9 373.9,55.1\" fill=\"#2f6fde\"/><line x1=\"440\" y1=\"60\" x2=\"440\" y2=\"113\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"440\" y1=\"157\" x2=\"440\" y2=\"210\" stroke=\"currentColor\" stroke-width=\"1.6\"/><rect x=\"432\" y=\"113\" width=\"16\" height=\"44\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"470\" y=\"127\" fill=\"currentColor\" font-size=\"12\" text-anchor=\"start\" dominant-baseline=\"middle\">5 Ω</text><text x=\"422\" y=\"135\" fill=\"#2f6fde\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">r4</text><polygon points=\"456.0,169.2 451.1,154.9 460.9,154.9\" fill=\"#2f6fde\"/><circle cx=\"70\" cy=\"60\" r=\"3.5\" fill=\"currentColor\"/><text x=\"56\" y=\"52\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">1</text><circle cx=\"260\" cy=\"60\" r=\"3.5\" fill=\"currentColor\"/><text x=\"260\" y=\"46\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">2</text><circle cx=\"440\" cy=\"60\" r=\"3.5\" fill=\"currentColor\"/><text x=\"454\" y=\"52\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">3</text><circle cx=\"260\" cy=\"210\" r=\"3.5\" fill=\"currentColor\"/><line x1=\"248\" y1=\"224\" x2=\"272\" y2=\"224\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"253\" y1=\"229\" x2=\"267\" y2=\"229\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"257\" y1=\"234\" x2=\"263\" y2=\"234\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"290\" y=\"226\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"start\" dominant-baseline=\"middle\">0</text></svg>"
+      },
       {
        "k": "fix",
-       "h": "أخطاء تاخد بالك منها",
+       "h": "خد بالك",
        "list": [
-        "متخلطش تيار الفرع <bdi dir=\"ltr\"><code>J</code></bdi> بمصدر التيار <bdi dir=\"ltr\"><code>I_B</code></bdi>. تيار المقاومة الحقيقي = <bdi dir=\"ltr\"><code>J + I_B</code></bdi>.",
-        "مصدر جهد لوحده مقاومته صفر، فمينفعش يدخل في <bdi dir=\"ltr\"><code>Y</code></bdi>. استخدم الـ <bdi dir=\"ltr\">loops</bdi>، أو ادمجه مع مقاومة على التوالي.",
-        "رتّب أعمدة <bdi dir=\"ltr\"><code>B</code></bdi> و <bdi dir=\"ltr\"><code>Z</code></bdi> و <bdi dir=\"ltr\"><code>E</code></bdi> بنفس ترتيب الفروع قبل ما تضرب.",
-        "السلايدات بتستخدم رموز قريبة من بعض <bdi dir=\"ltr\">(JB</bdi> و <bdi dir=\"ltr\">IB</bdi> و <bdi dir=\"ltr\">Is</bdi>)، فالتزم برموز ثابتة وانت بتحل."
+        "مصدر جهد لوحده <bdi dir=\"ltr\">(Z = 0)</bdi> مينفعش يتحسب له <bdi dir=\"ltr\">Y = 1/Z</bdi>. ادمجه مع المقاومة اللي على التوالي معاه كفرع واحد <bdi dir=\"ltr\">(E</bdi> و<bdi dir=\"ltr\">R</bdi>).",
+        "الإشارة في <bdi dir=\"ltr\">C</bdi>: الفرع اللي داخل على المجموعة المعزولة عكس اتجاه الـ <bdi dir=\"ltr\">twig</bdi> الخارج منها.",
+        "الـ <bdi dir=\"ltr\">J = Y (V + E) − I_B</bdi>، فمتنساش تزوّد <bdi dir=\"ltr\">E</bdi> لفرع المصدر."
        ]
-      }
-     ]
-    },
-    {
-     "n": "سؤال شامل",
-     "b": [
-      {
-       "type": "prob",
-       "h": "سؤال شامل على المحاضرة — فاينل 2025-2026 Q1 [15]",
-       "cnt": "على نمط فاينل 2025-2026 Q1، بأرقام جديدة (الفكرة جت مرة على الأقل)",
-       "q": "The circuit below has 4 nodes (ground = 0) and 6\nbranches.\n(1) For the tree {a, b, d}, write the tie-set matrix\n    B.\n(2) Write Z, E and I_B, and form the loop equation.\n(3) Find the link currents.\n(4) Find the current and voltage of every branch,\n    and check KCL at node 1.\n\na: 0→1   E = 6 V   (Z = 0)\nb: 1→2   1 Ω\nc: 2→0   2 Ω\nd: 2→3   1 Ω\ne: 3→0   2 Ω ,  IB = 1 A\nf: 1→3   2 Ω",
-       "steps": [
-        {
-         "d": "أولًا: B",
-         "p": "        a    b    d  |  c    e    f\nc   [  +1   +1    0  | +1    0    0 ]\ne   [  +1   +1   +1  |  0   +1    0 ]\nf   [   0   −1   −1  |  0    0   +1 ]",
-         "tip": "لفة <bdi dir=\"ltr\">c</bdi> بترجع <bdi dir=\"ltr\">0→1→2</bdi> على <bdi dir=\"ltr\">a</bdi> و <bdi dir=\"ltr\">b</bdi>. لفة <bdi dir=\"ltr\">e</bdi> بترجع <bdi dir=\"ltr\">0→1→2→3</bdi> على <bdi dir=\"ltr\">a</bdi> و <bdi dir=\"ltr\">b</bdi> و <bdi dir=\"ltr\">d</bdi>. ولفة <bdi dir=\"ltr\">f (1→3)</bdi> بترجع <bdi dir=\"ltr\">3→2→1</bdi> عكس <bdi dir=\"ltr\">d</bdi> وعكس <bdi dir=\"ltr\">b</bdi>."
-        },
-        {
-         "d": "ثانيًا: المعادلة",
-         "p": "Z  = diag(0, 1, 1, 2, 2, 2)      (a, b, d, c, e, f)\nE  = [6, 0, 0, 0, 0, 0]ᵀ\nIB = [0, 0, 0, 0, 1, 0]ᵀ\n\n[  3   1  −1 ] [Ic]   [ 6 ]\n[  1   4  −2 ] [Ie] = [ 4 ]\n[ −1  −2   4 ] [If]   [ 0 ]",
-         "tip": "الـ <bdi dir=\"ltr\">Z</bdi> قطرية بنفس ترتيب الأعمدة. والطرف اليمين = <bdi dir=\"ltr\">B E − B Z I_B</bdi>، والـ <bdi dir=\"ltr\">I_B</bdi> موجود في الفرع <bdi dir=\"ltr\">e</bdi> بس، فـ <bdi dir=\"ltr\">B Z I_B = [0, 2, 0]</bdi>."
-        },
-        {
-         "d": "ثالثًا: تيارات الـ links",
-         "p": "Ic = 2 A     Ie = 1 A     If = 1 A",
-         "tip": "تلات معادلات في تلات مجاهيل: حلهم على الآلة بـ <bdi dir=\"ltr\">MODE 5 2</bdi>."
-        },
-        {
-         "d": "رابعًا: كل الفروع",
-         "p": "        a    b    c    d    e    f\nJ  = [  3    2    2    0    1    1 ]  A\nV  = [ −6    2    4    0    4    2 ]  V\n\nKCL node 1:  −Ja + Jb + Jf = −3 + 2 + 1 = 0   ✔",
-         "tip": "الـ <bdi dir=\"ltr\">J = Bᵀ I_L</bdi> (اقرا <bdi dir=\"ltr\">B</bdi> بالأعمدة)، والـ <bdi dir=\"ltr\">V = Z (J + I_B) − E</bdi>. تيار المقاومة في <bdi dir=\"ltr\">e</bdi> الحقيقي = <bdi dir=\"ltr\">J + I_B = 2 A</bdi>. وعند <bdi dir=\"ltr\">node 1</bdi>: داخل <bdi dir=\"ltr\">a = 3</bdi>، وخارج <bdi dir=\"ltr\">b + f = 2 + 1</bdi>."
-        }
-       ],
-       "lvl": 1
       }
      ]
     }
    ]
   },
   {
-   "id": "cad-l4",
-   "t": "محاضرة 4 — أساسيات Verilog",
+   "id": "cad-v1",
+   "t": "أساسيات Verilog (محاضرة 4)",
    "st": "done",
-   "src": "المصدر: CAD_Lec_04 (والـ design flow من رسمة سلايد 14).",
+   "src": "CAD_Lec_04 (سلايد 2–34)، وفاينل 2023-2024 Q1.",
    "stages": [
     {
-     "n": "ملخص الحفظ",
+     "n": "نظري: الـ HDL ومستويات التجريد",
      "b": [
       {
-       "k": "ex",
-       "h": "الـ HDL",
-       "list": [
-        "لغة نصية بتوصف الدواير الرقمية بدل الرسم، وفايدتها الـ <bdi dir=\"ltr\">simulation</bdi> والـ <bdi dir=\"ltr\">synthesis</bdi> التلقائي.",
-        "أشهر لغتين: <bdi dir=\"ltr\">VHDL</bdi> و <bdi dir=\"ltr\">Verilog</bdi>. والـ <bdi dir=\"ltr\">HDL</bdi> بتمثل كل مستويات التجريد ما عدا مستوى الـ <bdi dir=\"ltr\">Material</bdi>.",
-        "لغة <bdi dir=\"ltr\">Verilog</bdi> حساسة لحالة الحروف، وكل سطر بيخلص بـ <bdi dir=\"ltr\"><code>;</code></bdi>، والتعليق <bdi dir=\"ltr\"><code>//</code></bdi> أو <bdi dir=\"ltr\"><code>/* */</code></bdi>."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "القيم والأنواع",
-       "list": [
-        "القيم: <bdi dir=\"ltr\"><code>0</code></bdi> و <bdi dir=\"ltr\"><code>1</code></bdi>، و <bdi dir=\"ltr\"><code>X</code></bdi> مش معروفة، و <bdi dir=\"ltr\"><code>Z</code></bdi> <bdi dir=\"ltr\">high impedance</bdi>.",
-        "النوع <b><bdi dir=\"ltr\">net</bdi></b> (زي <bdi dir=\"ltr\"><code>wire</code></bdi>): توصيلة، لازم حاجة تسوقها طول الوقت.",
-        "النوع <b><bdi dir=\"ltr\">variable</bdi></b> (زي <bdi dir=\"ltr\"><code>reg</code></bdi> و <bdi dir=\"ltr\"><code>integer</code></bdi>): بيخزن القيمة لحد الإسناد الجاي.",
-        "اتجاهات الـ <bdi dir=\"ltr\">ports</bdi>: <bdi dir=\"ltr\"><code>input</code></bdi> و <bdi dir=\"ltr\"><code>output</code></bdi> و <bdi dir=\"ltr\"><code>inout</code></bdi>."
-       ]
-      }
-     ]
-    },
-    {
-     "n": "مستويات التجريد وليه HDL",
-     "b": [
-      {
-       "k": "ex",
-       "h": "مستويات التجريد (من الأعلى للأقل)",
-       "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">System       →  specs: performance, power\nAlgorithmic  →  subsystems: CPU, RAM\nRTL          →  data movement between registers\nGate         →  gates, registers, connections\nCircuit      →  transistors, wires, R, C\nMaterial     →  materials that make transistors</pre>"
-      },
-      {
-       "k": "ex",
-       "h": "ليه انتقلنا من الرسم (schematics) للـ HDL؟",
-       "list": [
-        "النماذج ممكن تبقى أكبر بكتير لأنها نص.",
-        "الرسم كان محتاج <bdi dir=\"ltr\">graphics hardware</bdi> متقدم.",
-        "رموز الرسم بتصغر جدًا مع كبر التصميم.",
-        "النص أسهل في الفهم لعدد أكبر من المهندسين."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "الـ VHDL والـ Verilog",
-       "list": [
-        "الـ <bdi dir=\"ltr\">VHDL = Very high speed integrated circuit Hardware Description Language</bdi>.",
-        "الـ <bdi dir=\"ltr\">Verilog</bdi> مش اختصار، ده اسم تجاري. ومعياره <bdi dir=\"ltr\">IEEE 1364</bdi>، وأهم تحديث سنة <bdi dir=\"ltr\">2001</bdi>.",
-        "الـ <bdi dir=\"ltr\">Design flow</bdi> القديم <bdi dir=\"ltr\">(Classical)</bdi> كان معتمد على الرسم، والحديث <bdi dir=\"ltr\">(Modern)</bdi> معتمد على الـ <bdi dir=\"ltr\">HDL</bdi> والـ <bdi dir=\"ltr\">simulation</bdi> بعد كل خطوة."
-       ]
-      }
-     ]
-    },
-    {
-     "n": "قواعد الكتابة والـ Module",
-     "b": [
-      {
-       "k": "ex",
-       "h": "قواعد الكتابة",
-       "list": [
-        "حساسة لحالة الحروف: <bdi dir=\"ltr\"><code>input</code></bdi> مش <bdi dir=\"ltr\"><code>Input</code></bdi>.",
-        "كل <bdi dir=\"ltr\">assignment</bdi> أو <bdi dir=\"ltr\">declaration</bdi> بيخلص بـ <bdi dir=\"ltr\"><code>;</code></bdi>، وكسر السطر مسموح.",
-        "التعليق: <bdi dir=\"ltr\"><code>//</code></bdi> لسطر، و <bdi dir=\"ltr\"><code>/* */</code></bdi> لأكتر من سطر.",
-        "الأسماء لازم تبدأ بحرف، وممنوع تبقى <bdi dir=\"ltr\">keyword</bdi>."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "أنواع الـ net (من الكتاب)",
-       "list": [
-        "الأنواع: <bdi dir=\"ltr\"><code>wire</code></bdi> و <bdi dir=\"ltr\"><code>wor</code></bdi> و <bdi dir=\"ltr\"><code>wand</code></bdi> و <bdi dir=\"ltr\"><code>tri</code></bdi> و <bdi dir=\"ltr\"><code>supply0</code></bdi> و <bdi dir=\"ltr\"><code>supply1</code></bdi> و <bdi dir=\"ltr\"><code>trior</code></bdi> و <bdi dir=\"ltr\"><code>triand</code></bdi> و <bdi dir=\"ltr\"><code>tri0</code></bdi> و <bdi dir=\"ltr\"><code>tri1</code></bdi> و <bdi dir=\"ltr\"><code>trireg</code></bdi>. الـ <bdi dir=\"ltr\">net</bdi> ليه <bdi dir=\"ltr\">strength</bdi>، والافتراضي <bdi dir=\"ltr\">strong drive (level 6)</bdi>. أما الـ <bdi dir=\"ltr\">variable</bdi> (<bdi dir=\"ltr\"><code>reg</code></bdi> و <bdi dir=\"ltr\"><code>integer</code></bdi>) فمالوش <bdi dir=\"ltr\">strength</bdi>."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "كتابة الأرقام",
-       "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">&lt;size&gt;'&lt;base&gt;&lt;value&gt;      b binary   h hex   d decimal\n4'b1111    8'hFF = 1111_1111    8'd7 = 0000_0111    6'hA = 001010\nno size → 32 bits      no base → decimal integer      _ is ignored</pre>"
-      },
-      {
-       "k": "ex",
-       "h": "الـ Module",
-       "list": [
-        "فيه الواجهة (المداخل والمخارج) ووصف السلوك، والعادة إن كل <bdi dir=\"ltr\">module</bdi> في ملف بنفس اسمه.",
-        "اتجاهات الـ <bdi dir=\"ltr\">ports</bdi>: <bdi dir=\"ltr\"><code>input</code></bdi> و <bdi dir=\"ltr\"><code>output</code></bdi> و <bdi dir=\"ltr\"><code>inout</code></bdi>.",
-        "الـ <bdi dir=\"ltr\"><code>parameter</code></bdi>: ثابت جوه الـ <bdi dir=\"ltr\">module</bdi>، ونوعه اختياري (<bdi dir=\"ltr\"><code>integer</code></bdi> أو <bdi dir=\"ltr\"><code>time</code></bdi> أو <bdi dir=\"ltr\"><code>real</code></bdi> أو <bdi dir=\"ltr\"><code>realtime</code></bdi>).",
-        "الـ <bdi dir=\"ltr\">compiler directive</bdi>: معلومة لأداة المحاكاة، زي <bdi dir=\"ltr\"><code>`timescale</code></bdi> و <bdi dir=\"ltr\"><code>`define</code></bdi>."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "الـ Module",
-       "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">module Name (output wire F,\n             input  wire A, B, C);\n  wire t1;                // internal signal\n  assign t1 = ~A &amp; B;\n  assign F  = t1 | C;\nendmodule</pre>"
-      }
-     ]
-    },
-    {
-     "n": "تكملة من السلايدز",
-     "b": [
-      {
-       "k": "ex",
-       "h": "مستويات التجريد بأمثلة السلايدز (سلايد 6 لـ 11)",
-       "list": [
-        "مستوى <bdi dir=\"ltr\">System</bdi>: مواصفات عامة بس، زي «الجهاز يعمل <bdi dir=\"ltr\">10 TFLOPS</bdi> ومياخدش أكتر من <bdi dir=\"ltr\">100 W</bdi>». مبيحددش نوع الـ <bdi dir=\"ltr\">logic</bdi> ولا الـ <bdi dir=\"ltr\">architecture</bdi>.",
-        "مستوى <bdi dir=\"ltr\">Algorithmic</bdi>: المواصفات بتتقسم <bdi dir=\"ltr\">subsystems</bdi>، زي <bdi dir=\"ltr\">CPU</bdi> للحساب و<bdi dir=\"ltr\">RAM</bdi> للتخزين.",
-        "مستوى <bdi dir=\"ltr\">RTL</bdi>: إزاي الـ <bdi dir=\"ltr\">data</bdi> بتتنقل بين الـ <bdi dir=\"ltr\">subsystems</bdi> وجواها، وإزاي بتتعدل حسب المداخل.",
-        "مستوى <bdi dir=\"ltr\">Gate</bdi>: بوابات و<bdi dir=\"ltr\">registers</bdi>، يعني <bdi dir=\"ltr\">schematic</bdi> بالرسم أو بالنص.",
-        "مستوى <bdi dir=\"ltr\">Circuit</bdi>: البوابات والـ <bdi dir=\"ltr\">registers</bdi> بالـ <bdi dir=\"ltr\">transistors</bdi> والأسلاك والمقاومات والمكثفات.",
-        "مستوى <bdi dir=\"ltr\">Material</bdi>: إزاي المواد بتتشكل عشان تعمل الـ <bdi dir=\"ltr\">transistors</bdi>. ده المستوى الوحيد اللي الـ <bdi dir=\"ltr\">HDL</bdi> مبتمثلهوش."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "الـ HDL والأنواع (سلايد 2 و3 و18 و19 و22)",
-       "list": [
-        "فايدة الـ <bdi dir=\"ltr\">HDL</bdi>: نصمم ونتأكد من السلوك على مستوى عالي، ونأجل تفاصيل التنفيذ لآخر الـ <bdi dir=\"ltr\">design cycle</bdi>.",
-        "الـ <bdi dir=\"ltr\">synthesis</bdi> التلقائي: الأداة بتاخد وصف وظيفي (زي <bdi dir=\"ltr\">truth table</bdi>) وتطلع الدايرة بالبوابات لوحدها.",
-        "كل <bdi dir=\"ltr\">signal</bdi> أو <bdi dir=\"ltr\">constant</bdi> أو <bdi dir=\"ltr\">variable</bdi> لازم يبقى ليه <bdi dir=\"ltr\">data type</bdi>. بعض الأنواع <bdi dir=\"ltr\">synthesizable</bdi>، وبعضها للـ <bdi dir=\"ltr\">modeling</bdi> بس.",
-        "القيم الأربعة <bdi dir=\"ltr\">0</bdi> و<bdi dir=\"ltr\">1</bdi> و<bdi dir=\"ltr\">X</bdi> و<bdi dir=\"ltr\">Z</bdi> ليها <bdi dir=\"ltr\">strength</bdi> بتحل التعارض لو الـ <bdi dir=\"ltr\">signal</bdi> ليه أكتر من <bdi dir=\"ltr\">driver</bdi>. لو مكتبتهاش بتبقى <bdi dir=\"ltr\">strong drive (level 6)</bdi>.",
-        "الـ <bdi dir=\"ltr\">variable</bdi> بياخد <bdi dir=\"ltr\">0</bdi> و<bdi dir=\"ltr\">1</bdi> و<bdi dir=\"ltr\">X</bdi> و<bdi dir=\"ltr\">Z</bdi>، بس مالوش <bdi dir=\"ltr\">strength</bdi>."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "الـ Arrays بأمثلة السلايدز (سلايد 24 و25)",
-       "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">reg [7:0] Mem [0:4095];   // 4096 elements, 8 bits each\ninteger A [1:100];         // 100 integers\n\nMem[2]      // 3rd element (8-bit reg)\nMem[2][7]   // MSB of the 3rd element (1 bit)\nA[2]        // 2nd element, because A starts at 1 (32-bit signed)</pre>"
-      },
-      {
-       "k": "ex",
-       "h": "كتابة الأرقام (سلايد 26 و27)",
-       "list": [
-        "لو كتبت الرقم من غير صيغة بيتعامل <bdi dir=\"ltr\">integer: decimal</bdi> و<bdi dir=\"ltr\">signed</bdi> و<bdi dir=\"ltr\">32 bit</bdi>.",
-        "الشكل <size>'<base><value>، والـ <bdi dir=\"ltr\">size</bdi> اختياري. لو مكتبتوش العرض بيبقى <bdi dir=\"ltr\">32 bit</bdi> بأصفار من الشمال.",
-        "الـ _ للقراءة بس والـ <bdi dir=\"ltr\">compiler</bdi> بيتجاهلها. وحروف الـ <bdi dir=\"ltr\">base</bdi> والقيمة ينفع كابيتال أو سمول <bdi dir=\"ltr\">(b</bdi> أو <bdi dir=\"ltr\">B</bdi>، <bdi dir=\"ltr\">f</bdi> أو <bdi dir=\"ltr\">F</bdi>)."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "أمثلة الأرقام",
-       "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">10            // decimal 10, 32-bit signed\n4'b1111       // 1111\n8'b1011_0000  // 10110000\n8'hFF = 8'hff // 11111111\n6'hA          // 001010 (leading zeros added)\n8'd7          // 00000111\n'b1111        // 32-bit: 0000_000F (hex)\n8'bZ          // ZZZZZZZZ</pre>"
-      },
-      {
-       "k": "ex",
-       "h": "الإسناد بين أنواع مختلفة (سلايد 28)",
-       "list": [
-        "لغة <bdi dir=\"ltr\">Verilog weakly typed</bdi>: بتسمح بالإسناد بين أنواع مختلفة، لأنها بتعامل كل حاجة كمجموعة <bdi dir=\"ltr\">bits</bdi>.",
-        "لو الرقم أصغر بيتزود له أصفار من الشمال، ولو أكبر بيتقص من الشمال."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "مثال السلايد",
-       "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">reg [2:0] ABC_TB;\nABC_TB = 2'b00;   // 3'b000  (a leading bit is added)\nABC_TB = 5;       // 3'b101  (the integer is truncated to 3 bits)</pre>"
-      },
-      {
-       "k": "fix",
-       "h": "تصحيح في السلايد",
-       "list": [
-        "سلايد <bdi dir=\"ltr\">16</bdi> مكتوب فيه <bdi dir=\"ltr\">IEEE 1394-2001</bdi> و<bdi dir=\"ltr\">IEEE 1394-2005</bdi>. الصح <bdi dir=\"ltr\">IEEE 1364-2001</bdi> و<bdi dir=\"ltr\">IEEE 1364-2005</bdi>، لأن معيار <bdi dir=\"ltr\">Verilog</bdi> رقمه <bdi dir=\"ltr\">1364</bdi> (و<bdi dir=\"ltr\">1394</bdi> ده <bdi dir=\"ltr\">FireWire</bdi>). والمعيار الأصلي من <bdi dir=\"ltr\">1995</bdi>."
-       ]
-      }
-     ]
-    },
-    {
-     "n": "الـ Design flow",
-     "b": [
-      {
-       "k": "ex",
-       "h": "خطوات الـ Modern design flow (7)",
-       "list": [
-        "الـ <b><bdi dir=\"ltr\">Specifications</bdi></b>: المواصفات.",
-        "الـ <b><bdi dir=\"ltr\">Functional design</bdi></b>: كود <bdi dir=\"ltr\">HDL</bdi> سلوكي، وبعده <bdi dir=\"ltr\">simulation</bdi>.",
-        "الـ <b><bdi dir=\"ltr\">Synthesis</bdi></b>: التحويل لـ <bdi dir=\"ltr\">gate-level</bdi>، وبعده <bdi dir=\"ltr\">simulation</bdi>.",
-        "الـ <b><bdi dir=\"ltr\">Technology mapping</bdi></b>: تقدير <bdi dir=\"ltr\">delays</bdi> البوابات، وبعده <bdi dir=\"ltr\">simulation</bdi>.",
-        "الـ <b><bdi dir=\"ltr\">Place and route</bdi></b>: تقدير <bdi dir=\"ltr\">delays</bdi> الأسلاك، وبعده <bdi dir=\"ltr\">simulation</bdi>.",
-        "الـ <b><bdi dir=\"ltr\">Verification</bdi></b>: التأكد إن التصميم مطابق للمواصفات.",
-        "الـ <b><bdi dir=\"ltr\">Fabrication</bdi></b>: الناتج <bdi dir=\"ltr\">ASIC</bdi> أو <bdi dir=\"ltr\">programmable device</bdi>."
-       ]
-      },
-      {
-       "k": "fix",
-       "h": "خلي بالك",
-       "list": [
-        "بعد كل خطوة من الأربعة اللي في النص فيه <bdi dir=\"ltr\">simulation</bdi>. لو النتيجة <bdi dir=\"ltr\">Incorrect</bdi> بنرجع لنفس الخطوة، ولو <bdi dir=\"ltr\">Correct</bdi> بننزل للي بعدها."
-       ]
-      },
-      {
-       "k": "fix",
-       "h": "خد بالك برضه",
-       "list": [
-        "الـ <bdi dir=\"ltr\">Verification</bdi> مالهاش <bdi dir=\"ltr\">simulation loop</bdi>، دي مقارنة بالمواصفات الأصلية.",
-        "الـ <bdi dir=\"ltr\">Technology mapping = delays</bdi> <b>البوابات</b>، والـ <bdi dir=\"ltr\">Place and route = delays</bdi> <b>الأسلاك</b>."
-       ]
-      }
-     ]
-    },
-    {
-     "n": "الـ Vectors والـ Arrays والأرقام",
-     "b": [
-      {
-       "type": "prob",
-       "h": "الـ Vectors والـ Arrays والأرقام",
-       "cnt": "مثال تدريب متوقع على الفكرة",
-       "q": "Given the declarations below:\n(1) How many bits are in Mem?\n(2) Access bit 3 of element 5.\n(3) What is the value of q?\n\nreg [7:0] Mem [0:15];\nreg [3:0] q;   q = 8'hA7;",
-       "steps": [
+       "type": "theory",
+       "h": "الـ HDL ومستويات التجريد",
+       "q": "(1) What is the purpose of an HDL? Name the two\n    dominant HDLs.\n(2) Why did digital design move from schematic entry\n    to text-based HDLs?\n(3) List the levels of abstraction from highest to\n    lowest, with an example of each.",
+       "items": [
         {
-         "d": "عدد بتات الذاكرة",
-         "p": "16 elements × 8 bits = 128 bits",
-         "tip": "القوس اللي قبل الاسم هو عرض العنصر <bdi dir=\"ltr\">(8</bdi> بت)، واللي بعد الاسم هو عدد العناصر (من <bdi dir=\"ltr\">0</bdi> لـ <bdi dir=\"ltr\">15</bdi>، يعني <bdi dir=\"ltr\">16</bdi>)."
+         "en": "<b>(1) Purpose:</b>",
+         "ar": "اللغة النصية بتوصف الدواير الرقمية من غير رسم."
         },
         {
-         "d": "البت رقم 3 في العنصر رقم 5",
-         "p": "Mem[5][3]",
-         "tip": "أول قوس بيختار العنصر، والتاني بيختار البت جواه."
+         "en": "An HDL describes digital circuitry with text instead of schematics, which become impractical for very large designs.",
+         "ar": "الرسم بيبقى مستحيل في التصميمات الكبيرة."
         },
         {
-         "d": "قيمة q",
-         "p": "8'hA7 = 1010_0111   →   q = 0111",
-         "tip": "الـ <bdi dir=\"ltr\">q</bdi> عرضها <bdi dir=\"ltr\">4</bdi> بتات بس، فالـ <bdi dir=\"ltr\">Verilog</bdi> بتقص البتات العالية وبتسيب أوطى <bdi dir=\"ltr\">4</bdi>."
+         "en": "It supports simulation at different levels of abstraction: verify at a high level and postpone implementation details.",
+         "ar": "بنتأكد من السلوك الأول، والتفاصيل بعدين."
         },
         {
-         "d": "الناتج",
-         "p": "—",
-         "tip": "الـ <bdi dir=\"ltr\">Verilog</bdi> بتقص البتات العالية لما القيمة تبقى أعرض من المتغير، وبتكمّل بأصفار لما تبقى أضيق."
+         "en": "It supports automated synthesis: the tool turns a functional description (e.g. a truth table) into gate-level circuitry.",
+         "ar": "الأداة بتطلّع البوابات لوحدها."
+        },
+        {
+         "en": "The two dominant HDLs are VHDL (Very high speed integrated circuit HDL) and Verilog (a trade name, not an acronym).",
+         "ar": "الاتنين مستخدمين بالتساوي تقريبًا."
+        },
+        {
+         "en": "<b>(2) Why HDLs:</b>",
+         "ar": "أربع أسباب من سلايد <bdi dir=\"ltr\">15</bdi>."
+        },
+        {
+         "en": "HDL models can be much larger, since text describes functionality like a programming language.",
+         "ar": "النص بيكبر عادي."
+        },
+        {
+         "en": "Schematics needed sophisticated graphics hardware to display correctly.",
+         "ar": "الرسم محتاج كارت شاشة قوي."
+        },
+        {
+         "en": "Schematic symbols became too small as designs grew.",
+         "ar": "الرموز بتصغر جدًا."
+        },
+        {
+         "en": "Text is easier to understand by a broader range of engineers.",
+         "ar": "أي مهندس يفهم النص."
+        },
+        {
+         "en": "<b>(3) Levels of abstraction:</b>",
+         "ar": "من الأعلى للأقل."
+        },
+        {
+         "en": "System: broad specifications, e.g. 10 TFLOPS on double precision with at most 100 W.",
+         "ar": "مواصفات بس، من غير نوع <bdi dir=\"ltr\">logic</bdi> أو <bdi dir=\"ltr\">architecture</bdi>."
+        },
+        {
+         "en": "Algorithmic: subsystems, e.g. a CPU to compute and RAM to hold data.",
+         "ar": "تقسيم لأجزاء."
+        },
+        {
+         "en": "Register Transfer (RTL): how data moves between and within subsystems.",
+         "ar": "حركة الـ <bdi dir=\"ltr\">data</bdi> بين الـ <bdi dir=\"ltr\">registers</bdi>."
+        },
+        {
+         "en": "Gate: basic gates and registers (a schematic, graphical or text).",
+         "ar": "بوابات وتوصيلات."
+        },
+        {
+         "en": "Circuit: transistors, wires, resistors and capacitors.",
+         "ar": "عناصر كهربية."
+        },
+        {
+         "en": "Material: how materials form the transistors. HDLs model every level except this one.",
+         "ar": "ده المستوى الوحيد اللي الـ <bdi dir=\"ltr\">HDL</bdi> مبتوصفهوش."
         }
        ],
+       "cnt": "سؤال نظري متوقع من السلايدز والكتاب",
+       "lvl": 3
+      }
+     ]
+    },
+    {
+     "n": "نظري: الـ Design flow",
+     "b": [
+      {
+       "type": "theory",
+       "h": "الـ Modern digital design flow — فاينل 2023-2024",
+       "q": "(1) List the steps of the modern digital design\n    flow.\n(2) What is checked by the simulation after each\n    step?\n(3) What is the difference between the classical and\n    the modern flow?",
+       "items": [
+        {
+         "en": "<b>(1) Steps:</b>",
+         "ar": "سبع خطوات بالترتيب."
+        },
+        {
+         "en": "Specifications → Functional design → Synthesis → Technology mapping → Place and route → Verification → Fabrication.",
+         "ar": "احفظ الترتيب ده بالظبط."
+        },
+        {
+         "en": "<b>(2) Simulation after each step:</b>",
+         "ar": "لو النتيجة غلط بنرجع لنفس الخطوة."
+        },
+        {
+         "en": "After functional design: the behavioral HDL model is simulated against the specifications.",
+         "ar": "الكود السلوكي شغال صح؟"
+        },
+        {
+         "en": "After synthesis: the gate-level netlist is simulated (functionality only).",
+         "ar": "البوابات بتعمل نفس الوظيفة؟"
+        },
+        {
+         "en": "After technology mapping: simulation with estimated gate delays (timing).",
+         "ar": "دي <bdi dir=\"ltr\">delays</bdi> البوابات."
+        },
+        {
+         "en": "After place and route: simulation with wiring delays (timing).",
+         "ar": "دي <bdi dir=\"ltr\">delays</bdi> الأسلاك."
+        },
+        {
+         "en": "Verification compares the final design with the original specifications. Fabrication gives an ASIC or a programmable device.",
+         "ar": "الـ <bdi dir=\"ltr\">Verification</bdi> مالهاش <bdi dir=\"ltr\">simulation loop</bdi>."
+        },
+        {
+         "en": "<b>(3) Classical vs modern:</b>",
+         "ar": "الفرق في طريقة الوصف."
+        },
+        {
+         "en": "Classical: the designer derives logic expressions by hand and enters a schematic.",
+         "ar": "كل حاجة بالإيد."
+        },
+        {
+         "en": "Modern: the behavior is described in an HDL, and synthesis and simulation are automated after every step.",
+         "ar": "الأداة بتعمل الـ <bdi dir=\"ltr\">synthesis</bdi>."
+        }
+       ],
+       "cnt": "جه مرة: فاينل 2023-2024 Q1 (جزء)",
+       "lvl": 1
+      }
+     ]
+    },
+    {
+     "n": "نظري: الأنواع والـ Module",
+     "b": [
+      {
+       "type": "theory",
+       "h": "الـ Data types وقواعد الكتابة والـ Module",
+       "q": "(1) What is the difference between net and variable\n    data types? Give examples.\n(2) What is the Verilog value set? What is drive\n    strength?\n(3) State the basic syntax rules of Verilog.\n(4) What does a module contain? Define port\n    directions, parameters and compiler directives.",
+       "items": [
+        {
+         "en": "<b>(1) Net vs variable:</b>",
+         "ar": "توصيلة ضد تخزين."
+        },
+        {
+         "en": "A net (e.g. wire) models an interconnection. It must be driven at all times and updates when its driver changes.",
+         "ar": "السلك محتاج حد يسوقه."
+        },
+        {
+         "en": "A variable (e.g. reg, integer, real, time) models storage. It holds its value until the next assignment.",
+         "ar": "بيفتكر القيمة."
+        },
+        {
+         "en": "<b>(2) Values and strength:</b>",
+         "ar": "أربع قيم."
+        },
+        {
+         "en": "Values: 0, 1, X (unknown) and Z (high impedance).",
+         "ar": "الـ <bdi dir=\"ltr\">X</bdi> مش معروفة، والـ <bdi dir=\"ltr\">Z</bdi> مفصولة."
+        },
+        {
+         "en": "Nets also carry a strength that resolves multiple drivers; the default is strong drive (level 6). Variables have no strength.",
+         "ar": "الـ <bdi dir=\"ltr\">strength</bdi> بتحل التعارض بين أكتر من <bdi dir=\"ltr\">driver</bdi>."
+        },
+        {
+         "en": "<b>(3) Syntax rules:</b>",
+         "ar": "من سلايد <bdi dir=\"ltr\">16</bdi> و<bdi dir=\"ltr\">17</bdi>."
+        },
+        {
+         "en": "Verilog is case sensitive, and every statement ends with a semicolon, so line wraps are allowed.",
+         "ar": "حروف كابيتال غير سمول."
+        },
+        {
+         "en": "Comments: // for a line and /* */ for a block. Names must start with a letter and cannot be keywords.",
+         "ar": "الاسم ميبدأش برقم."
+        },
+        {
+         "en": "<b>(4) Module:</b>",
+         "ar": "الوحدة الأساسية."
+        },
+        {
+         "en": "A module holds the interface (inputs and outputs) and the behavior; each module is usually in its own file with the same name.",
+         "ar": "ملف لكل <bdi dir=\"ltr\">module</bdi>."
+        },
+        {
+         "en": "Port directions are input, output and inout.",
+         "ar": "تلات اتجاهات."
+        },
+        {
+         "en": "A parameter is a constant inside the module; its type is optional (integer, time, real or realtime).",
+         "ar": "ثابت."
+        },
+        {
+         "en": "A compiler directive gives the simulator extra information, e.g. `timescale.",
+         "ar": "معلومة للأداة مش دايرة."
+        }
+       ],
+       "cnt": "سؤال نظري متوقع من السلايدز والكتاب",
        "lvl": 3
       },
       {
-       "k": "fix",
-       "h": "خد بالك",
-       "list": [
-        "القوس <b>قبل</b> الاسم = عرض العنصر، والقوس <b>بعد</b> الاسم = عدد العناصر. و <bdi dir=\"ltr\"><code>[0:15]</code></bdi> = <bdi dir=\"ltr\">16</bdi> مش <bdi dir=\"ltr\">15</bdi>.",
-        "الرقم من غير <bdi dir=\"ltr\">size</bdi> بيبقى <bdi dir=\"ltr\">32 bit</bdi>، ومن غير <bdi dir=\"ltr\">base</bdi> بيبقى عشري.",
-        "لو القيمة أعرض من المتغير البتات <b>العالية</b> بتتقص، مش الواطية.",
-        "الـ <bdi dir=\"ltr\"><code>8'hFF</code></bdi>: الـ <bdi dir=\"ltr\">8</bdi> عدد البتات، مش عدد الأرقام الـ <bdi dir=\"ltr\">hex</bdi>.",
-        "الـ <bdi dir=\"ltr\">Verilog</bdi> مش اختصار، أما <bdi dir=\"ltr\">VHDL</bdi> اختصار. ومعيار <bdi dir=\"ltr\">Verilog</bdi> هو <bdi dir=\"ltr\">IEEE 1364</bdi>.",
-        "الـ <bdi dir=\"ltr\">HDL</bdi> بتمثل كل المستويات ما عدا الـ <bdi dir=\"ltr\">Material</bdi>."
-       ]
+       "k": "ex",
+       "h": "قالب الـ Module",
+       "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">module Name (output wire F,\n             input  wire A, B, C);\n  parameter N = 4;     // constant\n  wire t1;             // internal signal\n  assign t1 = ~A &amp; B;\n  assign F  = t1 | C;\nendmodule</pre>"
       }
      ]
     },
     {
-     "n": "سؤال شامل",
+     "n": "عملي: الـ Vectors والـ Arrays والأرقام",
      "b": [
+      {
+       "k": "ex",
+       "h": "القواعد",
+       "list": [
+        "الشكل <b><bdi dir=\"ltr\">[MSB:LSB]</bdi></b> قبل الاسم للـ <bdi dir=\"ltr\">vector</bdi>، والـ <bdi dir=\"ltr\">array</bdi> أبعاده بعد الاسم: <bdi dir=\"ltr\">reg [7:0] Mem [0:4095]</bdi>;.",
+        "عدد البتات = عدد العناصر × عرض العنصر. والوصول <bdi dir=\"ltr\">Mem[2]</bdi> للعنصر، و<bdi dir=\"ltr\">Mem[2][7]</bdi> لبت منه.",
+        "الرقم: <bdi dir=\"ltr\">size'base value</bdi>. من غير <bdi dir=\"ltr\">size</bdi> بيبقى <bdi dir=\"ltr\">32 bit</bdi>، ومن غير <bdi dir=\"ltr\">base</bdi> بيبقى <bdi dir=\"ltr\">decimal integer</bdi>، والـ _ بتتجاهل.",
+        "لغة <bdi dir=\"ltr\">Verilog weakly typed</bdi>: لو القيمة أصغر من المتغير بتتزود أصفار من الشمال، ولو أكبر بتتقص من الشمال."
+       ]
+      },
+      {
+       "k": "ex",
+       "h": "أمثلة السلايدز",
+       "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">reg [7:0] Mem [0:4095];  integer A [1:100];\nMem[2]     // 3rd element      Mem[2][7]  // its MSB\nA[2]       // 2nd element (A starts at 1)\n6'hA  = 001010     8'd7 = 00000111     'b1111 → 32 bits\nreg [2:0] ABC_TB;  ABC_TB = 2'b00 → 000   ABC_TB = 5 → 101</pre>"
+      },
       {
        "type": "prob",
        "h": "سؤال شامل على المحاضرة — فاينل 2023-2024 Q1 [15]",
        "cnt": "على نمط فاينل 2023-2024 Q1، بأرقام جديدة (الفكرة جت مرة على الأقل)",
-       "q": "Complete:\n(1) Declare a memory RAM of 32 elements, 16 bits\n    each. How many bits in total?\n(2) Access the MSB of element 10.\n(3) Declare a 64-bit wire W.\n(4) If reg [5:0] r; r = 8'd100; what is r in binary?\n    What is 6'hA?\n(5) In the design flow, what step comes after\n    Synthesis? What does the simulation after Place and\n    route check?",
+       "q": "Complete:\n(1) Declare a memory RAM of 32 elements, 16 bits\n    each. How many bits in total?\n(2) Access the MSB of element 10.\n(3) Declare a 64-bit wire W.\n(4) If reg [5:0] r; r = 8'd100; what is r in binary?\n    What is 6'hA?\n(5) In the design flow, what step comes after\nSynthesis? What does the simulation after Place and\n    route check?\n(6) Given reg [7:0] Mem [0:15]; how many bits?\n    Access bit 3 of element 5.\n(7) If reg [3:0] q; q = 8'hA7; what is q?",
        "steps": [
         {
          "d": "أولًا: الذاكرة",
@@ -1095,22 +670,45 @@ window.SUBJECT={
          "d": "خامسًا: الـ design flow",
          "p": "After Synthesis      →  Technology mapping\nAfter Place & route  →  simulation with wiring delays (timing)",
          "tip": "الترتيب: <bdi dir=\"ltr\">Specifications ← Functional design ← Synthesis ← Technology mapping ← Place and route ← Verification ← Fabrication</bdi>."
+        },
+        {
+         "d": "سادسًا: الذاكرة",
+         "p": "16 elements × 8 bits = 128 bits",
+         "tip": "القوس اللي قبل الاسم هو عرض العنصر <bdi dir=\"ltr\">(8</bdi> بت)، واللي بعد الاسم هو عدد العناصر (من <bdi dir=\"ltr\">0</bdi> لـ <bdi dir=\"ltr\">15</bdi>، يعني <bdi dir=\"ltr\">16</bdi>)."
+        },
+        {
+         "d": "سادسًا: الوصول",
+         "p": "Mem[5][3]",
+         "tip": "أول قوس بيختار العنصر، والتاني بيختار البت جواه."
+        },
+        {
+         "d": "سابعًا: قيمة q",
+         "p": "8'hA7 = 1010_0111   →   q = 0111",
+         "tip": "الـ <bdi dir=\"ltr\">q</bdi> عرضها <bdi dir=\"ltr\">4</bdi> بتات بس، فالـ <bdi dir=\"ltr\">Verilog</bdi> بتقص البتات العالية وبتسيب أوطى <bdi dir=\"ltr\">4</bdi>."
         }
        ],
        "lvl": 1
+      },
+      {
+       "k": "fix",
+       "h": "خد بالك",
+       "list": [
+        "أول <bdi dir=\"ltr\">index</bdi> في الـ <bdi dir=\"ltr\">array</bdi> مش لازم يبقى <bdi dir=\"ltr\">0</bdi> (زي <bdi dir=\"ltr\">A [1:100]</bdi>)، فـ <bdi dir=\"ltr\">A[2]</bdi> هو العنصر التاني.",
+        "القص من الشمال: <bdi dir=\"ltr\">8'hA7 = 1010_0111</bdi> في <bdi dir=\"ltr\">4 bit = 0111</bdi>."
+       ]
       }
      ]
     }
    ]
   },
   {
-   "id": "cad-l5",
-   "t": "محاضرة 5 — عمليات Verilog",
+   "id": "cad-v2",
+   "t": "العمليات (محاضرة 5 والكتاب 3.1)",
    "st": "done",
-   "src": "المصدر: CAD_Lec_05 (جدول العمليات سلايد 4، والأسبقية سلايد 18). الأمثلة الرقمية متحسبة بالكمبيوتر.",
+   "src": "CAD_Lec_05، والكتاب 3.1، وفاينل 2023-2024 Q1.",
    "stages": [
     {
-     "n": "الـ assign والأنواع",
+     "n": "نظري: أنواع العمليات",
      "b": [
       {
        "k": "ex",
@@ -1118,35 +716,70 @@ window.SUBJECT={
        "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">Bitwise      ~ &amp; | ^ ~^        A &amp; B = 1000   ~A = 0101\nReduction    &amp; ~&amp; | ~| ^ ~^    &amp;A = 0   |A = 1   ^A = 0\nLogical      ! &amp;&amp; ||           A &amp;&amp; B = 1   !A = 0\nRelational   &lt; &gt; &lt;= &gt;=         A &gt; B = 0   (10 &gt; 12)\nEquality     == != === !==     A == B = 0\nConditional  ?:                sel ? B : A\nConcat       {}                {A, B} = 1010_1100\nReplication  {{}}              {2{A}} = 1010_1010\nArithmetic   ** * / % + -      A + B = 10110 (5 bits)\nShift        &lt;&lt; &gt;&gt; &lt;&lt;&lt; &gt;&gt;&gt;     A &lt;&lt; 1 = 0100   A &gt;&gt; 1 = 0101</pre>"
       },
       {
-       "k": "ex",
-       "h": "الـ continuous assignment",
-       "list": [
-        "الشكل <bdi dir=\"ltr\"><code>assign F = A & B;</code></bdi> بتتحول لدايرة لوحدها، والطرف الشمال لازم يبقى <bdi dir=\"ltr\">net</bdi> زي <bdi dir=\"ltr\"><code>wire</code></bdi>. وكل الـ <bdi dir=\"ltr\">assign</bdi> شغالين مع بعض في نفس الوقت، فترتيب الأسطر مش فارق."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "أهم 3 أنواع بيتلخبطوا",
-       "list": [
-        "الـ <b><bdi dir=\"ltr\">Bitwise</bdi></b> (<bdi dir=\"ltr\"><code>~ & | ^ ~^</code></bdi>): بت ببت بين متغيرين، والناتج بنفس العرض.",
-        "الـ <b><bdi dir=\"ltr\">Reduction</bdi></b> (<bdi dir=\"ltr\"><code>&A</code></bdi> و <bdi dir=\"ltr\"><code>|A</code></bdi> و <bdi dir=\"ltr\"><code>^A</code></bdi> و <bdi dir=\"ltr\"><code>~&A</code></bdi>): متغير واحد بتاته بتدخل في بعض، والناتج <bdi dir=\"ltr\">bit</bdi> واحدة.",
-        "الـ <b><bdi dir=\"ltr\">Logical</bdi></b> (<bdi dir=\"ltr\"><code>&& || !</code></bdi>): القيمة كلها صح أو غلط. الصفر غلط وأي حاجة تانية صح، والناتج <bdi dir=\"ltr\">bit</bdi> واحدة."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "الباقي",
-       "list": [
-        "الـ <bdi dir=\"ltr\">Concatenation</bdi> <bdi dir=\"ltr\"><code>{A, B}</code></bdi>: بيلزق، والعرض = مجموع العرضين.",
-        "الـ <bdi dir=\"ltr\">Replication</bdi> <bdi dir=\"ltr\"><code>{3{A}}</code></bdi>: بيكرر.",
-        "الـ <bdi dir=\"ltr\">Shift</bdi> <bdi dir=\"ltr\"><code><<</code></bdi> و <bdi dir=\"ltr\"><code>>></code></bdi>: المكان الفاضي بيتملى صفر، واللي بيطلع برا العرض بيتقص.",
-        "الـ <bdi dir=\"ltr\">Arithmetic</bdi> <bdi dir=\"ltr\"><code>** * / % + -</code></bdi>، والـ <bdi dir=\"ltr\">Equality</bdi> <bdi dir=\"ltr\"><code>== !=</code></bdi>، والـ <bdi dir=\"ltr\">Relational</bdi> <bdi dir=\"ltr\"><code>< ></code></bdi>: الناتج بتاع المقارنة <bdi dir=\"ltr\">bit</bdi> واحدة."
-       ]
+       "type": "theory",
+       "h": "أنواع العمليات والـ continuous assignment",
+       "q": "(1) What is a continuous assignment? What type must\n    its LHS be?\n(2) Compare bitwise, reduction and Boolean (logical)\n    operators with an example.\n(3) Explain concatenation and replication, and the\n    two kinds of shift.\n(4) What happens when the operands have different\n    sizes or types?",
+       "items": [
+        {
+         "en": "<b>(1) Continuous assignment:</b>",
+         "ar": "كلمة <bdi dir=\"ltr\">assign</bdi>."
+        },
+        {
+         "en": "assign models combinational logic: any change on the RHS updates the LHS, which must be a net type (e.g. wire).",
+         "ar": "الشمال لازم <bdi dir=\"ltr\">wire</bdi>."
+        },
+        {
+         "en": "All assignments execute concurrently and are synthesized as separate circuits, so their order does not matter.",
+         "ar": "ترتيب الأسطر مش فارق."
+        },
+        {
+         "en": "<b>(2) Three operator kinds:</b>",
+         "ar": "أهم مقارنة في الشابتر."
+        },
+        {
+         "en": "Bitwise (~ & | ^ ~^): bit by bit between two vectors; the result has the same width. e.g. 0110 & 0011 = 0010.",
+         "ar": "الأقصر بيتملى أصفار."
+        },
+        {
+         "en": "Reduction (&X ~&X |X ~|X ^X ~^X): all bits of one vector into a 1-bit result. e.g. &0110 = 0.",
+         "ar": "متغير واحد وبت واحدة."
+        },
+        {
+         "en": "Boolean (! && ||): TRUE (1) or FALSE (0) for whole values, used in decisions. e.g. 0110 && 0011 = 1.",
+         "ar": "أي قيمة غير الصفر = صح."
+        },
+        {
+         "en": "<b>(3) Concatenation, replication, shifts:</b>",
+         "ar": "تلزيق وتكرار وإزاحة."
+        },
+        {
+         "en": "{A, B} joins signals; the target width equals the sum of the widths. {3{A}} repeats A three times.",
+         "ar": "مثلًا <bdi dir=\"ltr\">{2{A,B}} = {A,B,A,B}</bdi>."
+        },
+        {
+         "en": "<< and >> are logical shifts that fill with 0. <<< fills with 0, and >>> fills with the sign bit.",
+         "ar": "الـ <bdi dir=\"ltr\">>>></bdi> بيحافظ على الإشارة."
+        },
+        {
+         "en": "<b>(4) Mixed sizes and types:</b>",
+         "ar": "من <bdi dir=\"ltr\">3.1.10</bdi>."
+        },
+        {
+         "en": "The smaller vector is extended: with zeros if unsigned, with the sign bit if signed.",
+         "ar": "الأصغر بيتمد."
+        },
+        {
+         "en": "If one operand is real the arithmetic is real; if one is unsigned all are treated as unsigned. Adding two n-bit values gives n + 1 bits, e.g. assign {Cout, Sum} = A + B;.",
+         "ar": "عشان كده <bdi dir=\"ltr\">Cout</bdi> بيتلزق قدام <bdi dir=\"ltr\">Sum</bdi>."
+        }
+       ],
+       "cnt": "سؤال نظري متوقع من السلايدز والكتاب",
+       "lvl": 3
       }
      ]
     },
     {
-     "n": "الأسبقية",
+     "n": "عملي: احسب ناتج العمليات",
      "b": [
       {
        "k": "ex",
@@ -1154,109 +787,10 @@ window.SUBJECT={
        "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">! ~ (unary)  →  {} {{}}  →  ()  →  **  →  * / %  →  + -\n→  &lt;&lt; &gt;&gt;  →  &lt; &lt;= &gt; &gt;=  →  == !=\n→  &amp;  →  ^ ~^  →  |  →  &amp;&amp;  →  ||  →  ?:</pre>"
       },
       {
-       "k": "fix",
-       "h": "خد بالك",
-       "list": [
-        "الـ <bdi dir=\"ltr\"><code>&</code></bdi> قبل الـ <bdi dir=\"ltr\"><code>|</code></bdi>، فـ <bdi dir=\"ltr\"><code>A & B | C</code></bdi> = <bdi dir=\"ltr\"><code>(A & B) | C</code></bdi>. وفي «<bdi dir=\"ltr\">continuous assignment with logical operators</bdi>» المقصود <bdi dir=\"ltr\"><code>~ & |</code></bdi>، مش <bdi dir=\"ltr\"><code>&& ||</code></bdi>."
-       ]
-      }
-     ]
-    },
-    {
-     "n": "تكملة من الكتاب (3.1.10)",
-     "b": [
-      {
-       "k": "ex",
-       "h": "الـ Numerical operators",
-       "list": [
-        "العمليات <bdi dir=\"ltr\">+</bdi> و<bdi dir=\"ltr\">−</bdi> (طرح) و<bdi dir=\"ltr\">−</bdi> قدام متغير <bdi dir=\"ltr\">(2's complement negation)</bdi> و<bdi dir=\"ltr\">*</bdi> و/ و<bdi dir=\"ltr\">%</bdi> و<bdi dir=\"ltr\">**</bdi>.",
-        "الـ <bdi dir=\"ltr\"><<< shift</bdi> شمال ويملى أصفار، والـ <bdi dir=\"ltr\">>>> shift</bdi> يمين ويملى بالـ <bdi dir=\"ltr\">sign bit</bdi>.",
-        "جمع رقمين كل واحد <bdi dir=\"ltr\">n bit</bdi> بيطلع <bdi dir=\"ltr\">n + 1 bit</bdi>، عشان كده بنكتب <bdi dir=\"ltr\">{Cout, Sum}</bdi> في الشمال."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "لو المتغيرات مختلفة في الحجم أو النوع",
-       "list": [
-        "الأصغر بيتمد لحجم الأكبر: لو <bdi dir=\"ltr\">unsigned</bdi> بأصفار، ولو <bdi dir=\"ltr\">signed</bdi> بالـ <bdi dir=\"ltr\">sign bit</bdi>.",
-        "لو واحد منهم <bdi dir=\"ltr\">real</bdi>، الحساب كله بيبقى بـ <bdi dir=\"ltr\">real</bdi>.",
-        "لو واحد منهم <bdi dir=\"ltr\">unsigned</bdi>، الكل بيتعامل <bdi dir=\"ltr\">unsigned</bdi>."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "مثال الكتاب 3.1: 4-bit adder",
-       "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">module adder_4bit (output wire [3:0] Sum, output wire Cout,\n                   input  wire [3:0] A, B);\n  assign {Cout, Sum} = A + B;\nendmodule</pre>"
-      }
-     ]
-    },
-    {
-     "n": "مثال محلول",
-     "b": [
-      {
-       "type": "prob",
-       "h": "مثال محلول",
-       "cnt": "مثال تدريب متوقع على الفكرة",
-       "q": "For the two 4-bit values below, find:\nA & B, A && B, ^A, ~|B, {A[1:0], B}, A << 2, A & B |\n~A.\n\nA = 4'b0110      B = 4'b0011",
-       "steps": [
-        {
-         "d": "الـ Bitwise والـ Logical",
-         "p": "A & B  = 0010\nA && B = 1",
-         "tip": "الأولى بت ببت. التانية بتسأل: هل <bdi dir=\"ltr\">A</bdi> مش صفر و<bdi dir=\"ltr\">B</bdi> مش صفر؟ الاتنين مش صفر، فالناتج <bdi dir=\"ltr\">1</bdi>."
-        },
-        {
-         "d": "الـ Reduction",
-         "p": "^A  = 0 ^ 1 ^ 1 ^ 0 = 0\n~|B = ~(0 | 0 | 1 | 1) = 0",
-         "tip": "الـ <bdi dir=\"ltr\">^</bdi> على متغير واحد بتطلع <bdi dir=\"ltr\">1</bdi> لو عدد الوحايد فردي. هنا وحايد <bdi dir=\"ltr\">A</bdi> اتنين، فالناتج <bdi dir=\"ltr\">0</bdi>."
-        },
-        {
-         "d": "الـ Concatenation",
-         "p": "{A[1:0], B} = {10, 0011} = 100011   (6 bits)",
-         "tip": "الـ <bdi dir=\"ltr\">A[1:0]</bdi> هي أوطى بتين في <bdi dir=\"ltr\">A</bdi>، وبتتلزق على شمال <bdi dir=\"ltr\">B</bdi>."
-        },
-        {
-         "d": "الـ Shift",
-         "p": "A << 2 = 1000",
-         "tip": "اتنقلت بتين للشمال، والبتين اللي طلعوا برا الـ <bdi dir=\"ltr\">4</bdi> بتات اتقصوا، والمكان الفاضي اتملى أصفار."
-        },
-        {
-         "d": "أسبقية",
-         "p": "A & B | ~A = 0010 | 1001 = 1011",
-         "tip": "الأول <bdi dir=\"ltr\">~A = 1001</bdi>، وبعدين <bdi dir=\"ltr\">A & B = 0010</bdi>، وفي الآخر الـ <bdi dir=\"ltr\">OR</bdi>."
-        },
-        {
-         "d": "الناتج",
-         "p": "—",
-         "tip": "لاحظ إن الـ <bdi dir=\"ltr\">Reduction</bdi> والـ <bdi dir=\"ltr\">Logical</bdi> ناتجهم <bdi dir=\"ltr\">bit</bdi> واحدة، والـ <bdi dir=\"ltr\">Bitwise</bdi> ناتجه بعرض المتغير."
-        }
-       ],
-       "lvl": 3
-      }
-     ]
-    },
-    {
-     "n": "خلي بالك",
-     "b": [
-      {
-       "k": "fix",
-       "h": "أخطاء شائعة",
-       "list": [
-        "الـ <bdi dir=\"ltr\"><code>X ** 2</code></bdi> مع <bdi dir=\"ltr\">X = 1010 = 100</bdi> بالعشري. ولو الناتج اتحط في متغير عرضه <bdi dir=\"ltr\">4</bdi> بتات، بيتقص ويبقى <bdi dir=\"ltr\"><code>0100</code></bdi>، فاكتب الاتنين لو السؤال مش محدد.",
-        "الـ <bdi dir=\"ltr\"><code>~^</code></bdi> هي <bdi dir=\"ltr\">XNOR</bdi>: البت بتطلع <bdi dir=\"ltr\">1</bdi> لما البتين يتساووا.",
-        "الـ <bdi dir=\"ltr\"><code>&&</code></bdi> ناتجها <bdi dir=\"ltr\">bit</bdi> واحدة دايمًا، مش <bdi dir=\"ltr\">4</bdi> بتات.",
-        "استخدم الأقواس دايمًا، حتى لو الأسبقية واضحة."
-       ]
-      }
-     ]
-    },
-    {
-     "n": "سؤال شامل",
-     "b": [
-      {
        "type": "prob",
        "h": "سؤال شامل على المحاضرة — فاينل 2023-2024 Q1 [15]",
        "cnt": "جه مرة: فاينل 2023-2024 Q1",
-       "q": "If X = 4'b0011 and Y = 4'b0101, complete:\n(1) ~&X\n(2) !Y\n(3) X ^ Y\n(4) X && Y\n(5) X << 3",
+       "q": "If X = 4'b0011 and Y = 4'b0101, complete:\n(1) ~&X\n(2) !Y\n(3) X ^ Y\n(4) X && Y\n(5) X << 3\n\nThen for A = 4'b0110 and B = 4'b0011 find:\n(6) A & B and A && B   (7) ^A and ~|B   (8) {A[1:0],\n    B}   (9) A << 2   (10) A & B | ~A",
        "steps": [
         {
          "d": "أولًا: ~&X",
@@ -1282,115 +816,127 @@ window.SUBJECT={
          "d": "خامسًا: X << 3",
          "p": "0011 << 3 = 1000",
          "tip": "اتنقلت <bdi dir=\"ltr\">3</bdi> بتات للشمال، فاللي فضل جوا الـ <bdi dir=\"ltr\">4</bdi> بتات هو أوطى بت في <bdi dir=\"ltr\">X</bdi>، والباقي أصفار."
+        },
+        {
+         "d": "سادسًا: الـ Bitwise والـ Logical",
+         "p": "A & B  = 0010\nA && B = 1",
+         "tip": "الأولى بت ببت. التانية بتسأل: هل <bdi dir=\"ltr\">A</bdi> مش صفر و<bdi dir=\"ltr\">B</bdi> مش صفر؟ الاتنين مش صفر، فالناتج <bdi dir=\"ltr\">1</bdi>."
+        },
+        {
+         "d": "سابعًا: الـ Reduction",
+         "p": "^A  = 0 ^ 1 ^ 1 ^ 0 = 0\n~|B = ~(0 | 0 | 1 | 1) = 0",
+         "tip": "الـ <bdi dir=\"ltr\">^</bdi> على متغير واحد بتطلع <bdi dir=\"ltr\">1</bdi> لو عدد الوحايد فردي. هنا وحايد <bdi dir=\"ltr\">A</bdi> اتنين، فالناتج <bdi dir=\"ltr\">0</bdi>."
+        },
+        {
+         "d": "ثامنًا: الـ Concatenation",
+         "p": "{A[1:0], B} = {10, 0011} = 100011   (6 bits)",
+         "tip": "الـ <bdi dir=\"ltr\">A[1:0]</bdi> هي أوطى بتين في <bdi dir=\"ltr\">A</bdi>، وبتتلزق على شمال <bdi dir=\"ltr\">B</bdi>."
+        },
+        {
+         "d": "تاسعًا: الـ Shift",
+         "p": "A << 2 = 1000",
+         "tip": "اتنقلت بتين للشمال، والبتين اللي طلعوا برا الـ <bdi dir=\"ltr\">4</bdi> بتات اتقصوا، والمكان الفاضي اتملى أصفار."
+        },
+        {
+         "d": "عاشرًا: أسبقية",
+         "p": "A & B | ~A = 0010 | 1001 = 1011",
+         "tip": "الأول <bdi dir=\"ltr\">~A = 1001</bdi>، وبعدين <bdi dir=\"ltr\">A & B = 0010</bdi>، وفي الآخر الـ <bdi dir=\"ltr\">OR</bdi>."
         }
        ],
        "lvl": 1
+      },
+      {
+       "k": "fix",
+       "h": "خد بالك",
+       "list": [
+        "الـ <bdi dir=\"ltr\">&</bdi> قبل الـ <bdi dir=\"ltr\">|</bdi>، فـ <bdi dir=\"ltr\">A & B | C = (A & B) | C</bdi>.",
+        "في «<bdi dir=\"ltr\">continuous assignment with logical operators</bdi>» الكتاب يقصد <bdi dir=\"ltr\">~ & | (bitwise)</bdi>، مش <bdi dir=\"ltr\">&& ||</bdi>.",
+        "اللي بيطلع برّه العرض في الـ <bdi dir=\"ltr\">shift</bdi> بيتقص."
+       ]
       }
      ]
     }
    ]
   },
   {
-   "id": "cad-c3",
-   "t": "شابتر 3 — الـ Concurrent",
+   "id": "cad-v3",
+   "t": "شابتر 3 — الـ Concurrent modeling",
    "st": "done",
-   "src": "المصدر: Quick Start Guide to Verilog، Ch 3 (3.1 → 3.4)، وأسئلة الميدترمات والفاينلات. الأمثلة متراجعة بالكمبيوتر.",
+   "src": "Quick Start Guide to Verilog، شابتر 3 (3.1 لـ 3.4)، وفاينل 2025-2026 Q3 وQ4، والميدترمات.",
    "stages": [
     {
-     "n": "الجزء 3.1: الـ Operators",
+     "n": "نظري: الـ concurrency والـ ?: والـ delay",
      "b": [
       {
-       "k": "ex",
-       "h": "ده نفس محتوى محاضرة 5",
-       "list": [
-        "الجزء <bdi dir=\"ltr\">3.1</bdi> في الكتاب هو جدول العمليات والأسبقية. الشرح الكامل والأمثلة في موضوع «محاضرة <bdi dir=\"ltr\">5</bdi>»، وده الجدول للرجوع السريع:"
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "ده نفس محتوى محاضرة 5",
-       "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">Bitwise      ~ &amp; | ^ ~^        A &amp; B = 1000   ~A = 0101\nReduction    &amp; ~&amp; | ~| ^ ~^    &amp;A = 0   |A = 1   ^A = 0\nLogical      ! &amp;&amp; ||           A &amp;&amp; B = 1   !A = 0\nRelational   &lt; &gt; &lt;= &gt;=         A &gt; B = 0   (10 &gt; 12)\nEquality     == != === !==     A == B = 0\nConditional  ?:                sel ? B : A\nConcat       {}                {A, B} = 1010_1100\nReplication  {{}}              {2{A}} = 1010_1010\nArithmetic   ** * / % + -      A + B = 10110 (5 bits)\nShift        &lt;&lt; &gt;&gt; &lt;&lt;&lt; &gt;&gt;&gt;     A &lt;&lt; 1 = 0100   A &gt;&gt; 1 = 0101</pre>"
-      },
-      {
-       "k": "ex",
-       "h": "الأسبقية",
-       "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">! ~  →  {} {{}}  →  ()  →  **  →  * / %  →  + -  →  &lt;&lt; &gt;&gt;\n→  &lt; &lt;= &gt; &gt;=  →  == !=  →  &amp;  →  ^ ~^  →  |  →  &amp;&amp;  →  ||  →  ?:</pre>"
+       "type": "theory",
+       "h": "الـ Concurrency والـ ?: والـ Delay",
+       "q": "(1) How do continuous assignments differ from\n    statements in a programming language? Give two\n    examples.\n(2) Why does modeling with conditional operators\n    reflect the modern design flow better than logical\n    operators in canonical form?\n(3) List the delay forms of a continuous assignment\n    and define inertial delay.\n(4) Can a delayed assignment affect other\n    assignments?",
+       "items": [
+        {
+         "en": "<b>(1) Concurrency:</b>",
+         "ar": "كل <bdi dir=\"ltr\">assign</bdi> سلك أو دايرة لوحدها."
+        },
+        {
+         "en": "assign X = A; assign Y = B; assign Z = C; happen at the same time and synthesize to three separate wires.",
+         "ar": "مش واحدة ورا التانية."
+        },
+        {
+         "en": "assign A = B; assign B = C; describe two wires in series, so synthesis removes B. A program would store B first.",
+         "ar": "الـ <bdi dir=\"ltr\">B</bdi> بيتشال."
+        },
+        {
+         "en": "If several assignments drive the same net, the one with the highest drive strength wins.",
+         "ar": "الأقوى بيكسب."
+        },
+        {
+         "en": "<b>(2) Why ?: is better (CC3.2, CC3.3):</b>",
+         "ar": "من غير تصميم بالإيد."
+        },
+        {
+         "en": "Logical operators in canonical form need the expression derived by hand first, which is a text-based netlist and wastes abstraction and automated synthesis.",
+         "ar": "بتعمل الشغل الكلاسيك الأول."
+        },
+        {
+         "en": "?: models the circuit directly from its functional description (truth table), so synthesis does the work.",
+         "ar": "من الجدول على طول."
+        },
+        {
+         "en": "<b>(3) Delay forms:</b>",
+         "ar": "رقم أو اتنين أو تلاتة."
+        },
+        {
+         "en": "assign #1 F = A; (all transitions), #(2,3) (rise, fall), #(2,3,4) (rise, fall, off = to Z), and #(1:2:3) (min:typ:max, chosen by a compiler switch). `timescale gives the units.",
+         "ar": "الـ <bdi dir=\"ltr\">off</bdi> معناها التحول لـ <bdi dir=\"ltr\">Z</bdi>."
+        },
+        {
+         "en": "Inertial delay: the output follows the input after the delay, and any input pulse shorter than the delay is ignored, like a real gate. It is the default for continuous assignments.",
+         "ar": "الـ <bdi dir=\"ltr\">pulse</bdi> القصيرة بتتبلع."
+        },
+        {
+         "en": "<b>(4) CC3.4:</b>",
+         "ar": "أيوه."
+        },
+        {
+         "en": "Yes. If the delayed signal is an input of another assignment, the delay propagates through both.",
+         "ar": "التأخير بيكمل."
+        }
+       ],
+       "cnt": "سؤال نظري متوقع من السلايدز والكتاب",
+       "lvl": 3
       }
      ]
     },
     {
-     "n": "تكملة 3.1 من الكتاب",
+     "n": "عملي: SOP بالـ logical operators",
      "b": [
       {
        "k": "ex",
-       "h": "الـ Continuous assignment (3.1.2)",
+       "h": "الطريقة",
        "list": [
-        "الطرف اليمين فيه <bdi dir=\"ltr\">nets</bdi> أو <bdi dir=\"ltr\">regs</bdi> أو <bdi dir=\"ltr\">constants</bdi> أو <bdi dir=\"ltr\">operators</bdi>، والطرف الشمال <bdi dir=\"ltr\">net</bdi> لازم يكون معرّف قبل أول <bdi dir=\"ltr\">assign</bdi>.",
-        "أي تغيير في اليمين بيحدّث الشمال فورًا، يعني ده <bdi dir=\"ltr\">combinational logic</bdi>.",
-        "لو فيه أكتر من <bdi dir=\"ltr\">assign</bdi> على نفس الـ <bdi dir=\"ltr\">net</bdi>، اللي الـ <bdi dir=\"ltr\">drive strength</bdi> بتاعه أعلى هو اللي بيكسب.",
-        "مثلًا <bdi dir=\"ltr\">assign X = A</bdi>; و<bdi dir=\"ltr\">assign Y = B</bdi>; و<bdi dir=\"ltr\">assign Z = C</bdi>;: التلاتة بيحصلوا في نفس اللحظة، وبيتعملوا <bdi dir=\"ltr\">synthesis</bdi> كتلات أسلاك منفصلة.",
-        "ولو <bdi dir=\"ltr\">assign A = B</bdi>; و<bdi dir=\"ltr\">assign B = C</bdi>;: ده سلكين ورا بعض، فالـ <bdi dir=\"ltr\">synthesis</bdi> بيشيل <bdi dir=\"ltr\">B</bdi> خالص. ده عكس البرنامج العادي اللي كان هيخزن <bdi dir=\"ltr\">B</bdi> الأول."
+        "حوّل كل رقم في الـ <bdi dir=\"ltr\">Σ</bdi> لـ <bdi dir=\"ltr\">binary</bdi>، واكتب لكل واحد <bdi dir=\"ltr\">minterm</bdi>: البت <bdi dir=\"ltr\">1 =</bdi> المتغير، والبت <bdi dir=\"ltr\">0 = ~</bdi>المتغير.",
+        "اعمل <bdi dir=\"ltr\">OR</bdi> للـ <bdi dir=\"ltr\">minterms</bdi> بـ <bdi dir=\"ltr\">|</bdi>، وكل <bdi dir=\"ltr\">minterm</bdi> بـ <bdi dir=\"ltr\">&</bdi>."
        ]
       },
-      {
-       "k": "ex",
-       "h": "تفاصيل العمليات (3.1.3 لـ 3.1.9)",
-       "list": [
-        "في الـ <bdi dir=\"ltr\">bitwise</bdi> لو الـ <bdi dir=\"ltr\">vectors</bdi> مش نفس الطول، الأقصر بيتملى أصفار من الشمال.",
-        "الـ <bdi dir=\"ltr\">Boolean (! && ||)</bdi> بيستخدموا في القرارات، و<bdi dir=\"ltr\">!X = 1</bdi> لو كل بتات <bdi dir=\"ltr\">X</bdi> أصفار.",
-        "الـ ?: ينفع يتداخل <bdi dir=\"ltr\">(nested)</bdi>: تحط ?: تاني مكان الـ <bdi dir=\"ltr\">false</bdi>.",
-        "في الـ <bdi dir=\"ltr\">concatenation</bdi>، الهدف لازم يبقى عرضه = مجموع العروض. مثلًا <bdi dir=\"ltr\">{4'b0000, BusA}</bdi> بتزود <bdi dir=\"ltr\">4</bdi> أصفار على <bdi dir=\"ltr\">BusA</bdi>.",
-        "في الـ <bdi dir=\"ltr\">replication</bdi>، <bdi dir=\"ltr\">{2{A, B}} = {A, B, A, B}</bdi>، و<bdi dir=\"ltr\">{Bus1, {2{Bus2}}} = {Bus1, Bus2, Bus2}</bdi>.",
-        "في الأسبقية، لو عمليتين من نفس المستوى ومفيش أقواس بيتنفذوا من الشمال لليمين."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "أمثلة ?: من الكتاب",
-       "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">F = (A == 1'b0) ? 1'b1 : 1'b0;         // inverter\nF = (sel == 1'b0) ? A : B;             // selectable switch\nF = (!C &amp;&amp; (!A || B)) ? 1'b1 : 1'b0;   // F = C'(A' + B)</pre>"
-      },
-      {
-       "k": "ex",
-       "h": "أسئلة Concept check من الكتاب",
-       "list": [
-        "سؤال <bdi dir=\"ltr\">CC3.1</bdi> عن <bdi dir=\"ltr\">F = !A & (B | !C)</bdi>: الترتيب <bdi dir=\"ltr\">Negate</bdi> ثم <bdi dir=\"ltr\">OR</bdi> (عشان الأقواس) ثم <bdi dir=\"ltr\">AND</bdi>.",
-        "سؤال <bdi dir=\"ltr\">CC3.2</bdi>: ليه الـ <bdi dir=\"ltr\">logical operators</bdi> في الـ <bdi dir=\"ltr\">canonical form</bdi> ضد الـ <bdi dir=\"ltr\">modern flow</bdi>؟ لأنك بتصمم بالطريقة الكلاسيك الأول وتدخلها كـ <bdi dir=\"ltr\">text-based netlist</bdi>، فمبتستفيدش من الـ <bdi dir=\"ltr\">abstraction</bdi> ولا الـ <bdi dir=\"ltr\">synthesis</bdi> التلقائي.",
-        "سؤال <bdi dir=\"ltr\">CC3.3</bdi>: ليه الـ ?: أحسن؟ لأنه بيوصف الدايرة من الوصف الوظيفي <bdi dir=\"ltr\">(truth table)</bdi> على طول من غير ما تطلّع المعادلة بإيدك."
-       ]
-      }
-     ]
-    },
-    {
-     "n": "الجزء 3.2: كله من الـ minterm",
-     "b": [
-      {
-       "k": "ex",
-       "h": "الفكرة",
-       "list": [
-        "الـ <b><bdi dir=\"ltr\">minterm</bdi></b> حد بيطلع <bdi dir=\"ltr\">1</bdi> لتركيبة واحدة بس. مثلًا <bdi dir=\"ltr\"><code>~A & B & ~C</code></bdi> بيطلع <bdi dir=\"ltr\">1</bdi> عند <bdi dir=\"ltr\"><code>010</code></bdi> بس. المتغير اللي قيمته <bdi dir=\"ltr\">1</bdi> يتكتب زي ما هو، واللي قيمته <bdi dir=\"ltr\">0</bdi> ياخد <bdi dir=\"ltr\"><code>~</code></bdi>، وبينهم <bdi dir=\"ltr\"><code>&</code></bdi>."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "كل دايرة في سطر",
-       "list": [
-        "دايرة <b><bdi dir=\"ltr\">Decoder</bdi></b> <bdi dir=\"ltr\">(n → 2ⁿ)</bdi>: كل مخرج = <bdi dir=\"ltr\">minterm</bdi> واحد. يعني <b>بيطلّع</b> الـ <bdi dir=\"ltr\">minterms</bdi>.",
-        "دالة <b><bdi dir=\"ltr\">SOP</bdi></b>: الـ <bdi dir=\"ltr\">OR</bdi> (<bdi dir=\"ltr\"><code>|</code></bdi>) لـ <bdi dir=\"ltr\">minterms</bdi> معينة. يعني <b>بتختار</b> منهم.",
-        "دايرة <b><bdi dir=\"ltr\">MUX</bdi></b>: كل <bdi dir=\"ltr\">minterm</bdi> من الـ <bdi dir=\"ltr\">select</bdi> يتعمله <bdi dir=\"ltr\">AND</bdi> مع مدخل، وبعدين <bdi dir=\"ltr\">OR</bdi>. يعني <b>بيختار مدخل</b>.",
-        "دايرة <b><bdi dir=\"ltr\">DEMUX</bdi></b>: المدخل الواحد <bdi dir=\"ltr\">AND</bdi> كل <bdi dir=\"ltr\">minterm</bdi> من الـ <bdi dir=\"ltr\">select</bdi>، وكل واحد مخرج لوحده. يعني <b>بيوزّع</b>.",
-        "دايرة <b><bdi dir=\"ltr\">Encoder</bdi></b> <bdi dir=\"ltr\">(2ⁿ → n)</bdi>: كل بت في المخرج = <bdi dir=\"ltr\">OR</bdi> المداخل اللي رقمها فيه البت دي = <bdi dir=\"ltr\">1</bdi>. يعني <b>بيرجّع الرقم</b>."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "قالب الـ module",
-       "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">module Name (output wire F,\n             input  wire A, B, C);\n  assign F = ... ;\nendmodule</pre>"
-      }
-     ]
-    },
-    {
-     "n": "مثال SOP",
-     "b": [
       {
        "type": "prob",
        "h": "دالة SOP — ميدتيرم",
@@ -1416,6 +962,11 @@ window.SUBJECT={
          "d": "الناتج",
          "p": "assign F = (~A & ~B &  C) | (~A &  B &  C)\n         | ( A & ~B & ~C) | ( A &  B & ~C);",
          "tip": "ده الحل النهائي."
+        },
+        {
+         "d": "نفس الدالة بالـ ?: من الجدول",
+         "p": "assign F = ({A,B,C} == 3'b001) ? 1'b1 :\n           ({A,B,C} == 3'b011) ? 1'b1 :\n           ({A,B,C} == 3'b100) ? 1'b1 :\n           ({A,B,C} == 3'b110) ? 1'b1 : 1'b0;",
+         "tip": "ده أسلوب الكتاب في <bdi dir=\"ltr\">3.3.1</bdi>: كل صف <bdi dir=\"ltr\">F = 1</bdi> شرط، والباقي <bdi dir=\"ltr\">1'b0</bdi>."
         }
        ],
        "lvl": 2
@@ -1423,7 +974,7 @@ window.SUBJECT={
      ]
     },
     {
-     "n": "مثال Decoder",
+     "n": "عملي: الـ Decoder والـ Encoder",
      "b": [
       {
        "type": "prob",
@@ -1445,15 +996,15 @@ window.SUBJECT={
          "d": "الناتج",
          "p": "assign F0 = ~A & ~B & ~C;   assign F4 =  A & ~B & ~C;\nassign F1 = ~A & ~B &  C;   assign F5 =  A & ~B &  C;\nassign F2 = ~A &  B & ~C;   assign F6 =  A &  B & ~C;\nassign F3 = ~A &  B &  C;   assign F7 =  A &  B &  C;",
          "tip": "ده الحل النهائي."
+        },
+        {
+         "d": "نفس الـ decoder بالـ ?: (vector)",
+         "p": "assign F = ({A,B,C} == 3'b000) ? 8'b0000_0001 :\n           ({A,B,C} == 3'b001) ? 8'b0000_0010 :\n           ({A,B,C} == 3'b010) ? 8'b0000_0100 :\n           ({A,B,C} == 3'b011) ? 8'b0000_1000 :\n           ({A,B,C} == 3'b100) ? 8'b0001_0000 :\n           ({A,B,C} == 3'b101) ? 8'b0010_0000 :\n           ({A,B,C} == 3'b110) ? 8'b0100_0000 : 8'b1000_0000;",
+         "tip": "لما الـ <bdi dir=\"ltr\">ports</bdi> تبقى <bdi dir=\"ltr\">vector (output wire [7:0] F)</bdi> الوصف بيقصر. ده الكتاب <bdi dir=\"ltr\">3.3.2</bdi>."
         }
        ],
        "lvl": 3
-      }
-     ]
-    },
-    {
-     "n": "مثال Encoder",
-     "b": [
+      },
       {
        "type": "prob",
        "h": "دايرة Encoder — ميدتيرم",
@@ -1479,22 +1030,36 @@ window.SUBJECT={
          "d": "الناتج",
          "p": "module encoder_1hot_4to2 (output wire Y, Z,\n                         input  wire A, B, C, D);\n  assign Y = C | D;\n  assign Z = B | D;\nendmodule",
          "tip": "ده الحل النهائي."
+        },
+        {
+         "d": "نفس الـ encoder بالـ ?:",
+         "p": "assign {Y, Z} = (A == 1'b1) ? 2'b00 :\n                (B == 1'b1) ? 2'b01 :\n                (C == 1'b1) ? 2'b10 :\n                (D == 1'b1) ? 2'b11 : 2'bXX;",
+         "tip": "من الجدول على طول (الكتاب <bdi dir=\"ltr\">3.3.4</bdi>). الآخر <bdi dir=\"ltr\">XX</bdi> للحالات اللي مش <bdi dir=\"ltr\">one-hot</bdi>."
         }
        ],
        "lvl": 2
       },
       {
        "k": "fix",
-       "h": "خد بالك في 8-to-3",
+       "h": "خد بالك",
        "list": [
-        "غلطة شائعة: <bdi dir=\"ltr\"><code>Z = B + D + E + H</code></bdi>، والصح <bdi dir=\"ltr\"><code>Z = B + D + F + H</code></bdi>: المداخل الفردية <bdi dir=\"ltr\">1</bdi> و<bdi dir=\"ltr\">3</bdi> و<bdi dir=\"ltr\">5</bdi> و<bdi dir=\"ltr\">7</bdi>."
+        "الـ <bdi dir=\"ltr\">one-hot decoder</bdi>: كل مخرج = <bdi dir=\"ltr\">minterm</bdi> رقمه، ومخرج واحد بس = <bdi dir=\"ltr\">1</bdi>.",
+        "الـ <bdi dir=\"ltr\">encoder</bdi>: البت <bdi dir=\"ltr\">Y = 1</bdi> للمداخل اللي رقمها <bdi dir=\"ltr\">2</bdi> و<bdi dir=\"ltr\">3</bdi>، والبت <bdi dir=\"ltr\">Z = 1</bdi> للي رقمها <bdi dir=\"ltr\">1</bdi> و<bdi dir=\"ltr\">3</bdi>."
        ]
       }
      ]
     },
     {
-     "n": "مثال 7-segment",
+     "n": "عملي: الـ 7-segment decoder",
      "b": [
+      {
+       "k": "ex",
+       "h": "الطريقة",
+       "list": [
+        "اعمل جدول: لكل رقم، أنهي <bdi dir=\"ltr\">segments</bdi> بتنوّر <bdi dir=\"ltr\">(1)</bdi>.",
+        "طلّع معادلة لكل <bdi dir=\"ltr\">segment</bdi> بالـ <bdi dir=\"ltr\">K-map</bdi>، أو اكتب كل <bdi dir=\"ltr\">segment</bdi> بالـ ?: من الجدول."
+       ]
+      },
       {
        "type": "prob",
        "h": "مثال 7-segment",
@@ -1522,12 +1087,13 @@ window.SUBJECT={
          "tip": "الطريقة واحدة لأي دالة: جدول ← <bdi dir=\"ltr\">K-map ← assign</bdi>. ولو السؤال مش طالب تبسيط، الـ <bdi dir=\"ltr\">SOP</bdi> الكامل من الـ <bdi dir=\"ltr\">minterms</bdi> صح برضه."
         }
        ],
-       "lvl": 3
+       "lvl": 3,
+       "qfig": "<svg viewBox=\"0 0 170 214\" width=\"100%\" style=\"max-width:170px;display:block;margin:auto;direction:ltr\" role=\"img\" font-family=\"IBM Plex Sans Arabic, sans-serif\"><rect x=\"40\" y=\"10\" width=\"80\" height=\"14\" rx=\"5\" fill=\"rgba(47,111,222,.13)\" stroke=\"#2f6fde\"/><text x=\"80\" y=\"17\" fill=\"#2f6fde\" font-size=\"15\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">a</text><rect x=\"122\" y=\"26\" width=\"14\" height=\"70\" rx=\"5\" fill=\"rgba(47,111,222,.13)\" stroke=\"#2f6fde\"/><text x=\"150\" y=\"61\" fill=\"#2f6fde\" font-size=\"15\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">b</text><rect x=\"122\" y=\"114\" width=\"14\" height=\"70\" rx=\"5\" fill=\"rgba(47,111,222,.13)\" stroke=\"#2f6fde\"/><text x=\"150\" y=\"149\" fill=\"#2f6fde\" font-size=\"15\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">c</text><rect x=\"40\" y=\"186\" width=\"80\" height=\"14\" rx=\"5\" fill=\"rgba(47,111,222,.13)\" stroke=\"#2f6fde\"/><text x=\"80\" y=\"193\" fill=\"#2f6fde\" font-size=\"15\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">d</text><rect x=\"24\" y=\"114\" width=\"14\" height=\"70\" rx=\"5\" fill=\"rgba(47,111,222,.13)\" stroke=\"#2f6fde\"/><text x=\"10\" y=\"149\" fill=\"#2f6fde\" font-size=\"15\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">e</text><rect x=\"24\" y=\"26\" width=\"14\" height=\"70\" rx=\"5\" fill=\"rgba(47,111,222,.13)\" stroke=\"#2f6fde\"/><text x=\"10\" y=\"61\" fill=\"#2f6fde\" font-size=\"15\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">f</text><rect x=\"40\" y=\"98\" width=\"80\" height=\"14\" rx=\"5\" fill=\"rgba(47,111,222,.13)\" stroke=\"#2f6fde\"/><text x=\"80\" y=\"105\" fill=\"#2f6fde\" font-size=\"15\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">g</text></svg>"
       }
      ]
     },
     {
-     "n": "مثال MUX وDEMUX",
+     "n": "عملي: الـ MUX والـ DEMUX",
      "b": [
       {
        "type": "prob",
@@ -1554,56 +1120,18 @@ window.SUBJECT={
          "d": "الناتج",
          "p": "assign F = (~S1 & ~S0 & D0) | (~S1 &  S0 & D1)\n         | ( S1 & ~S0 & D2) | ( S1 &  S0 & D3);",
          "tip": "ده الحل النهائي."
+        },
+        {
+         "d": "الـ DEMUX 1-to-4",
+         "p": "assign Y0 = D & ~S1 & ~S0;\nassign Y1 = D & ~S1 &  S0;\nassign Y2 = D &  S1 & ~S0;\nassign Y3 = D &  S1 &  S0;",
+         "tip": "الـ <bdi dir=\"ltr\">DEMUX</bdi> عكس الـ <bdi dir=\"ltr\">MUX</bdi>: مدخل واحد <bdi dir=\"ltr\">D</bdi>، وكل مخرج = <bdi dir=\"ltr\">D AND minterm</bdi> الـ <bdi dir=\"ltr\">select</bdi>، ومن غير <bdi dir=\"ltr\">OR</bdi>."
         }
        ],
        "lvl": 3
       },
       {
-       "k": "ex",
-       "h": "الـ DEMUX عكسه",
-       "list": [
-        "في الـ <bdi dir=\"ltr\">DEMUX 1-to-4</bdi> مدخل واحد <bdi dir=\"ltr\">D</bdi>، وكل مخرج = <bdi dir=\"ltr\">D AND minterm</bdi> من الـ <bdi dir=\"ltr\">select</bdi>، ومن غير <bdi dir=\"ltr\">OR</bdi>:"
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "الـ DEMUX عكسه",
-       "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">assign Y0 = D &amp; ~S1 &amp; ~S0;   assign Y2 = D &amp;  S1 &amp; ~S0;\nassign Y1 = D &amp; ~S1 &amp;  S0;   assign Y3 = D &amp;  S1 &amp;  S0;</pre>"
-      },
-      {
-       "k": "fix",
-       "h": "ميدتيرم 2026",
-       "list": [
-        "جه <bdi dir=\"ltr\">MUX 8-to-1</bdi> بنفس الطريقة: <bdi dir=\"ltr\">8</bdi> حدود، وكل حد فيه <bdi dir=\"ltr\">3</bdi> بتات <bdi dir=\"ltr\">select</bdi> ومدخل واحد. وغلطة اتصححت في الـ <bdi dir=\"ltr\">DEMUX 1-to-2</bdi>: لما <bdi dir=\"ltr\"><code>S = 1</code></bdi> اتكتب <bdi dir=\"ltr\"><code>Y1 = 1</code></bdi>، والصح <bdi dir=\"ltr\"><code>Y1 = D</code></bdi>."
-       ]
-      }
-     ]
-    },
-    {
-     "n": "فكرة ?:",
-     "b": [
-      {
-       "k": "ex",
-       "h": "الجزء 3.3 — الفكرة",
-       "list": [
-        "الـ <bdi dir=\"ltr\"><code>?:</code></bdi> هو <bdi dir=\"ltr\"><code>if/else</code></bdi> في سطر واحد، وهو نفسه <b><bdi dir=\"ltr\">MUX 2-to-1</bdi></b>.",
-        "الـ <bdi dir=\"ltr\"><code>?:</code></bdi> جوه <bdi dir=\"ltr\"><code>?:</code></bdi> هو الـ <bdi dir=\"ltr\">nested if</bdi>.",
-        "الـ <bdi dir=\"ltr\"><code>?:</code></bdi> بيتكتب برا أي <bdi dir=\"ltr\">block</bdi> جوه <bdi dir=\"ltr\"><code>assign</code></bdi>. أما <bdi dir=\"ltr\"><code>if</code></bdi> و<bdi dir=\"ltr\"><code>case</code></bdi> فلازم يبقوا جوه <bdi dir=\"ltr\"><code>always</code></bdi>."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "الصيغة",
-       "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">assign F = (sel) ? B : A;     // sel = 1 → B ,  sel = 0 → A</pre>"
-      }
-     ]
-    },
-    {
-     "n": "مثال MUX 4-to-1",
-     "b": [
-      {
        "type": "prob",
-       "h": "MUX 4-to-1",
+       "h": "دايرة MUX 4-to-1 بالـ ?:",
        "cnt": "مثال تدريب متوقع على الفكرة",
        "q": "Write a 4-to-1 MUX (inputs D0..D3, select S1 S0)\nin one line using the conditional operator ?:.",
        "steps": [
@@ -1621,51 +1149,43 @@ window.SUBJECT={
          "d": "الناتج",
          "p": "assign F = S1 ? (S0 ? D3 : D2)\n              : (S0 ? D1 : D0);",
          "tip": "ده الحل النهائي."
+        },
+        {
+         "d": "الـ DEMUX بالـ ?:",
+         "p": "assign Y0 = ({S1,S0} == 2'b00) ? D : 1'b0;\nassign Y1 = ({S1,S0} == 2'b01) ? D : 1'b0;\nassign Y2 = ({S1,S0} == 2'b10) ? D : 1'b0;\nassign Y3 = ({S1,S0} == 2'b11) ? D : 1'b0;",
+         "tip": "كل مخرج ياخد <bdi dir=\"ltr\">D</bdi> لو الـ <bdi dir=\"ltr\">select</bdi> بتاعه، وإلا <bdi dir=\"ltr\">0</bdi> (الكتاب <bdi dir=\"ltr\">3.3.6</bdi>)."
         }
        ],
        "lvl": 3
       },
       {
        "k": "fix",
-       "h": "خد بالك: ترتيب الـ select",
+       "h": "خد بالك",
        "list": [
-        "لو كتبت <bdi dir=\"ltr\"><code>S0 ? (S1 ? D3 : D2) : (S1 ? D1 : D0)</code></bdi>، وبكده الحالة <bdi dir=\"ltr\"><code>S1S0 = 01</code></bdi> بتطلّع <bdi dir=\"ltr\">D2</bdi> بدل <bdi dir=\"ltr\">D1</bdi>. لو بدأت بـ <bdi dir=\"ltr\">S0</bdi> يبقى فرع <bdi dir=\"ltr\"><code>S0 = 1</code></bdi> هو الفردي (<bdi dir=\"ltr\"><code>D3</code></bdi> و <bdi dir=\"ltr\"><code>D1</code></bdi>)."
+        "في الـ ?: ابدأ بالـ <bdi dir=\"ltr\">MSB (S1)</bdi> برّه، وجوّه كل نص الـ <bdi dir=\"ltr\">S0</bdi>.",
+        "جه في ميدتيرم <bdi dir=\"ltr\">2026 MUX 8-to-1: 8</bdi> حدود، وكل حد فيه <bdi dir=\"ltr\">3</bdi> بتات <bdi dir=\"ltr\">select</bdi>.",
+        "في الـ <bdi dir=\"ltr\">DEMUX 1-to-2</bdi>: لما <bdi dir=\"ltr\">S = 1</bdi> يبقى <bdi dir=\"ltr\">Y1 = D</bdi>، مش <bdi dir=\"ltr\">Y1 = 1</bdi>."
        ]
       }
      ]
     },
     {
-     "n": "طريقة تحويل Σ لـ ?:",
+     "n": "عملي: تحويل Σ لـ ?: في سطر",
      "b": [
       {
        "k": "ex",
-       "h": "تحويل Σ(minterms) لـ ?: في 3 خطوات",
+       "h": "الطريقة في 3 خطوات",
        "list": [
         "حوّل كل <bdi dir=\"ltr\">minterm</bdi> لـ <bdi dir=\"ltr\">binary</bdi>. أي رقم مش في الـ <bdi dir=\"ltr\">Σ</bdi> قيمته <bdi dir=\"ltr\">F = 0</bdi>.",
-        "البت الثابتة في كل الصفوف تبقى شرط برا. والبت المش فارقة (لو اتغيرت الـ <bdi dir=\"ltr\">F</bdi> متتغيرش) تتشال.",
-        "اللي فاضل تقسمه بـ <bdi dir=\"ltr\">select</bdi>، وكل فراغ ياخد واحدة من أربعة: <bdi dir=\"ltr\"><code>0</code></bdi> أو <bdi dir=\"ltr\"><code>1</code></bdi> أو البت نفسها أو <bdi dir=\"ltr\"><code>~</code></bdi>البت."
+        "البت الثابتة في كل الصفوف تبقى شرط برّه، والبت المش فارقة تتشال.",
+        "اللي فاضل اقسمه بـ <bdi dir=\"ltr\">select</bdi>، وكل فراغ ياخد <bdi dir=\"ltr\">0</bdi> أو <bdi dir=\"ltr\">1</bdi> أو البت نفسها أو <bdi dir=\"ltr\">~</bdi>البت."
        ]
       },
-      {
-       "k": "fix",
-       "h": "خد بالك",
-       "list": [
-        "رتّب البتات صح: في <bdi dir=\"ltr\">4 inputs</bdi>، الـ <bdi dir=\"ltr\">A</bdi> هي الـ <bdi dir=\"ltr\">MSB</bdi> والـ <bdi dir=\"ltr\">D</bdi> هي الـ <bdi dir=\"ltr\">LSB</bdi>.",
-        "البت الثابتة في <b>كل</b> الأرقام بس هي اللي تبقى الشرط اللي برا، والفرع التاني بتاعها <bdi dir=\"ltr\"><code>1'b0</code></bdi>.",
-        "اكتب الثوابت <bdi dir=\"ltr\"><code>1'b1</code></bdi> و <bdi dir=\"ltr\"><code>1'b0</code></bdi> مش <bdi dir=\"ltr\">1</bdi> و <bdi dir=\"ltr\">0</bdi> لوحدهم، أوضح في الامتحان.",
-        "جرّب السطر في الآخر على رقم من الـ <bdi dir=\"ltr\">Σ</bdi> ورقم من برّاها."
-       ]
-      }
-     ]
-    },
-    {
-     "n": "فاينل Q4",
-     "b": [
       {
        "type": "prob",
        "h": "فاينل 2025-2026 Q4: F = Σ(4,5,7,12,13,15)",
        "cnt": "جه مرة: فاينل 2025-2026 Q4",
-       "q": "Model F = Σ(4,5,7,12,13,15) (inputs A, B, C, D)\nusing a continuous assignment with the conditional\noperator ?: only.",
+       "q": "Model F = Σ(4,5,7,12,13,15) (inputs A, B, C, D)\nusing a continuous assignment with the conditional\noperator ?: only.\n\n(2) Model F = Σ(1,3,4,6) (inputs A, B, C) with ?: in\n    one line.",
        "steps": [
         {
          "d": "حوّل لـ binary",
@@ -1701,118 +1221,52 @@ window.SUBJECT={
          "d": "الناتج",
          "p": "assign F = B ? (C ? D : 1'b1) : 1'b0;",
          "tip": "ده الحل النهائي."
-        }
-       ],
-       "lvl": 1
-      }
-     ]
-    },
-    {
-     "n": "تدريب Σ(1,3,4,6)",
-     "b": [
-      {
-       "type": "prob",
-       "h": "تدريب Σ(1,3,4,6) بالـ ?: — فاينل 2025-2026 Q3",
-       "cnt": "جه مرة: فاينل 2025-2026 Q3",
-       "q": "Model F = Σ(1,3,4,6) (inputs A, B, C)\nusing the conditional operator ?: in one line.",
-       "steps": [
+        },
         {
-         "d": "حوّل لـ binary",
+         "d": "الجزء 2: حوّل لـ binary",
          "p": "1 = 001   3 = 011   4 = 100   6 = 110",
          "tip": "في النص اللي فوق <bdi dir=\"ltr\">(1</bdi> و<bdi dir=\"ltr\">3) A = 0</bdi> و<bdi dir=\"ltr\">C = 1</bdi>، وفي النص اللي تحت <bdi dir=\"ltr\">(4</bdi> و<bdi dir=\"ltr\">6) A = 1</bdi> و<bdi dir=\"ltr\">C = 0</bdi>."
         },
         {
-         "d": "الـ B مش فارقة",
+         "d": "الجزء 2: الـ B مش فارقة",
          "p": "001 ↔ 011 , 100 ↔ 110",
          "tip": "في كل نص الـ <bdi dir=\"ltr\">B</bdi> بتتغير والـ <bdi dir=\"ltr\">F</bdi> ثابتة."
         },
         {
-         "d": "قسّم بـ A",
+         "d": "الجزء 2: قسّم بـ A",
          "p": "A = 0 → F = C        A = 1 → F = ~C",
          "tip": "لما <bdi dir=\"ltr\">A = 1</bdi> الـ <bdi dir=\"ltr\">F</bdi> عكس <bdi dir=\"ltr\">C</bdi>، وده الفراغ اللي بياخد <bdi dir=\"ltr\">~</bdi>."
         },
         {
-         "d": "الناتج",
+         "d": "الجزء 2: الناتج",
          "p": "assign F = A ? ~C : C;      // = A ^ C",
          "tip": "ده الحل النهائي."
         }
        ],
        "lvl": 1
-      }
-     ]
-    },
-    {
-     "n": "الجزء 3.4: الـ Delay",
-     "b": [
-      {
-       "k": "ex",
-       "h": "الجزء 3.4 — الـ Delay (ملخص حفظ)",
-       "list": [
-        "الـ <bdi dir=\"ltr\"><code>#</code></bdi> ورقم = تأخير بوحدات الزمن.",
-        "النوع <b><bdi dir=\"ltr\">Inertial delay</bdi></b>: ده اللي <bdi dir=\"ltr\">Verilog</bdi> بتستخدمه. لو المدخل اتغير ورجع في وقت أقل من الـ <bdi dir=\"ltr\">delay</bdi>، التغيير مبيوصلش للمخرج خالص.",
-        "الفكرة: البوابة الحقيقية محتاجة وقت عشان تغير قيمتها، فالـ <bdi dir=\"ltr\">pulse</bdi> القصيرة بتتبلع."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "الجزء 3.4 — الـ Delay (ملخص حفظ)",
-       "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">assign #2 F = A &amp; B;     // F changes 2 time units after A or B</pre>"
-      },
-      {
-       "type": "prob",
-       "h": "تدريب على الـ delay",
-       "cnt": "مثال تدريب متوقع على الفكرة",
-       "q": "Given assign #3 Y = ~A; and A goes to 1 at t = 10\nand back to 0 at t = 12.\nDoes Y change? If the pulse lasts from 10 to 15,\nwhen does Y fall and rise?",
-       "steps": [
-        {
-         "d": "الحل",
-         "p": "Pulse 10–12 (2 < 3): Y does not change\nPulse 10–15 (5 ≥ 3): Y = 0 from t = 13 to t = 18",
-         "tip": "الـ <bdi dir=\"ltr\">pulse</bdi> الأولى طولها <bdi dir=\"ltr\">2</bdi>، وده أقل من <bdi dir=\"ltr\">3</bdi>، فالـ <bdi dir=\"ltr\">Y</bdi> مش هتتغير. التانية طولها <bdi dir=\"ltr\">5</bdi>، فالـ <bdi dir=\"ltr\">Y</bdi> هتنزل <bdi dir=\"ltr\">0</bdi> عند <bdi dir=\"ltr\">t = 13</bdi> وترجع <bdi dir=\"ltr\">1</bdi> عند <bdi dir=\"ltr\">t = 18</bdi>."
-        }
-       ],
-       "lvl": 3
       },
       {
        "k": "fix",
        "h": "خد بالك",
        "list": [
-        "الـ <bdi dir=\"ltr\"><code>#d</code></bdi> في الـ <bdi dir=\"ltr\">assign</bdi> هي <b><bdi dir=\"ltr\">inertial</bdi></b>: أي <bdi dir=\"ltr\">pulse</bdi> أقصر من <bdi dir=\"ltr\">d</bdi> بتتبلع خالص.",
-        "الـ <bdi dir=\"ltr\">pulse</bdi> الأطول من <bdi dir=\"ltr\">d</bdi> بتطلع كلها متأخرة <bdi dir=\"ltr\">d</bdi>: في الطلوع وفي النزول.",
-        "الـ <bdi dir=\"ltr\"><code>#</code></bdi> للـ <bdi dir=\"ltr\">simulation</bdi> بس، والـ <bdi dir=\"ltr\">synthesis</bdi> بيتجاهلها."
+        "في <bdi dir=\"ltr\">4 inputs</bdi> الـ <bdi dir=\"ltr\">A</bdi> هي الـ <bdi dir=\"ltr\">MSB</bdi> والـ <bdi dir=\"ltr\">D</bdi> هي الـ <bdi dir=\"ltr\">LSB</bdi>.",
+        "اكتب الثوابت <bdi dir=\"ltr\">1'b1</bdi> و<bdi dir=\"ltr\">1'b0</bdi>.",
+        "جرّب السطر على رقم من الـ <bdi dir=\"ltr\">Σ</bdi> ورقم من برّه."
        ]
       }
      ]
     },
     {
-     "n": "تكملة 3.4 من الكتاب",
+     "n": "عملي: الـ delay ورسم الـ waveform",
      "b": [
       {
-       "k": "ex",
-       "h": "أشكال الـ delay",
-       "list": [
-        "رقم واحد للتغييرات كلها، ورقمين <bdi dir=\"ltr\">(rise, fall)</bdi>، وتلاتة <bdi dir=\"ltr\">(rise, fall, off)</bdi>. الـ <bdi dir=\"ltr\">off</bdi> معناها التحول لـ <bdi dir=\"ltr\">Z</bdi>.",
-        "الأقواس اختيارية، بس الأحسن تكتبها مع أكتر من رقم.",
-        "في <bdi dir=\"ltr\">min:typ:max</bdi> الـ <bdi dir=\"ltr\">compiler</bdi> بيختار واحد منهم بـ <bdi dir=\"ltr\">switch</bdi>.",
-        "بنكتب <bdi dir=\"ltr\">`timescale</bdi> عشان نحدد وحدة الزمن بتاعة الـ <bdi dir=\"ltr\">delay</bdi>."
+       "k": "law",
+       "h": "الـ Inertial delay",
+       "tex": [
+        "\\text{pulse} < d \\Rightarrow \\text{ignored}",
+        "\\text{pulse} \\ge d \\Rightarrow \\text{output shifted by } d"
        ]
       },
-      {
-       "k": "ex",
-       "h": "الصيغ",
-       "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">assign #1 F = A;             // 1 on all transitions\nassign #(2,3) F = A;         // rise 2, fall 3\nassign #(2,3,4) F = A;       // rise 2, fall 3, off (to Z) 4\nassign #(1:2:3) F = A;       // min:typ:max for all transitions\nassign #(1:1:2, 2:2:3) F = A;          // range for rise, fall\nassign #(1:1:2, 2:2:3, 4:4:5) F = A;   // range for rise, fall, off</pre>"
-      },
-      {
-       "k": "ex",
-       "h": "سؤال CC3.4 من الكتاب",
-       "list": [
-        "سؤال: هل الـ <bdi dir=\"ltr\">delay</bdi> في <bdi dir=\"ltr\">assign</bdi> يأثر على <bdi dir=\"ltr\">assign</bdi> تانية؟ أيوه. لو الـ <bdi dir=\"ltr\">signal</bdi> المتأخر داخل في <bdi dir=\"ltr\">assign</bdi> تانية، التأخير بيكمل في الاتنين."
-       ]
-      }
-     ]
-    },
-    {
-     "n": "سؤال شامل",
-     "b": [
       {
        "type": "prob",
        "h": "سؤال شامل على الشابتر — فاينل 2025-2026 Q4 [20]",
@@ -1832,36 +1286,99 @@ window.SUBJECT={
         {
          "d": "ثالثًا: الـ delay",
          "p": "Pulse 20–23 (3 < 4): F does not change\nPulse 20–30 (10 ≥ 4): F = 1 from t = 24 to t = 34",
-         "tip": "الـ <bdi dir=\"ltr\">pulse</bdi> الأولى طولها <bdi dir=\"ltr\">3</bdi>، وده أقل من الـ <bdi dir=\"ltr\">delay (4)</bdi>، فالـ <bdi dir=\"ltr\">inertial delay</bdi> بيبلعها والـ <bdi dir=\"ltr\">F</bdi> متتغيرش. التانية طولها <bdi dir=\"ltr\">10</bdi>، فالـ <bdi dir=\"ltr\">F</bdi> تطلع <bdi dir=\"ltr\">1</bdi> عند <bdi dir=\"ltr\">t = 24</bdi> وترجع <bdi dir=\"ltr\">0</bdi> عند <bdi dir=\"ltr\">t = 34</bdi>. الـ <bdi dir=\"ltr\">inertial delay</bdi> بيبلع أي <bdi dir=\"ltr\">pulse</bdi> أقصر من الـ <bdi dir=\"ltr\">delay</bdi>. والأطول بتعدي، بس متأخرة بمقدار الـ <bdi dir=\"ltr\">delay</bdi> في الطلوع وفي النزول."
+         "tip": "الـ <bdi dir=\"ltr\">pulse</bdi> الأولى طولها <bdi dir=\"ltr\">3</bdi>، وده أقل من الـ <bdi dir=\"ltr\">delay (4)</bdi>، فالـ <bdi dir=\"ltr\">inertial delay</bdi> بيبلعها والـ <bdi dir=\"ltr\">F</bdi> متتغيرش. التانية طولها <bdi dir=\"ltr\">10</bdi>، فالـ <bdi dir=\"ltr\">F</bdi> تطلع <bdi dir=\"ltr\">1</bdi> عند <bdi dir=\"ltr\">t = 24</bdi> وترجع <bdi dir=\"ltr\">0</bdi> عند <bdi dir=\"ltr\">t = 34</bdi>. الـ <bdi dir=\"ltr\">inertial delay</bdi> بيبلع أي <bdi dir=\"ltr\">pulse</bdi> أقصر من الـ <bdi dir=\"ltr\">delay</bdi>. والأطول بتعدي، بس متأخرة بمقدار الـ <bdi dir=\"ltr\">delay</bdi> في الطلوع وفي النزول.",
+         "fig": "<svg viewBox=\"0 0 520 126\" width=\"100%\" style=\"max-width:520px;display:block;margin:auto;direction:ltr\" role=\"img\" font-family=\"IBM Plex Sans Arabic, sans-serif\"><line x1=\"280\" y1=\"8\" x2=\"280\" y2=\"100\" stroke=\"#999\" stroke-width=\"1\" stroke-dasharray=\"2 4\"/><text x=\"280\" y=\"112\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">20</text><line x1=\"313\" y1=\"8\" x2=\"313\" y2=\"100\" stroke=\"#999\" stroke-width=\"1\" stroke-dasharray=\"2 4\"/><text x=\"313\" y=\"112\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">23</text><text x=\"48\" y=\"27\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"end\" font-weight=\"600\" dominant-baseline=\"middle\">D</text><path d=\"M60 40 L280 40 L280 14 L313 14 L313 40 L500 40\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"48\" y=\"73\" fill=\"#2f6fde\" font-size=\"13\" text-anchor=\"end\" font-weight=\"600\" dominant-baseline=\"middle\">F</text><path d=\"M60 86 L500 86\" fill=\"none\" stroke=\"#2f6fde\" stroke-width=\"2\"/></svg><svg viewBox=\"0 0 520 126\" width=\"100%\" style=\"max-width:520px;display:block;margin:auto;direction:ltr\" role=\"img\" font-family=\"IBM Plex Sans Arabic, sans-serif\"><line x1=\"280\" y1=\"8\" x2=\"280\" y2=\"100\" stroke=\"#999\" stroke-width=\"1\" stroke-dasharray=\"2 4\"/><text x=\"280\" y=\"112\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">20</text><line x1=\"324\" y1=\"8\" x2=\"324\" y2=\"100\" stroke=\"#999\" stroke-width=\"1\" stroke-dasharray=\"2 4\"/><text x=\"324\" y=\"112\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">24</text><line x1=\"390\" y1=\"8\" x2=\"390\" y2=\"100\" stroke=\"#999\" stroke-width=\"1\" stroke-dasharray=\"2 4\"/><text x=\"390\" y=\"112\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">30</text><line x1=\"434\" y1=\"8\" x2=\"434\" y2=\"100\" stroke=\"#999\" stroke-width=\"1\" stroke-dasharray=\"2 4\"/><text x=\"434\" y=\"112\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">34</text><text x=\"48\" y=\"27\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"end\" font-weight=\"600\" dominant-baseline=\"middle\">D</text><path d=\"M60 40 L280 40 L280 14 L390 14 L390 40 L500 40\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"48\" y=\"73\" fill=\"#2f6fde\" font-size=\"13\" text-anchor=\"end\" font-weight=\"600\" dominant-baseline=\"middle\">F</text><path d=\"M60 86 L324 86 L324 60 L434 60 L434 86 L500 86\" fill=\"none\" stroke=\"#2f6fde\" stroke-width=\"2\"/></svg>"
         }
        ],
        "lvl": 1
+      },
+      {
+       "k": "fix",
+       "h": "خد بالك",
+       "list": [
+        "ارسم المدخل والمخرج على نفس محور الزمن، وعلّم أوقات التغيير.",
+        "الـ # للـ <bdi dir=\"ltr\">simulation</bdi> بس، والـ <bdi dir=\"ltr\">synthesis</bdi> بيتجاهلها."
+       ]
       }
      ]
     }
    ]
   },
   {
-   "id": "cad-c4",
-   "t": "شابتر 4 — الـ Structural",
+   "id": "cad-v4",
+   "t": "شابتر 4 — الـ Structural design",
    "st": "done",
-   "src": "المصدر: كتاب Quick Start Guide to Verilog، شابتر 4 (4.1 و 4.2). الأمثلة مولدة على نمط الفاينلات.",
+   "src": "Quick Start Guide to Verilog، شابتر 4، وفاينل 2023-2024 Q4 وفاينل 2025-2026 Q3.",
    "stages": [
     {
-     "n": "الـ Instantiation والـ ports",
+     "n": "نظري: الـ hierarchy والـ primitives",
      "b": [
       {
-       "k": "ex",
-       "h": "الفكرة",
-       "list": [
-        "بنبني <bdi dir=\"ltr\">module</bdi> كبير من <bdi dir=\"ltr\">modules</bdi> صغيرة جاهزة. كل نسخة من الصغير اسمها <b><bdi dir=\"ltr\">instance</bdi></b>، والشكل: <bdi dir=\"ltr\"><code>module_name instance_name (connections);</code></bdi>"
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "طريقتين لتوصيل الـ ports",
-       "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">// 1) Explicit: بالاسم، والترتيب مش مهم\nhalf_adder U1 (.A(X), .B(Y), .S(Sum), .C(Cout));\n\n// 2) Positional: بنفس ترتيب تعريف الـ module\nhalf_adder U2 (Sum, Cout, X, Y);</pre>"
-      },
+       "type": "theory",
+       "h": "الـ Structural design والـ Primitives",
+       "q": "(1) What is structural design and hierarchy? Why is\n    hierarchy a good practice?\n(2) Compare explicit and positional port mapping.\n(3) What are gate-level primitives? State their port\n    rules.\n(4) What is a user-defined primitive (UDP)? How is\n    delay added to primitives?",
+       "items": [
+        {
+         "en": "<b>(1) Hierarchy:</b>",
+         "ar": "بنحط <bdi dir=\"ltr\">modules</bdi> جوه <bdi dir=\"ltr\">modules</bdi>."
+        },
+        {
+         "en": "Structural design includes lower-level modules (instances) inside a higher-level module; this is hierarchy and allows design partitioning.",
+         "ar": "التقسيم."
+        },
+        {
+         "en": "A purely structural design contains only instances and connections, no behavioral assignments. Instances run concurrently.",
+         "ar": "زي قطع على بوردة."
+        },
+        {
+         "en": "Hierarchy lets each piece be verified alone, lets several engineers work in parallel, and makes debugging easier (CC4.2: all of the above).",
+         "ar": "تلات أسباب."
+        },
+        {
+         "en": "<b>(2) Port mapping:</b>",
+         "ar": "طريقتين."
+        },
+        {
+         "en": "Explicit: .port(signal) pairs, in any order. e.g. full_adder FA0 (.A(A[0]), .B(B[0]), .Ci(Cin), .S(Sum[0]), .Co(C1));",
+         "ar": "أوضح وأأمن."
+        },
+        {
+         "en": "Positional: signals in the same order as the ports were declared; shorter but easy to misconnect.",
+         "ar": "الترتيب لازم مظبوط."
+        },
+        {
+         "en": "<b>(3) Gate-level primitives:</b>",
+         "ar": "بوابات جاهزة."
+        },
+        {
+         "en": "not, and, nand, or, nor, xor, xnor are built in and need no definition.",
+         "ar": "مش محتاج تكتبها."
+        },
+        {
+         "en": "They use positional mapping only, the output comes first, all ports are scalars, and the number of inputs scales automatically. The result is a gate-level netlist ready for technology mapping.",
+         "ar": "المخرج الأول."
+        },
+        {
+         "en": "<b>(4) UDP and delay:</b>",
+         "ar": "جدول صدق."
+        },
+        {
+         "en": "A UDP describes a low-level component with a logic table (primitive ... table ... endtable endprimitive). It has to be in its own file, lists the output first and needs no port types.",
+         "ar": "ملف لوحده."
+        },
+        {
+         "en": "Delay goes after the primitive name and before the instance name: not #2 U0 (An, A);  SystemX_UDP #1 U1 (F, A, B, C);",
+         "ar": "مكان الـ #."
+        }
+       ],
+       "cnt": "سؤال نظري متوقع من السلايدز والكتاب",
+       "lvl": 3
+      }
+     ]
+    },
+    {
+     "n": "عملي: الـ Instantiation بالطريقتين",
+     "b": [
       {
        "type": "prob",
        "h": "الـ Instantiation والـ ports",
@@ -1894,25 +1411,14 @@ window.SUBJECT={
          "tip": "الـ <bdi dir=\"ltr\">positional</bdi> أقصر، بس لو الترتيب اتلخبط الدايرة بتشتغل غلط من غير <bdi dir=\"ltr\">error</bdi>. عشان كده الـ <bdi dir=\"ltr\">explicit</bdi> أأمن."
         }
        ],
-       "lvl": 3
+       "lvl": 3,
+       "qfig": "<svg viewBox=\"0 0 336 150\" width=\"100%\" style=\"max-width:336px;display:block;margin:auto;direction:ltr\" role=\"img\" font-family=\"IBM Plex Sans Arabic, sans-serif\"><rect x=\"40\" y=\"40\" width=\"90\" height=\"60\" rx=\"6\" fill=\"rgba(47,111,222,.13)\" stroke=\"#2f6fde\" stroke-width=\"1.6\"/><text x=\"85\" y=\"62\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">FA1</text><text x=\"85\" y=\"82\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">explicit / positional</text><line x1=\"85\" y1=\"18\" x2=\"85\" y2=\"38\" stroke=\"currentColor\" stroke-width=\"1.6\"/><polygon points=\"85.0,39.0 81.5,28.8 88.5,28.8\" fill=\"currentColor\"/><text x=\"85\" y=\"10\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">A[1] B[1]</text><line x1=\"85\" y1=\"102\" x2=\"85\" y2=\"122\" stroke=\"currentColor\" stroke-width=\"1.6\"/><polygon points=\"85.0,125.0 81.5,114.8 88.5,114.8\" fill=\"currentColor\"/><text x=\"85\" y=\"134\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">Sum[1]</text><line x1=\"132\" y1=\"70\" x2=\"174\" y2=\"70\" stroke=\"currentColor\" stroke-width=\"1.6\"/><polygon points=\"129.0,70.0 139.2,66.5 139.2,73.5\" fill=\"currentColor\"/><text x=\"153\" y=\"60\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">C1</text><rect x=\"176\" y=\"40\" width=\"90\" height=\"60\" rx=\"6\" fill=\"rgba(47,111,222,.13)\" stroke=\"#2f6fde\" stroke-width=\"1.6\"/><text x=\"221\" y=\"62\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">FA0</text><text x=\"221\" y=\"82\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\"></text><line x1=\"221\" y1=\"18\" x2=\"221\" y2=\"38\" stroke=\"currentColor\" stroke-width=\"1.6\"/><polygon points=\"221.0,39.0 217.5,28.8 224.5,28.8\" fill=\"currentColor\"/><text x=\"221\" y=\"10\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">A[0] B[0]</text><line x1=\"221\" y1=\"102\" x2=\"221\" y2=\"122\" stroke=\"currentColor\" stroke-width=\"1.6\"/><polygon points=\"221.0,125.0 217.5,114.8 224.5,114.8\" fill=\"currentColor\"/><text x=\"221\" y=\"134\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">Sum[0]</text><text x=\"34\" y=\"70\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"end\" dominant-baseline=\"middle\">Cout</text><text x=\"272\" y=\"70\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"start\" dominant-baseline=\"middle\">Cin</text></svg>"
       }
      ]
     },
     {
-     "n": "الـ Gate-level primitives",
+     "n": "عملي: الـ Gate-level primitives",
      "b": [
-      {
-       "k": "ex",
-       "h": "البوابات الجاهزة",
-       "list": [
-        "البوابات: <bdi dir=\"ltr\"><code>and</code></bdi> و <bdi dir=\"ltr\"><code>or</code></bdi> و <bdi dir=\"ltr\"><code>not</code></bdi> و <bdi dir=\"ltr\"><code>nand</code></bdi> و <bdi dir=\"ltr\"><code>nor</code></bdi> و <bdi dir=\"ltr\"><code>xor</code></bdi> و <bdi dir=\"ltr\"><code>xnor</code></bdi> و <bdi dir=\"ltr\"><code>buf</code></bdi>. <b>أول <bdi dir=\"ltr\">port</bdi> هو المخرج</b>، وبعده المداخل بأي عدد. واسم الـ <bdi dir=\"ltr\">instance</bdi> اختياري."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "البوابات الجاهزة",
-       "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">and  G1 (F, A, B, C);    // F = A &amp; B &amp; C\nnot  G2 (An, A);\nor   #2 G3 (Y, X1, X2);  // with delay 2</pre>"
-      },
       {
        "type": "prob",
        "h": "الـ Gate-level primitives — فاينل 2025-2026 Q3 الجزء 2",
@@ -1945,78 +1451,55 @@ window.SUBJECT={
      ]
     },
     {
-     "n": "الـ UDP والـ delay",
+     "n": "عملي: الـ UDP",
      "b": [
       {
-       "k": "ex",
+       "type": "prob",
        "h": "الـ User-Defined Primitive",
-       "list": [
-        "بوابة بتعملها بنفسك بجدول صدق. ليها مخرج واحد <bdi dir=\"ltr\">bit</bdi> واحدة، وهو أول <bdi dir=\"ltr\">port</bdi>."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "الـ User-Defined Primitive",
-       "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">primitive SystemX (output F, input A, B, C);\n  table\n  // A B C : F\n     0 0 0 : 0;\n     0 0 1 : 1;\n     ...\n     1 1 1 : 0;\n  endtable\nendprimitive</pre>"
-      },
-      {
-       "k": "ex",
-       "h": "الـ Delay على الـ primitives",
-       "list": [
-        "الشكل <bdi dir=\"ltr\"><code>and #3 G1 (F, A, B);</code></bdi>: الـ <bdi dir=\"ltr\"><code>#</code></bdi> بعد اسم البوابة، وهو <bdi dir=\"ltr\">inertial</bdi> زي <bdi dir=\"ltr\"><code>assign #d</code></bdi>."
-       ]
+       "q": "Model F = Σ(1,3,4,6) (inputs A, B, C) as a\nuser-defined primitive, then instantiate it with a\ndelay of 1.",
+       "steps": [
+        {
+         "d": "الـ ports",
+         "p": "primitive SystemX_UDP (output F, input A, B, C);",
+         "tip": "المخرج الأول، ومن غير <bdi dir=\"ltr\">wire</bdi> أو <bdi dir=\"ltr\">reg</bdi>."
+        },
+        {
+         "d": "الجدول",
+         "p": "  table\n  // A B C : F\n     0 0 0 : 0;\n     0 0 1 : 1;\n     0 1 0 : 0;\n     0 1 1 : 1;\n     1 0 0 : 1;\n     1 0 1 : 0;\n     1 1 0 : 1;\n     1 1 1 : 0;\n  endtable\nendprimitive",
+         "tip": "كل سطر: المداخل بالترتيب، وبعدين : والمخرج، وبيخلص بـ ;. والـ <bdi dir=\"ltr\">1</bdi> عند <bdi dir=\"ltr\">1</bdi> و<bdi dir=\"ltr\">3</bdi> و<bdi dir=\"ltr\">4</bdi> و<bdi dir=\"ltr\">6</bdi>."
+        },
+        {
+         "d": "الاستخدام بـ delay",
+         "p": "SystemX_UDP #1 U0 (F, A, B, C);",
+         "tip": "الـ <bdi dir=\"ltr\">UDP</bdi> بيتستخدم زي الـ <bdi dir=\"ltr\">primitive: positional</bdi>، والـ # قبل اسم الـ <bdi dir=\"ltr\">instance</bdi>."
+        }
+       ],
+       "cnt": "مثال تدريب متوقع على الفكرة",
+       "lvl": 3
       }
      ]
     },
     {
-     "n": "تكملة من الكتاب",
+     "n": "عملي: الـ Adders (half، full، ripple)",
      "b": [
-      {
-       "k": "ex",
-       "h": "الـ Hierarchy (مقدمة 4 و4.1)",
-       "list": [
-        "الـ <bdi dir=\"ltr\">Structural design</bdi>: بنحط <bdi dir=\"ltr\">modules</bdi> أصغر جوه <bdi dir=\"ltr\">module</bdi> أكبر، ودي اسمها <bdi dir=\"ltr\">hierarchy</bdi>، وبتسمح بتقسيم التصميم <bdi dir=\"ltr\">(design partitioning)</bdi>.",
-        "التصميم الـ <bdi dir=\"ltr\">structural</bdi> الصافي مفيهوش <bdi dir=\"ltr\">assign</bdi> ولا أي <bdi dir=\"ltr\">behavioral</bdi>، فيه <bdi dir=\"ltr\">instances</bdi> وتوصيلات بس.",
-        "كل <bdi dir=\"ltr\">instance</bdi> بتشتغل <bdi dir=\"ltr\">concurrent</bdi> مع الباقي، زي قطع منفصلة على البوردة <bdi dir=\"ltr\">(CC4.1)</bdi>.",
-        "اسم الـ <bdi dir=\"ltr\">module</bdi> في الـ <bdi dir=\"ltr\">instance</bdi> لازم يطابق بالظبط، حتى في حالة الحروف. واسم الـ <bdi dir=\"ltr\">instance</bdi> اختياري، وبيفيد لما تستخدم نفس الـ <bdi dir=\"ltr\">module</bdi> أكتر من مرة.",
-        "في الـ <bdi dir=\"ltr\">Explicit</bdi> الـ <bdi dir=\"ltr\">ports</bdi> ينفع تتكتب بأي ترتيب. وفي الـ <bdi dir=\"ltr\">Positional</bdi> الكتابة أقل، بس ممكن توصّل غلط لو لخبطت الترتيب."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "الـ Primitives والـ UDP (4.1.3 و4.1.4)",
-       "list": [
-        "الـ <bdi dir=\"ltr\">gate-level primitives</bdi> بتتوصل <bdi dir=\"ltr\">positional</bdi> بس، والمخرج الأول. والمخرج والمداخل كلهم <bdi dir=\"ltr\">scalars</bdi>.",
-        "عدد المداخل بيزيد براحتك، والنتيجة <bdi dir=\"ltr\">gate-level netlist</bdi> جاهزة للـ <bdi dir=\"ltr\">technology mapping</bdi>.",
-        "الـ <bdi dir=\"ltr\">UDP</bdi> لازم يبقى في ملف لوحده، والمخرج أول <bdi dir=\"ltr\">port</bdi>، ومش محتاج <bdi dir=\"ltr\">types</bdi> للـ <bdi dir=\"ltr\">ports</bdi> (كلها <bdi dir=\"ltr\">wire</bdi> في الـ <bdi dir=\"ltr\">combinational</bdi>).",
-        "الشكل: <bdi dir=\"ltr\">primitive ... table ... endtable endprimitive</bdi>، وكل سطر في الجدول مداخل : مخرج;.",
-        "الـ <bdi dir=\"ltr\">delay</bdi> بيتكتب بعد اسم الـ <bdi dir=\"ltr\">primitive</bdi> وقبل اسم الـ <bdi dir=\"ltr\">instance</bdi>، زي <bdi dir=\"ltr\">not #2 U0 (An, A)</bdi>; و<bdi dir=\"ltr\">SystemX_UDP #1 U0 (F, A, B, C)</bdi>;."
-       ]
-      },
       {
        "k": "law",
-       "h": "الـ Adders (4.2)",
+       "h": "المعادلات",
        "tex": [
-        "\\text{Half adder: } S = A \\oplus B,\\quad C_o = A\\,B",
-        "\\text{Full adder: } S = A \\oplus B \\oplus C_{in},\\quad C_{out} = A\\,B + (A \\oplus B)\\,C_{in}"
+        "\\text{Half: } S = A \\oplus B,\\quad C_o = A B",
+        "\\text{Full: } S = A \\oplus B \\oplus C_{in}",
+        "C_{out} = A B + (A \\oplus B)\\,C_{in}"
        ]
       },
       {
        "k": "ex",
-       "h": "ملاحظات الـ adders",
+       "h": "ليه بالشكل ده",
        "list": [
-        "الـ <bdi dir=\"ltr\">Half adder</bdi> اسمه كده لأنه مبيدخلش <bdi dir=\"ltr\">carry in</bdi>. البوابتين متوازيين، فالتأخير مستوى <bdi dir=\"ltr\">logic</bdi> واحد.",
-        "الـ <bdi dir=\"ltr\">Fig. 4.1</bdi> بيثبت إن <bdi dir=\"ltr\">(A + B)</bdi> في معادلة <bdi dir=\"ltr\">Cout</bdi> ينفع تبقى <bdi dir=\"ltr\">(A</bdi> ⊕ <bdi dir=\"ltr\">B</bdi>). عشان كده الـ <bdi dir=\"ltr\">full adder</bdi> بيتعمل من <bdi dir=\"ltr\">2 half adders</bdi> وبوابة <bdi dir=\"ltr\">OR</bdi>.",
-        "في الـ <bdi dir=\"ltr\">full adder</bdi> ده، الـ <bdi dir=\"ltr\">Sum</bdi> بيطلع بعد مستويين <bdi dir=\"ltr\">logic</bdi>، والـ <bdi dir=\"ltr\">Cout</bdi> بعد تلاتة.",
-        "في الـ <bdi dir=\"ltr\">Ripple carry adder</bdi>، الـ <bdi dir=\"ltr\">carry out</bdi> بتاع كل <bdi dir=\"ltr\">full adder</bdi> هو الـ <bdi dir=\"ltr\">carry in</bdi> للي بعده، فالـ <bdi dir=\"ltr\">carry</bdi> «بيتموّج». وأول <bdi dir=\"ltr\">carry in</bdi> بيبقى <bdi dir=\"ltr\">1'b0</bdi>.",
-        "سؤال <bdi dir=\"ltr\">CC4.2</bdi>: ليه الـ <bdi dir=\"ltr\">hierarchy</bdi> كويسة؟ الإجابة <bdi dir=\"ltr\">All of the above</bdi>: كل جزء بيتختبر لوحده، وأكتر من مهندس يشتغلوا مع بعض، والـ <bdi dir=\"ltr\">debugging</bdi> أسهل."
+        "الـ <bdi dir=\"ltr\">half adder</bdi> مفيهوش <bdi dir=\"ltr\">carry in</bdi>، وبوابتينه متوازيين فتأخيره مستوى <bdi dir=\"ltr\">logic</bdi> واحد.",
+        "الـ <bdi dir=\"ltr\">(A + B)</bdi> في <bdi dir=\"ltr\">Cout</bdi> ينفع تبقى <bdi dir=\"ltr\">(A</bdi> ⊕ <bdi dir=\"ltr\">B) (Fig. 4.1</bdi>)، فالـ <bdi dir=\"ltr\">full adder = 2 half adders</bdi> وبوابة <bdi dir=\"ltr\">OR</bdi>. الـ <bdi dir=\"ltr\">Sum</bdi> بعد مستويين، والـ <bdi dir=\"ltr\">Cout</bdi> بعد تلاتة.",
+        "في الـ <bdi dir=\"ltr\">ripple carry adder</bdi> كل <bdi dir=\"ltr\">carry out</bdi> هو <bdi dir=\"ltr\">carry in</bdi> للي بعده، وأول <bdi dir=\"ltr\">carry in = 1'b0</bdi>."
        ]
-      }
-     ]
-    },
-    {
-     "n": "الـ Adders (4.2)",
-     "b": [
+      },
       {
        "type": "prob",
        "h": "الـ Adders (4.2)",
@@ -2044,30 +1527,22 @@ window.SUBJECT={
          "tip": "الـ <bdi dir=\"ltr\">carry</bdi> بيمشي من بت للتانية زي الموجة <bdi dir=\"ltr\">(ripple)</bdi>، فالـ <bdi dir=\"ltr\">delay</bdi> بيزيد مع عدد البتات."
         }
        ],
-       "lvl": 3
+       "lvl": 3,
+       "qfig": "<svg viewBox=\"0 0 510 150\" width=\"100%\" style=\"max-width:510px;display:block;margin:auto;direction:ltr\" role=\"img\" font-family=\"IBM Plex Sans Arabic, sans-serif\"><rect x=\"40\" y=\"40\" width=\"70\" height=\"60\" rx=\"6\" fill=\"rgba(47,111,222,.13)\" stroke=\"#2f6fde\" stroke-width=\"1.6\"/><text x=\"75\" y=\"62\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">FA3</text><text x=\"75\" y=\"82\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\"></text><line x1=\"75\" y1=\"18\" x2=\"75\" y2=\"38\" stroke=\"currentColor\" stroke-width=\"1.6\"/><polygon points=\"75.0,39.0 71.5,28.8 78.5,28.8\" fill=\"currentColor\"/><text x=\"75\" y=\"10\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">A[3] B[3]</text><line x1=\"75\" y1=\"102\" x2=\"75\" y2=\"122\" stroke=\"currentColor\" stroke-width=\"1.6\"/><polygon points=\"75.0,125.0 71.5,114.8 78.5,114.8\" fill=\"currentColor\"/><text x=\"75\" y=\"134\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">Sum[3]</text><line x1=\"112\" y1=\"70\" x2=\"148\" y2=\"70\" stroke=\"currentColor\" stroke-width=\"1.6\"/><polygon points=\"109.0,70.0 119.2,66.5 119.2,73.5\" fill=\"currentColor\"/><text x=\"130\" y=\"60\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">C3</text><rect x=\"150\" y=\"40\" width=\"70\" height=\"60\" rx=\"6\" fill=\"rgba(47,111,222,.13)\" stroke=\"#2f6fde\" stroke-width=\"1.6\"/><text x=\"185\" y=\"62\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">FA2</text><text x=\"185\" y=\"82\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\"></text><line x1=\"185\" y1=\"18\" x2=\"185\" y2=\"38\" stroke=\"currentColor\" stroke-width=\"1.6\"/><polygon points=\"185.0,39.0 181.5,28.8 188.5,28.8\" fill=\"currentColor\"/><text x=\"185\" y=\"10\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">A[2] B[2]</text><line x1=\"185\" y1=\"102\" x2=\"185\" y2=\"122\" stroke=\"currentColor\" stroke-width=\"1.6\"/><polygon points=\"185.0,125.0 181.5,114.8 188.5,114.8\" fill=\"currentColor\"/><text x=\"185\" y=\"134\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">Sum[2]</text><line x1=\"222\" y1=\"70\" x2=\"258\" y2=\"70\" stroke=\"currentColor\" stroke-width=\"1.6\"/><polygon points=\"219.0,70.0 229.2,66.5 229.2,73.5\" fill=\"currentColor\"/><text x=\"240\" y=\"60\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">C2</text><rect x=\"260\" y=\"40\" width=\"70\" height=\"60\" rx=\"6\" fill=\"rgba(47,111,222,.13)\" stroke=\"#2f6fde\" stroke-width=\"1.6\"/><text x=\"295\" y=\"62\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">FA1</text><text x=\"295\" y=\"82\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\"></text><line x1=\"295\" y1=\"18\" x2=\"295\" y2=\"38\" stroke=\"currentColor\" stroke-width=\"1.6\"/><polygon points=\"295.0,39.0 291.5,28.8 298.5,28.8\" fill=\"currentColor\"/><text x=\"295\" y=\"10\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">A[1] B[1]</text><line x1=\"295\" y1=\"102\" x2=\"295\" y2=\"122\" stroke=\"currentColor\" stroke-width=\"1.6\"/><polygon points=\"295.0,125.0 291.5,114.8 298.5,114.8\" fill=\"currentColor\"/><text x=\"295\" y=\"134\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">Sum[1]</text><line x1=\"332\" y1=\"70\" x2=\"368\" y2=\"70\" stroke=\"currentColor\" stroke-width=\"1.6\"/><polygon points=\"329.0,70.0 339.2,66.5 339.2,73.5\" fill=\"currentColor\"/><text x=\"350\" y=\"60\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">C1</text><rect x=\"370\" y=\"40\" width=\"70\" height=\"60\" rx=\"6\" fill=\"rgba(47,111,222,.13)\" stroke=\"#2f6fde\" stroke-width=\"1.6\"/><text x=\"405\" y=\"62\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">FA0</text><text x=\"405\" y=\"82\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\"></text><line x1=\"405\" y1=\"18\" x2=\"405\" y2=\"38\" stroke=\"currentColor\" stroke-width=\"1.6\"/><polygon points=\"405.0,39.0 401.5,28.8 408.5,28.8\" fill=\"currentColor\"/><text x=\"405\" y=\"10\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">A[0] B[0]</text><line x1=\"405\" y1=\"102\" x2=\"405\" y2=\"122\" stroke=\"currentColor\" stroke-width=\"1.6\"/><polygon points=\"405.0,125.0 401.5,114.8 408.5,114.8\" fill=\"currentColor\"/><text x=\"405\" y=\"134\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">Sum[0]</text><text x=\"34\" y=\"70\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"end\" dominant-baseline=\"middle\">Cout</text><text x=\"446\" y=\"70\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"start\" dominant-baseline=\"middle\">Cin = 1'b0</text></svg>"
       }
      ]
     },
     {
-     "n": "خلي بالك",
+     "n": "عملي: الـ Subtractor (سؤال فاينل)",
      "b": [
       {
-       "k": "fix",
-       "h": "خد بالك",
-       "list": [
-        "في الـ <bdi dir=\"ltr\">primitives</bdi> أول <bdi dir=\"ltr\">port</bdi> هو <b>المخرج</b> دايمًا، عكس ترتيب أغلب الـ <bdi dir=\"ltr\">modules</bdi> اللي بنكتبها.",
-        "في الـ <bdi dir=\"ltr\">positional</bdi> امشي بترتيب تعريف الـ <bdi dir=\"ltr\">module</bdi> بالظبط.",
-        "أي خرج وسطاني بين <bdi dir=\"ltr\">instances</bdi> لازم يتعرّف <bdi dir=\"ltr\"><code>wire</code></bdi> الأول.",
-        "اسم الـ <bdi dir=\"ltr\">instance</bdi> إجباري للـ <bdi dir=\"ltr\">modules</bdi>، واختياري للـ <bdi dir=\"ltr\">primitives</bdi>.",
-        "الـ <bdi dir=\"ltr\">UDP</bdi> ليه مخرج واحد <bdi dir=\"ltr\">bit</bdi> واحدة، وجدوله بين <bdi dir=\"ltr\"><code>table</code></bdi> و <bdi dir=\"ltr\"><code>endtable</code></bdi>.",
-        "في الـ <bdi dir=\"ltr\">subtractor</bdi>: الـ <bdi dir=\"ltr\">borrow =</bdi> <bdi dir=\"ltr\"><code>~A & B</code></bdi>، مش <bdi dir=\"ltr\"><code>A & ~B</code></bdi>."
+       "k": "law",
+       "h": "المعادلات",
+       "tex": [
+        "\\text{Half: } D = A \\oplus B,\\quad B_o = \\bar{A} B",
+        "\\text{Full: } D = A \\oplus B \\oplus B_{in},\\quad B_{out} = \\bar{A}B + \\overline{(A \\oplus B)}\\,B_{in}"
        ]
-      }
-     ]
-    },
-    {
-     "n": "سؤال شامل",
-     "b": [
+      },
       {
        "type": "prob",
        "h": "سؤال شامل على الشابتر — فاينل 2023-2024 Q4 [15]",
@@ -2090,84 +1565,166 @@ window.SUBJECT={
          "tip": "زي الـ <bdi dir=\"ltr\">ripple carry adder</bdi> بالظبط، بس الـ <bdi dir=\"ltr\">borrow</bdi> هو اللي بيتنقل من بت للتانية."
         }
        ],
-       "lvl": 1
+       "lvl": 1,
+       "qfig": "<svg viewBox=\"0 0 510 150\" width=\"100%\" style=\"max-width:510px;display:block;margin:auto;direction:ltr\" role=\"img\" font-family=\"IBM Plex Sans Arabic, sans-serif\"><rect x=\"40\" y=\"40\" width=\"70\" height=\"60\" rx=\"6\" fill=\"rgba(47,111,222,.13)\" stroke=\"#2f6fde\" stroke-width=\"1.6\"/><text x=\"75\" y=\"62\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">FS3</text><text x=\"75\" y=\"82\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\"></text><line x1=\"75\" y1=\"18\" x2=\"75\" y2=\"38\" stroke=\"currentColor\" stroke-width=\"1.6\"/><polygon points=\"75.0,39.0 71.5,28.8 78.5,28.8\" fill=\"currentColor\"/><text x=\"75\" y=\"10\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">A[3] B[3]</text><line x1=\"75\" y1=\"102\" x2=\"75\" y2=\"122\" stroke=\"currentColor\" stroke-width=\"1.6\"/><polygon points=\"75.0,125.0 71.5,114.8 78.5,114.8\" fill=\"currentColor\"/><text x=\"75\" y=\"134\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">D[3]</text><line x1=\"112\" y1=\"70\" x2=\"148\" y2=\"70\" stroke=\"currentColor\" stroke-width=\"1.6\"/><polygon points=\"109.0,70.0 119.2,66.5 119.2,73.5\" fill=\"currentColor\"/><text x=\"130\" y=\"60\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">B3</text><rect x=\"150\" y=\"40\" width=\"70\" height=\"60\" rx=\"6\" fill=\"rgba(47,111,222,.13)\" stroke=\"#2f6fde\" stroke-width=\"1.6\"/><text x=\"185\" y=\"62\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">FS2</text><text x=\"185\" y=\"82\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\"></text><line x1=\"185\" y1=\"18\" x2=\"185\" y2=\"38\" stroke=\"currentColor\" stroke-width=\"1.6\"/><polygon points=\"185.0,39.0 181.5,28.8 188.5,28.8\" fill=\"currentColor\"/><text x=\"185\" y=\"10\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">A[2] B[2]</text><line x1=\"185\" y1=\"102\" x2=\"185\" y2=\"122\" stroke=\"currentColor\" stroke-width=\"1.6\"/><polygon points=\"185.0,125.0 181.5,114.8 188.5,114.8\" fill=\"currentColor\"/><text x=\"185\" y=\"134\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">D[2]</text><line x1=\"222\" y1=\"70\" x2=\"258\" y2=\"70\" stroke=\"currentColor\" stroke-width=\"1.6\"/><polygon points=\"219.0,70.0 229.2,66.5 229.2,73.5\" fill=\"currentColor\"/><text x=\"240\" y=\"60\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">B2</text><rect x=\"260\" y=\"40\" width=\"70\" height=\"60\" rx=\"6\" fill=\"rgba(47,111,222,.13)\" stroke=\"#2f6fde\" stroke-width=\"1.6\"/><text x=\"295\" y=\"62\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">FS1</text><text x=\"295\" y=\"82\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\"></text><line x1=\"295\" y1=\"18\" x2=\"295\" y2=\"38\" stroke=\"currentColor\" stroke-width=\"1.6\"/><polygon points=\"295.0,39.0 291.5,28.8 298.5,28.8\" fill=\"currentColor\"/><text x=\"295\" y=\"10\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">A[1] B[1]</text><line x1=\"295\" y1=\"102\" x2=\"295\" y2=\"122\" stroke=\"currentColor\" stroke-width=\"1.6\"/><polygon points=\"295.0,125.0 291.5,114.8 298.5,114.8\" fill=\"currentColor\"/><text x=\"295\" y=\"134\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">D[1]</text><line x1=\"332\" y1=\"70\" x2=\"368\" y2=\"70\" stroke=\"currentColor\" stroke-width=\"1.6\"/><polygon points=\"329.0,70.0 339.2,66.5 339.2,73.5\" fill=\"currentColor\"/><text x=\"350\" y=\"60\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">B1</text><rect x=\"370\" y=\"40\" width=\"70\" height=\"60\" rx=\"6\" fill=\"rgba(47,111,222,.13)\" stroke=\"#2f6fde\" stroke-width=\"1.6\"/><text x=\"405\" y=\"62\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">FS0</text><text x=\"405\" y=\"82\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\"></text><line x1=\"405\" y1=\"18\" x2=\"405\" y2=\"38\" stroke=\"currentColor\" stroke-width=\"1.6\"/><polygon points=\"405.0,39.0 401.5,28.8 408.5,28.8\" fill=\"currentColor\"/><text x=\"405\" y=\"10\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">A[0] B[0]</text><line x1=\"405\" y1=\"102\" x2=\"405\" y2=\"122\" stroke=\"currentColor\" stroke-width=\"1.6\"/><polygon points=\"405.0,125.0 401.5,114.8 408.5,114.8\" fill=\"currentColor\"/><text x=\"405\" y=\"134\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">D[0]</text><text x=\"34\" y=\"70\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"end\" dominant-baseline=\"middle\">Bout</text><text x=\"446\" y=\"70\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"start\" dominant-baseline=\"middle\">Bin</text></svg>"
       }
      ]
     }
    ]
   },
   {
-   "id": "cad-c5",
-   "t": "شابتر 5 — الـ Sequential",
+   "id": "cad-v5",
+   "t": "شابتر 5 — الـ Sequential والـ Testbench",
    "st": "done",
-   "src": "المصدر: كتاب Quick Start Guide to Verilog، شابتر 5 (5.1 → 5.3). الأمثلة على نمط فاينل 2025-2026 Q3 وQ4، وفاينل 2023-2024 Q3.",
+   "src": "Quick Start Guide to Verilog، شابتر 5، وفاينل 2023-2024 Q3 وفاينل 2025-2026 Q3 وQ4.",
    "stages": [
     {
-     "n": "الـ Procedural blocks",
+     "n": "نظري: الـ procedural blocks والـ assignments",
      "b": [
       {
-       "k": "ex",
-       "h": "الفكرة",
-       "list": [
-        "بدل <bdi dir=\"ltr\"><code>assign</code></bdi>، بنكتب الكود جوه <b><bdi dir=\"ltr\">procedural block</bdi></b> بيتنفذ لما يحصل <bdi dir=\"ltr\">event</bdi>، زي تغير إشارة أو طلعة <bdi dir=\"ltr\">clock</bdi>. وأي حاجة بتتساق جوه <bdi dir=\"ltr\">block</bdi> لازم تبقى <bdi dir=\"ltr\"><code>reg</code></bdi> <bdi dir=\"ltr\">(variable)</bdi>، مش <bdi dir=\"ltr\"><code>wire</code></bdi>."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "نوعين blocks",
-       "list": [
-        "الـ <bdi dir=\"ltr\"><code>initial</code></bdi>: بيتنفذ <b>مرة واحدة</b> في أول الـ <bdi dir=\"ltr\">simulation</bdi>، ومش <bdi dir=\"ltr\">synthesizable</bdi>. بيتستخدم في الـ <bdi dir=\"ltr\">testbench</bdi>.",
-        "الـ <bdi dir=\"ltr\"><code>always</code></bdi>: بيتنفذ <b>طول الـ <bdi dir=\"ltr\">simulation</bdi></b>. بيتستخدم للدواير الحقيقية وللـ <bdi dir=\"ltr\">testbench</bdi>.",
-        "ممكن الاتنين يسوقوا نفس المتغير: <bdi dir=\"ltr\"><code>initial</code></bdi> يدّي قيمة البداية، و <bdi dir=\"ltr\"><code>always</code></bdi> يغيّرها."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "نوعين blocks",
-       "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">initial begin  Clock_TB = 1'b0;  end\nalways  begin  #10 Clock_TB = ~Clock_TB;  end</pre>"
-      },
-      {
-       "k": "ex",
-       "h": "الـ Sensitivity list",
-       "list": [
-        "الـ <bdi dir=\"ltr\"><code>always @(A, B, C)</code></bdi>: أي تغيير في أي إشارة منهم بيشغّل الـ <bdi dir=\"ltr\">block</bdi>. ونفس المعنى <bdi dir=\"ltr\"><code>@(A or B or C)</code></bdi>.",
-        "الـ <bdi dir=\"ltr\"><code>posedge</code></bdi> و <bdi dir=\"ltr\"><code>negedge</code></bdi>: الطلعة أو النزلة بس، وده اللي بيعمل الدواير الـ <bdi dir=\"ltr\">sequential</bdi>.",
-        "الـ <bdi dir=\"ltr\"><code>always @*</code></bdi> (من <bdi dir=\"ltr\">Verilog-2001</bdi>): كل إشارة على يمين أي <bdi dir=\"ltr\">assignment</bdi> جوه الـ <bdi dir=\"ltr\">block</bdi> بتدخل تلقائي.",
-        "من غير <bdi dir=\"ltr\">sensitivity list</bdi>، الـ <bdi dir=\"ltr\">always</bdi> بيلف على طول، فلازم يبقى فيه <bdi dir=\"ltr\">delay</bdi> جواه."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "الـ Sensitivity list",
-       "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">always @(posedge Clock)  Q = D;     // D flip-flop\nalways @*                F = A &amp; B &amp; C;</pre>"
+       "type": "theory",
+       "h": "الـ Procedural blocks والـ Blocking/Non-blocking",
+       "q": "(1) Compare initial and always blocks.\n(2) What is a sensitivity list? Show its forms.\n(3) Compare blocking and non-blocking assignments,\n    and state the two design guidelines.\n(4) Compare begin/end and fork/join. When can local\n    variables be declared?\n(5) What happens if an input of a combinational\n    model is left out of the sensitivity list?",
+       "items": [
+        {
+         "en": "<b>(1) initial vs always:</b>",
+         "ar": "مرة ضد على طول."
+        },
+        {
+         "en": "Procedural assignment is triggered by an event (usually a signal transition) and can only drive variable types (reg, integer, real, time).",
+         "ar": "الشمال <bdi dir=\"ltr\">reg</bdi>."
+        },
+        {
+         "en": "initial runs once at the start of simulation; it is not synthesizable and is used in test benches.",
+         "ar": "للـ <bdi dir=\"ltr\">testbench</bdi>."
+        },
+        {
+         "en": "always runs for the whole simulation; it models synthesizable circuits and test-bench signals such as clocks.",
+         "ar": "للدواير."
+        },
+        {
+         "en": "<b>(2) Sensitivity list:</b>",
+         "ar": "إمتى الـ <bdi dir=\"ltr\">block</bdi> يشتغل."
+        },
+        {
+         "en": "@(A, B, C) triggers on any change of the listed signals; @(posedge Clock, negedge Reset) on edges only (\"or\" may replace the comma); @* on any RHS signal.",
+         "ar": "الـ <bdi dir=\"ltr\">posedge</bdi> للطلعة."
+        },
+        {
+         "en": "<b>(3) Blocking vs non-blocking:</b>",
+         "ar": "علامة = ضد <bdi dir=\"ltr\"><=</bdi>."
+        },
+        {
+         "en": "Blocking (=) is evaluated and assigned immediately, in order. Non-blocking (<=) is deferred to the end of the block, so every line uses the old values.",
+         "ar": "القديم ضد الجديد."
+        },
+        {
+         "en": "They differ only when a signal on the LHS is used on the RHS of a later line (signal interdependency).",
+         "ar": "لو مفيش اعتماد بيدّوا نفس النتيجة."
+        },
+        {
+         "en": "Guideline 1: combinational logic → blocking, and list every input. Guideline 2: sequential logic → non-blocking, and list only the clock and reset.",
+         "ar": "القاعدتين."
+        },
+        {
+         "en": "<b>(4) Statement groups:</b>",
+         "ar": "بالترتيب ضد بالتوازي."
+        },
+        {
+         "en": "begin/end evaluates statements in order; fork/join evaluates them in parallel. A group is needed only for more than one statement and may be named (begin : name).",
+         "ar": "الاسم بعد :."
+        },
+        {
+         "en": "Local variables can be declared only in a named group, are not visible outside, and must be of variable type.",
+         "ar": "لازم اسم."
+        },
+        {
+         "en": "<b>(5) CC5.1:</b>",
+         "ar": "تخزين."
+        },
+        {
+         "en": "Storage is implied: the output does not update when the unlisted input changes, which is not combinational behavior.",
+         "ar": "بيبقى زي <bdi dir=\"ltr\">latch</bdi>."
+        }
+       ],
+       "cnt": "سؤال نظري متوقع من السلايدز والكتاب",
+       "lvl": 3
       }
      ]
     },
     {
-     "n": "الـ Blocking ضد الـ Non-blocking",
+     "n": "نظري: الـ if والـ case والـ loops والـ system tasks",
      "b": [
       {
-       "k": "ex",
-       "h": "الفرق",
-       "list": [
-        "الـ <b><bdi dir=\"ltr\">Blocking</bdi></b> (<bdi dir=\"ltr\"><code>=</code></bdi>): كل سطر بيتحسب ويتسند على طول، فالسطر اللي بعده بيشوف القيمة الجديدة.",
-        "الـ <b><bdi dir=\"ltr\">Non-blocking</bdi></b> (<bdi dir=\"ltr\"><code><=</code></bdi>): كل الأسطر بتتحسب من القيم <b>القديمة</b>، والإسناد بيحصل مع بعض في آخر الـ <bdi dir=\"ltr\">block</bdi>.",
-        "لو الأسطر مش معتمدة على بعض، الاتنين بيدّوا نفس النتيجة."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "الفرق",
-       "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">always @(posedge Clock) begin      always @(posedge Clock) begin\n  B = A;                             B &lt;= A;\n  C = B;   // C = A (new)            C &lt;= B;   // C = old B\nend                                end</pre>"
-      },
-      {
-       "k": "ex",
-       "h": "قاعدتين الكتاب",
-       "list": [
-        "الـ <b><bdi dir=\"ltr\">Combinational</bdi></b>: استخدم <bdi dir=\"ltr\"><code>=</code></bdi>، وحط <b>كل</b> المداخل في الـ <bdi dir=\"ltr\">sensitivity list</bdi>.",
-        "الـ <b><bdi dir=\"ltr\">Sequential</bdi></b>: استخدم <bdi dir=\"ltr\"><code><=</code></bdi>، وحط الـ <bdi dir=\"ltr\">clock</bdi> والـ <bdi dir=\"ltr\">reset</bdi> بس."
-       ]
-      },
+       "type": "theory",
+       "h": "الـ Conditional constructs والـ Loops والـ System tasks",
+       "q": "(1) Describe if-else, case, casez and casex.\n(2) List the loop constructs with an example of\n    each, and explain disable.\n(3) What are system tasks? Name the three groups\n    with examples.\n(4) Is the else clause the same as a don't care in a\n    K-map?",
+       "items": [
+        {
+         "en": "<b>(1) Decisions:</b>",
+         "ar": "جوه <bdi dir=\"ltr\">procedural block</bdi> بس."
+        },
+        {
+         "en": "if (cond) ... else ...; begin/end is needed for more than one statement; else if chains several conditions; without else nothing is assigned when FALSE.",
+         "ar": "جملة <bdi dir=\"ltr\">if-else</bdi>."
+        },
+        {
+         "en": "case (sel) values : statement; ... default : ...; endcase. Signals can be concatenated, e.g. case ({A,B,C}), and codes with the same output can share a line separated by commas.",
+         "ar": "الـ <bdi dir=\"ltr\">default</bdi> للباقي."
+        },
+        {
+         "en": "casez treats ? and Z as don't care; casex also treats X as don't care.",
+         "ar": "خليها بحذر."
+        },
+        {
+         "en": "<b>(2) Loops:</b>",
+         "ar": "غالبًا في الـ <bdi dir=\"ltr\">testbench</bdi>."
+        },
+        {
+         "en": "forever #10 CLK = ~CLK; (infinite, needs a delay), while (EN == 1) ..., repeat (10) ..., for (i = 0; i < 15; i = i + 1) ...",
+         "ar": "أربع أنواع."
+        },
+        {
+         "en": "disable name; stops a named group, usually inside an if or after a fixed time.",
+         "ar": "لازم <bdi dir=\"ltr\">group</bdi> متسمّي."
+        },
+        {
+         "en": "<b>(3) System tasks:</b>",
+         "ar": "بتبدأ بـ <bdi dir=\"ltr\">$</bdi> ومش دواير."
+        },
+        {
+         "en": "They add simulation-only functionality, are ignored by synthesizers (so they may stay in synthesizable models), and must be inside procedural blocks.",
+         "ar": "سؤال <bdi dir=\"ltr\">CC5.3</bdi>."
+        },
+        {
+         "en": "Text output: $display (newline), $write (no newline), $strobe (after all events), $monitor (on any change); codes %b %o %d %h %f %e %t %s.",
+         "ar": "الطباعة."
+        },
+        {
+         "en": "File I/O: $fopen (returns a descriptor; modes \"r\", \"w\", \"a\"), $fclose, $fdisplay, $fwrite, $readmemb, $readmemh.",
+         "ar": "الملفات."
+        },
+        {
+         "en": "Simulation control: $finish, $stop, $time (64-bit), $stime (32-bit), $realtime, $timeformat.",
+         "ar": "التحكم."
+        },
+        {
+         "en": "<b>(4) CC5.2:</b>",
+         "ar": "لأ."
+        },
+        {
+         "en": "No. The else clause assigns explicit values to all unlisted input codes, like filling the truth table, so the synthesizer cannot treat them as don't cares.",
+         "ar": "الـ <bdi dir=\"ltr\">else</bdi> قيمة محددة."
+        }
+       ],
+       "cnt": "سؤال نظري متوقع من السلايدز والكتاب",
+       "lvl": 3
+      }
+     ]
+    },
+    {
+     "n": "عملي: الـ Shift register",
+     "b": [
       {
        "type": "prob",
        "h": "الـ Blocking ضد الـ Non-blocking — فاينل 2025-2026 Q3 الجزء 1",
@@ -2195,125 +1752,38 @@ window.SUBJECT={
          "tip": "نفس الكود في سطر: <bdi dir=\"ltr\"><code>Q <= {Q[2:0], Din};</code></bdi>. ولو استخدمت <bdi dir=\"ltr\"><code>=</code></bdi> بنفس الترتيب، الـ <bdi dir=\"ltr\">4 flip-flops</bdi> هياخدوا <bdi dir=\"ltr\"><code>Din</code></bdi> في <bdi dir=\"ltr\">clock</bdi> واحدة."
         }
        ],
-       "lvl": 1
+       "lvl": 1,
+       "qfig": "<svg viewBox=\"0 0 510 150\" width=\"100%\" style=\"max-width:510px;display:block;margin:auto;direction:ltr\" role=\"img\" font-family=\"IBM Plex Sans Arabic, sans-serif\"><rect x=\"40\" y=\"40\" width=\"70\" height=\"60\" rx=\"6\" fill=\"rgba(47,111,222,.13)\" stroke=\"#2f6fde\" stroke-width=\"1.6\"/><text x=\"75\" y=\"62\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">DFF</text><text x=\"75\" y=\"82\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">Q[0]</text><line x1=\"112\" y1=\"70\" x2=\"148\" y2=\"70\" stroke=\"currentColor\" stroke-width=\"1.6\"/><polygon points=\"151.0,70.0 140.8,73.5 140.8,66.5\" fill=\"currentColor\"/><text x=\"130\" y=\"60\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\"></text><rect x=\"150\" y=\"40\" width=\"70\" height=\"60\" rx=\"6\" fill=\"rgba(47,111,222,.13)\" stroke=\"#2f6fde\" stroke-width=\"1.6\"/><text x=\"185\" y=\"62\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">DFF</text><text x=\"185\" y=\"82\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">Q[1]</text><line x1=\"222\" y1=\"70\" x2=\"258\" y2=\"70\" stroke=\"currentColor\" stroke-width=\"1.6\"/><polygon points=\"261.0,70.0 250.8,73.5 250.8,66.5\" fill=\"currentColor\"/><text x=\"240\" y=\"60\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\"></text><rect x=\"260\" y=\"40\" width=\"70\" height=\"60\" rx=\"6\" fill=\"rgba(47,111,222,.13)\" stroke=\"#2f6fde\" stroke-width=\"1.6\"/><text x=\"295\" y=\"62\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">DFF</text><text x=\"295\" y=\"82\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">Q[2]</text><line x1=\"332\" y1=\"70\" x2=\"368\" y2=\"70\" stroke=\"currentColor\" stroke-width=\"1.6\"/><polygon points=\"371.0,70.0 360.8,73.5 360.8,66.5\" fill=\"currentColor\"/><text x=\"350\" y=\"60\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\"></text><rect x=\"370\" y=\"40\" width=\"70\" height=\"60\" rx=\"6\" fill=\"rgba(47,111,222,.13)\" stroke=\"#2f6fde\" stroke-width=\"1.6\"/><text x=\"405\" y=\"62\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">DFF</text><text x=\"405\" y=\"82\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">Q[3]</text><text x=\"34\" y=\"70\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"end\" dominant-baseline=\"middle\">Din</text></svg>"
       }
      ]
     },
     {
-     "n": "الـ Statement groups والـ Local variables",
+     "n": "عملي: الـ D flip-flop بـ reset وenable",
      "b": [
       {
-       "k": "ex",
-       "h": "الـ Statement groups",
-       "list": [
-        "الـ <bdi dir=\"ltr\"><code>begin ... end</code></bdi>: الأسطر بتتنفذ ورا بعض، والـ <bdi dir=\"ltr\">delays</bdi> بتتجمع.",
-        "الـ <bdi dir=\"ltr\"><code>fork ... join</code></bdi>: الأسطر بتبدأ كلها مع بعض، وكل <bdi dir=\"ltr\">delay</bdi> محسوب من بداية الـ <bdi dir=\"ltr\">group</bdi>.",
-        "لو الـ <bdi dir=\"ltr\">block</bdi> فيه سطر واحد بس، ممكن نستغنى عن الـ <bdi dir=\"ltr\">group</bdi>."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "الـ Statement groups",
-       "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">begin  #10 A = 1;  #10 B = 1;  end    // A at 10, B at 20\nfork   #10 A = 1;  #10 B = 1;  join   // A and B at 10</pre>"
-      },
-      {
-       "k": "ex",
-       "h": "الـ Local variables",
-       "list": [
-        "ممكن نعرّف متغير جوه الـ <bdi dir=\"ltr\">block</bdi>، بشرط إن الـ <bdi dir=\"ltr\">group</bdi> يبقى ليه <b>اسم</b>. والمتغير لازم يبقى <bdi dir=\"ltr\">variable</bdi> (زي <bdi dir=\"ltr\"><code>integer</code></bdi>)، ومش بيبان برا الـ <bdi dir=\"ltr\">block</bdi>."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "الـ Local variables",
-       "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">initial begin : stim_block\n  integer i;\n  i = 2;\nend</pre>"
+       "type": "prob",
+       "h": "الـ D flip-flop",
+       "q": "Model a D flip-flop with an active-low asynchronous\nreset (Reset_n) and a synchronous enable (EN), then\nthe same flip-flop with a synchronous reset.",
+       "steps": [
+        {
+         "d": "الـ async reset",
+         "p": "module dff_ar (output reg Q, input wire Clock, Reset_n, EN, D);\n  always @(posedge Clock or negedge Reset_n)\n    if (!Reset_n) Q <= 1'b0;\n    else if (EN)  Q <= D;\nendmodule",
+         "tip": "الـ <bdi dir=\"ltr\">reset</bdi> الـ <bdi dir=\"ltr\">asynchronous</bdi> لازم يبقى في الـ <bdi dir=\"ltr\">sensitivity list (negedge</bdi> لأنه <bdi dir=\"ltr\">active-low</bdi>)، وبيتشيك الأول."
+        },
+        {
+         "d": "الـ sync reset",
+         "p": "always @(posedge Clock)\n  if (!Reset_n) Q <= 1'b0;\n  else if (EN)  Q <= D;",
+         "tip": "هنا الـ <bdi dir=\"ltr\">reset</bdi> مستني طلعة الـ <bdi dir=\"ltr\">clock</bdi>، فمش في الـ <bdi dir=\"ltr\">sensitivity list</bdi>."
+        }
+       ],
+       "cnt": "مثال تدريب متوقع على الفكرة",
+       "lvl": 3
       }
      ]
     },
     {
-     "n": "تكملة من الكتاب",
+     "n": "عملي: الـ combinational بالـ if والـ case",
      "b": [
-      {
-       "k": "ex",
-       "h": "الـ Procedural assignment (5.1)",
-       "list": [
-        "الإسناد بيحصل عند <bdi dir=\"ltr\">event</bdi>، وغالبًا تغيير في <bdi dir=\"ltr\">signal</bdi> زي طلعة الـ <bdi dir=\"ltr\">clock</bdi>.",
-        "الـ <bdi dir=\"ltr\">Procedural assignment</bdi> بيسوق <bdi dir=\"ltr\">variable types</bdi> بس <bdi dir=\"ltr\">(reg</bdi> و<bdi dir=\"ltr\">integer</bdi> و<bdi dir=\"ltr\">real</bdi> و<bdi dir=\"ltr\">time</bdi>)، عشان كده مناسب للتخزين.",
-        "ينفع يعمل <bdi dir=\"ltr\">combinational</bdi> كمان، والـ <bdi dir=\"ltr\">synthesizer</bdi> بيفهمه صح رغم إن الشمال <bdi dir=\"ltr\">reg</bdi>.",
-        "الـ <bdi dir=\"ltr\">initial</bdi> مش <bdi dir=\"ltr\">synthesizable</bdi>، بيستخدم في الـ <bdi dir=\"ltr\">test bench</bdi>. والـ <bdi dir=\"ltr\">always synthesizable</bdi> وبيستخدم في الـ <bdi dir=\"ltr\">test bench</bdi> كمان.",
-        "الـ <bdi dir=\"ltr\">clock</bdi> في الـ <bdi dir=\"ltr\">test bench</bdi> محتاج <bdi dir=\"ltr\">initial</bdi> يديله قيمة أولى، وإلا <bdi dir=\"ltr\">~Clock_TB</bdi> مش معروفة. ومسموح <bdi dir=\"ltr\">variable</bdi> واحد ياخد إسناد من أكتر من <bdi dir=\"ltr\">block</bdi>."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "أمثلة الكتاب",
-       "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">initial begin\n  Reset_TB = 1'b0;\n  #15 Reset_TB = 1'b1;   // stays 1 for the rest of the simulation\nend\n\ninitial Clock_TB = 1'b0;\nalways  #10 Clock_TB = ~Clock_TB;  // toggles every 10\n\nalways @(posedge Clock) Q = D;        // D flip-flop (no reset)\nalways @(posedge s1 or negedge s2)    // same as (posedge s1, negedge s2)</pre>"
-      },
-      {
-       "k": "ex",
-       "h": "الـ Signal interdependency (5.1.2)",
-       "list": [
-        "الـ <bdi dir=\"ltr\">interdependency</bdi> معناها إن <bdi dir=\"ltr\">signal</bdi> في شمال سطر بيدخل في يمين سطر بعده.",
-        "لو مفيش <bdi dir=\"ltr\">interdependency</bdi> أو سطر واحد بس، الـ <bdi dir=\"ltr\">blocking</bdi> والـ <bdi dir=\"ltr\">non-blocking</bdi> بيدّوا نفس النتيجة <bdi dir=\"ltr\">(Example 5.3)</bdi>.",
-        "لو فيه <bdi dir=\"ltr\">interdependency</bdi> بيختلفوا. في الـ <bdi dir=\"ltr\">blocking</bdi> القيمة الجديدة بتكمل في الأسطر اللي بعدها، وفي الـ <bdi dir=\"ltr\">non-blocking</bdi> كل الأسطر بتاخد القيم القديمة <bdi dir=\"ltr\">(Example 5.4</bdi> و<bdi dir=\"ltr\">5.5</bdi>)."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "أسئلة Concept check من الكتاب",
-       "list": [
-        "سؤال <bdi dir=\"ltr\">CC5.1</bdi>: لو مدخل اتشال من الـ <bdi dir=\"ltr\">sensitivity list</bdi> في دايرة <bdi dir=\"ltr\">combinational</bdi>؟ الدايرة كأنها بتخزن <bdi dir=\"ltr\">(storage)</bdi>: مبتتحدثش لما المدخل ده يتغير.",
-        "سؤال <bdi dir=\"ltr\">CC5.2</bdi>: هل الـ <bdi dir=\"ltr\">else</bdi> زي الـ <bdi dir=\"ltr\">don't care</bdi> في الـ <bdi dir=\"ltr\">K-map</bdi>؟ لأ. الـ <bdi dir=\"ltr\">else</bdi> بيدي قيمة محددة لكل الحالات اللي مش مكتوبة.",
-        "سؤال <bdi dir=\"ltr\">CC5.3</bdi>: إزاي الـ <bdi dir=\"ltr\">system tasks</bdi> تبقى في موديل <bdi dir=\"ltr\">synthesizable</bdi>؟ الـ <bdi dir=\"ltr\">synthesizer</bdi> بيتجاهلها."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "الـ System tasks بالتفصيل (5.3)",
-       "list": [
-        "الـ <bdi dir=\"ltr\">$display</bdi> بيطبع وينزل سطر، والـ <bdi dir=\"ltr\">$write</bdi> من غير سطر جديد. والـ <bdi dir=\"ltr\">$strobe</bdi> بيطبع بعد ما كل أحداث اللحظة تخلص، والـ <bdi dir=\"ltr\">$monitor</bdi> بيطبع كل ما متغير فيه يتغير.",
-        "لكل واحد نسخ <bdi dir=\"ltr\">b</bdi> و<bdi dir=\"ltr\">o</bdi> و<bdi dir=\"ltr\">h</bdi> (زي <bdi dir=\"ltr\">$displayb</bdi>) بتغيّر الصيغة الافتراضية. والـ <bdi dir=\"ltr\">$monitoron</bdi> و<bdi dir=\"ltr\">$monitoroff</bdi> بيشغلوا ويقفلوا المتابعة.",
-        "الأكواد <bdi dir=\"ltr\">%b</bdi> و<bdi dir=\"ltr\">%o</bdi> و<bdi dir=\"ltr\">%d</bdi> و<bdi dir=\"ltr\">%h</bdi> و<bdi dir=\"ltr\">%f</bdi> و<bdi dir=\"ltr\">%e</bdi> و<bdi dir=\"ltr\">%t</bdi> و<bdi dir=\"ltr\">%s</bdi> و<bdi dir=\"ltr\">%m</bdi>، والحرف ينفع كابيتال. والشكل <bdi dir=\"ltr\">%</bdi><leading>.<trailing><code>.",
-        "الرموز \\<bdi dir=\"ltr\">n</bdi> سطر جديد، و\\<bdi dir=\"ltr\">t tab</bdi>، و\\\" علامة تنصيص، و<bdi dir=\"ltr\">%%</bdi> علامة <bdi dir=\"ltr\">%</bdi>.",
-        "الملفات: <bdi dir=\"ltr\">$fopen</bdi> بيرجع <bdi dir=\"ltr\">file descriptor (integer)</bdi> ونقفل بـ <bdi dir=\"ltr\">$fclose</bdi>. والكتابة بـ <bdi dir=\"ltr\">$fdisplay</bdi> و<bdi dir=\"ltr\">$fwrite</bdi> و<bdi dir=\"ltr\">$fstrobe</bdi> و<bdi dir=\"ltr\">$fmonitor</bdi>، والقراءة لـ <bdi dir=\"ltr\">array</bdi> بـ <bdi dir=\"ltr\">$readmemb</bdi> أو <bdi dir=\"ltr\">$readmemh</bdi>.",
-        "الـ <bdi dir=\"ltr\">modes \"r\"</bdi> قراءة، و<bdi dir=\"ltr\">\"w\"</bdi> كتابة جديدة (بتمسح القديم)، و<bdi dir=\"ltr\">\"a\"</bdi> إضافة في الآخر، و<bdi dir=\"ltr\">+</bdi> للتحديث.",
-        "التحكم: <bdi dir=\"ltr\">$finish</bdi> بيقفل، و<bdi dir=\"ltr\">$stop</bdi> بيوقف للـ <bdi dir=\"ltr\">debug</bdi>. والـ <bdi dir=\"ltr\">$time</bdi> بيرجع <bdi dir=\"ltr\">64 bit</bdi>، و<bdi dir=\"ltr\">$stime 32 bit</bdi>، و<bdi dir=\"ltr\">$realtime real</bdi>. والـ <bdi dir=\"ltr\">$timeformat(unit, precision, suffix, width)</bdi> بيظبط <bdi dir=\"ltr\">%t</bdi>."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "أمثلة الطباعة من الكتاب (A = 3 integer, B = 45.6789 real)",
-       "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">$display(\"A = %b\", A);     // A = 000...0011 (32 bits)\n$display(\"A = %d\", A);     // A = 3\n$display(\"A = %4.0b\", A);  // A = 0011\n$display(\"B = %f\", B);     // B = 45.678900\n$display(\"B = %2.1f\", B);  // B = 45.7\n$display(\"B = %e\", B);     // B = 4.567890e+001\n\n$timeformat(-9, 2, \"ns\", 10);\n$display(\"Stimulus starting at time: %t\", $time);  // 0.00ns</pre>"
-      }
-     ]
-    },
-    {
-     "n": "الـ if والـ case",
-     "b": [
-      {
-       "k": "ex",
-       "h": "الـ if-else",
-       "list": [
-        "لازم يبقى جوه <bdi dir=\"ltr\">procedural block</bdi>. ولو فيه أكتر من سطر في أي فرع نحط <bdi dir=\"ltr\"><code>begin ... end</code></bdi>."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "الـ if-else",
-       "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">if (cond_1)        stmt_1;\nelse if (cond_2)   stmt_2;\nelse               stmt_3;</pre>"
-      },
-      {
-       "k": "ex",
-       "h": "الـ case",
-       "list": [
-        "بيقارن قيمة واحدة بكذا حالة، وبرضه جوه <bdi dir=\"ltr\">procedural block</bdi> بس. ولو المداخل منفصلة بنلزقها بالـ <bdi dir=\"ltr\">concatenation</bdi>."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "الـ case",
-       "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">case ({A, B, C})\n  3'b000 : F = 1'b1;\n  ...\n  default: F = 1'b0;\nendcase</pre>"
-      },
       {
        "type": "prob",
        "h": "الـ if والـ case — فاينل 2025-2026 Q4 الجزء 1",
@@ -2339,22 +1809,14 @@ window.SUBJECT={
          "d": "الناتج",
          "p": "—",
          "tip": "الجزء التاني من نفس السؤال (بالـ <bdi dir=\"ltr\"><code>?:</code></bdi>): <bdi dir=\"ltr\"><code>assign F = B ? (C ? D : 1'b1) : 1'b0;</code></bdi>، وده متشرح في شابتر <bdi dir=\"ltr\">3</bdi>."
+        },
+        {
+         "d": "نفس الدالة بالـ if-else",
+         "p": "always @(A, B, C, D)\n  if (({A,B,C,D} == 4'b0100) || ({A,B,C,D} == 4'b0101) ||\n      ({A,B,C,D} == 4'b0111) || ({A,B,C,D} == 4'b1100) ||\n      ({A,B,C,D} == 4'b1101) || ({A,B,C,D} == 4'b1111))\n    F = 1'b1;\n  else\n    F = 1'b0;",
+         "tip": "الكتاب <bdi dir=\"ltr\">Example 5.7: blocking</bdi> وكل المداخل في الـ <bdi dir=\"ltr\">sensitivity list</bdi>. الـ <bdi dir=\"ltr\">else</bdi> بيغطي كل الباقي."
         }
        ],
        "lvl": 1
-      }
-     ]
-    },
-    {
-     "n": "الـ casez والـ casex",
-     "b": [
-      {
-       "k": "ex",
-       "h": "حالات الـ Don't care",
-       "list": [
-        "الـ <bdi dir=\"ltr\"><code>casez</code></bdi>: الـ <bdi dir=\"ltr\"><code>?</code></bdi> أو الـ <bdi dir=\"ltr\"><code>z</code></bdi> في الحالة معناها «مش فارقة».",
-        "الـ <bdi dir=\"ltr\"><code>casex</code></bdi>: الـ <bdi dir=\"ltr\"><code>x</code></bdi> والـ <bdi dir=\"ltr\"><code>z</code></bdi> والـ <bdi dir=\"ltr\"><code>?</code></bdi> كلهم «مش فارقة»."
-       ]
       },
       {
        "type": "prob",
@@ -2388,89 +1850,70 @@ window.SUBJECT={
      ]
     },
     {
-     "n": "الـ Loops والـ disable",
+     "n": "عملي: Blocking ضد Non-blocking (تتبّع)",
      "b": [
       {
-       "k": "ex",
-       "h": "4 أنواع loops (كلها جوه procedural block)",
-       "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">forever  #10 CLK = ~CLK;                    // infinite\nwhile (EN == 1)  #10 CLK = ~CLK;            // while condition true\nrepeat (10)  #10 CLK = ~CLK;                // fixed count\nfor (i = 0; i &lt; 15; i = i + 1)  #10 Count = i;</pre>"
-      },
-      {
-       "k": "ex",
-       "h": "الـ disable",
-       "list": [
-        "بيوقف <bdi dir=\"ltr\">loop</bdi> أو <bdi dir=\"ltr\">group</bdi> <b>متسمّي</b>:"
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "الـ disable",
-       "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">initial begin\n  CLK = 0;\n  forever begin : loop_ex\n    if (EN == 1)  #10 CLK = ~CLK;\n    else          disable loop_ex;\n  end\nend</pre>"
-      },
-      {
-       "k": "ex",
-       "h": "بتتستخدم فين؟",
-       "list": [
-        "الـ <bdi dir=\"ltr\">loops</bdi> غالبًا في الـ <bdi dir=\"ltr\">testbench</bdi> عشان تعمل <bdi dir=\"ltr\">clock</bdi> أو تلف على كل حالات المداخل."
-       ]
+       "type": "prob",
+       "h": "تتبّع blocking ضد non-blocking",
+       "q": "Initially A = 1, B = 0, C = 0. On one rising edge of\nClock, give B and C for each block:\n(1) always @(posedge Clock) begin B = A;  C = B; \n    end\n(2) always @(posedge Clock) begin B <= A; C <= B;\n    end\nWhich one models two stages of flip-flops?",
+       "steps": [
+        {
+         "d": "الـ Blocking",
+         "p": "B = A  → B = 1\nC = B  → C = 1  (new B)",
+         "tip": "السطر التاني شاف قيمة <bdi dir=\"ltr\">B</bdi> الجديدة، فالـ <bdi dir=\"ltr\">A</bdi> وصلت لـ <bdi dir=\"ltr\">C</bdi> في نفس الـ <bdi dir=\"ltr\">clock</bdi>: مرحلة واحدة بس."
+        },
+        {
+         "d": "الـ Non-blocking",
+         "p": "B <= A → B = 1\nC <= B → C = 0  (old B)",
+         "tip": "الاتنين اتحسبوا بالقيم القديمة واتسندوا في الآخر، فالـ <bdi dir=\"ltr\">A</bdi> محتاجة <bdi dir=\"ltr\">clock</bdi> تانية عشان توصل لـ <bdi dir=\"ltr\">C</bdi>."
+        },
+        {
+         "d": "الناتج",
+         "p": "(1) B = 1, C = 1\n(2) B = 1, C = 0   → two flip-flop stages",
+         "tip": "عشان كده الـ <bdi dir=\"ltr\">sequential</bdi> بيتكتب بالـ <bdi dir=\"ltr\"><=</bdi> (الكتاب <bdi dir=\"ltr\">Example 5.5</bdi>)."
+        }
+       ],
+       "cnt": "مثال تدريب متوقع على الفكرة",
+       "lvl": 3
       }
      ]
     },
     {
-     "n": "الـ System tasks",
+     "n": "عملي: الـ Clock والـ Loops",
      "b": [
       {
-       "k": "ex",
-       "h": "الطباعة (Text output)",
-       "list": [
-        "الـ <bdi dir=\"ltr\"><code>$display</code></bdi>: بيطبع وبينزل سطر جديد.",
-        "الـ <bdi dir=\"ltr\"><code>$write</code></bdi>: زي <bdi dir=\"ltr\"><code>$display</code></bdi> بس <b>من غير</b> سطر جديد.",
-        "الـ <bdi dir=\"ltr\"><code>$strobe</code></bdi>: بيطبع بعد ما كل الـ <bdi dir=\"ltr\">events</bdi> في اللحظة دي تخلص.",
-        "الـ <bdi dir=\"ltr\"><code>$monitor</code></bdi>: بيطبع <b>كل ما</b> أي متغير في الـ <bdi dir=\"ltr\">arguments</bdi> يتغير.",
-        "ولكل واحد نسخ بـ <bdi dir=\"ltr\">b</bdi> و <bdi dir=\"ltr\">o</bdi> و <bdi dir=\"ltr\">h</bdi> في الآخر (زي <bdi dir=\"ltr\"><code>$displayb</code></bdi>)، والفرق إن الطباعة الافتراضية <bdi dir=\"ltr\">binary</bdi> أو <bdi dir=\"ltr\">octal</bdi> أو <bdi dir=\"ltr\">hex</bdi>."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "الطباعة (Text output)",
-       "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">%b binary   %o octal   %d decimal   %h hex   %f real   %e exponential\n%t time     %s string   %m scope name      \\n newline   \\t tab\n\n$display(\"A = %b\", A);</pre>"
-      },
-      {
-       "k": "ex",
-       "h": "الملفات (File I/O)",
-       "list": [
-        "الـ <bdi dir=\"ltr\"><code>$fopen</code></bdi>: بيفتح ملف وبيرجّع <b><bdi dir=\"ltr\">file descriptor</bdi></b> <bdi dir=\"ltr\">(integer)</bdi>. والأنواع: <bdi dir=\"ltr\"><code>\"r\"</code></bdi> قراية، و <bdi dir=\"ltr\"><code>\"w\"</code></bdi> كتابة، و <bdi dir=\"ltr\"><code>\"a\"</code></bdi> إضافة في الآخر.",
-        "الـ <bdi dir=\"ltr\"><code>$fdisplay</code></bdi> و <bdi dir=\"ltr\"><code>$fwrite</code></bdi> و <bdi dir=\"ltr\"><code>$fstrobe</code></bdi> و <bdi dir=\"ltr\"><code>$fmonitor</code></bdi>: نفس الطباعة بس في الملف، وأول <bdi dir=\"ltr\">argument</bdi> هو الـ <bdi dir=\"ltr\">descriptor</bdi>.",
-        "الـ <bdi dir=\"ltr\"><code>$fclose</code></bdi>: بيقفل الملف.",
-        "الـ <bdi dir=\"ltr\"><code>$readmemb</code></bdi> و <bdi dir=\"ltr\"><code>$readmemh</code></bdi>: بيقروا ملف <bdi dir=\"ltr\">(binary</bdi> أو <bdi dir=\"ltr\">hex</bdi>) جوه <bdi dir=\"ltr\">array</bdi>."
-       ]
-      },
-      {
-       "k": "ex",
-       "h": "الملفات (File I/O)",
-       "html": "<pre dir=\"ltr\" style=\"text-align:left;margin:0;white-space:pre-wrap\">integer FILE_1;\ninitial begin\n  FILE_1 = $fopen(\"Data_out.txt\", \"w\");\n  $fdisplay(FILE_1, \"A is %d\", A);\n  $fclose(FILE_1);\nend</pre>"
-      },
-      {
-       "k": "ex",
-       "h": "التحكم في الـ simulation",
-       "list": [
-        "الـ <bdi dir=\"ltr\"><code>$finish</code></bdi>: بينهي الـ <bdi dir=\"ltr\">simulation</bdi> ويخرج.",
-        "الـ <bdi dir=\"ltr\"><code>$stop</code></bdi>: بيوقف ويدخل <bdi dir=\"ltr\">debug mode</bdi>.",
-        "الـ <bdi dir=\"ltr\"><code>$time</code></bdi> <bdi dir=\"ltr\">(64 bit)</bdi> و <bdi dir=\"ltr\"><code>$stime</code></bdi> <bdi dir=\"ltr\">(32 bit)</bdi> و <bdi dir=\"ltr\"><code>$realtime</code></bdi> <bdi dir=\"ltr\">(real)</bdi>: الوقت الحالي.",
-        "الـ <bdi dir=\"ltr\"><code>$timeformat(unit, precision, suffix, width)</code></bdi>: شكل طباعة <bdi dir=\"ltr\"><code>%t</code></bdi>، مثلًا <bdi dir=\"ltr\"><code>$timeformat(-9, 2, \"ns\", 10)</code></bdi>."
-       ]
-      },
-      {
-       "k": "fix",
-       "h": "خد بالك",
-       "list": [
-        "الـ <bdi dir=\"ltr\">system tasks</bdi> <b>مش <bdi dir=\"ltr\">synthesizable</bdi></b>، لأنها مش دايرة حقيقية. دي للـ <bdi dir=\"ltr\">simulation</bdi> والـ <bdi dir=\"ltr\">testbench</bdi> بس."
-       ]
+       "type": "prob",
+       "h": "توليد clock والـ loops",
+       "q": "Write test-bench code that:\n(1) Generates a clock CLK with period 20 using\n    initial and always.\n(2) Does the same with forever.\n(3) Produces exactly 5 full periods with repeat.\n(4) Counts Count from 0 to 15 every 10 time units\n    with a for loop.",
+       "steps": [
+        {
+         "d": "بالـ initial والـ always",
+         "p": "initial CLK = 1'b0;\nalways  #10 CLK = ~CLK;",
+         "tip": "الـ <bdi dir=\"ltr\">initial</bdi> بيدّي قيمة أولى، وإلا <bdi dir=\"ltr\">~CLK</bdi> هتبقى <bdi dir=\"ltr\">X</bdi>. التغيير كل <bdi dir=\"ltr\">10</bdi> يعني <bdi dir=\"ltr\">period = 20</bdi>."
+        },
+        {
+         "d": "الـ forever",
+         "p": "initial begin\n  CLK = 0;\n  forever #10 CLK = ~CLK;\nend",
+         "tip": "لازم <bdi dir=\"ltr\">delay</bdi> جوه الـ <bdi dir=\"ltr\">forever</bdi>، وإلا الـ <bdi dir=\"ltr\">simulation</bdi> تهنج."
+        },
+        {
+         "d": "الـ repeat",
+         "p": "initial begin\n  CLK = 0;\n  repeat (10) #10 CLK = ~CLK;\nend",
+         "tip": "عشر تغييرات = <bdi dir=\"ltr\">5 periods</bdi> كاملة."
+        },
+        {
+         "d": "الـ for",
+         "p": "integer i;\ninitial\n  for (i = 0; i < 16; i = i + 1)\n    #10 Count = i;",
+         "tip": "الشرط <bdi dir=\"ltr\">i < 16</bdi> بيلف <bdi dir=\"ltr\">16</bdi> مرة (من <bdi dir=\"ltr\">0</bdi> لـ <bdi dir=\"ltr\">15</bdi>)."
+        }
+       ],
+       "cnt": "مثال تدريب متوقع على الفكرة",
+       "lvl": 3
       }
      ]
     },
     {
-     "n": "الـ Testbench",
+     "n": "عملي: الـ Testbench",
      "b": [
       {
        "type": "prob",
@@ -2500,31 +1943,7 @@ window.SUBJECT={
         }
        ],
        "lvl": 3
-      }
-     ]
-    },
-    {
-     "n": "خلي بالك",
-     "b": [
-      {
-       "k": "fix",
-       "h": "خد بالك",
-       "list": [
-        "أي حاجة بتتساق جوه <bdi dir=\"ltr\">always</bdi> أو <bdi dir=\"ltr\">initial</bdi> لازم تبقى <bdi dir=\"ltr\"><code>reg</code></bdi>، حتى لو هي دايرة <bdi dir=\"ltr\">combinational</bdi>.",
-        "الـ <bdi dir=\"ltr\">combinational</bdi> بـ <bdi dir=\"ltr\"><code>=</code></bdi> وكل المداخل في الـ <bdi dir=\"ltr\">list</bdi>. والـ <bdi dir=\"ltr\">sequential</bdi> بـ <bdi dir=\"ltr\"><code><=</code></bdi> والـ <bdi dir=\"ltr\">clock</bdi> والـ <bdi dir=\"ltr\">reset</bdi> بس.",
-        "لو نسيت مدخل في الـ <bdi dir=\"ltr\">sensitivity list</bdi> بتاعة دايرة <bdi dir=\"ltr\">combinational</bdi>، الـ <bdi dir=\"ltr\">simulation</bdi> بتتصرف كأن فيه <bdi dir=\"ltr\">storage</bdi>.",
-        "الـ <bdi dir=\"ltr\"><code>case</code></bdi> و <bdi dir=\"ltr\"><code>if</code></bdi> والـ <bdi dir=\"ltr\">loops</bdi> بتشتغل جوه <bdi dir=\"ltr\">procedural block</bdi> بس.",
-        "حط <bdi dir=\"ltr\"><code>default</code></bdi> في الـ <bdi dir=\"ltr\">case</bdi>، و <bdi dir=\"ltr\"><code>else</code></bdi> في الـ <bdi dir=\"ltr\">if</bdi>، عشان متطلعش <bdi dir=\"ltr\">latch</bdi>.",
-        "الـ <bdi dir=\"ltr\">disable</bdi> والـ <bdi dir=\"ltr\">local variables</bdi> محتاجين <bdi dir=\"ltr\">group</bdi> <b>متسمّي</b>: <bdi dir=\"ltr\"><code>begin : name</code></bdi>.",
-        "الـ <bdi dir=\"ltr\"><code>$display</code></bdi> بينزل سطر و <bdi dir=\"ltr\"><code>$write</code></bdi> لأ. والـ <bdi dir=\"ltr\"><code>$monitor</code></bdi> بيطبع مع كل تغيير.",
-        "الـ <bdi dir=\"ltr\"><code>initial</code></bdi> والـ <bdi dir=\"ltr\">system tasks</bdi> مش <bdi dir=\"ltr\">synthesizable</bdi>."
-       ]
-      }
-     ]
-    },
-    {
-     "n": "سؤال شامل",
-     "b": [
+      },
       {
        "type": "prob",
        "h": "سؤال شامل على الشابتر — فاينل 2023-2024 Q3 [20]",
@@ -2586,7 +2005,7 @@ window.SUBJECT={
        "type": "prob",
        "h": "السؤال الأول — امتحان تجريبي [15]",
        "cnt": "امتحان تجريبي على نمط فاينل 2025-2026 (متوقع)",
-       "q": "The circuit below has 4 nodes (ground = 0) and 6\nbranches.\n(1) The tree is {a, c, e}. Find the number of twigs\n    and links.\n(2) Write the tie-set matrix B.\n(3) Write Z, E, I_B and form (B Z Bᵀ) I_L = B E − B\n    Z I_B.\n(4) Find the link currents, then the current and\n    voltage of every branch.\n(5) Check KCL at node 2 and find every node voltage\n    w.r.t. ground.\n\na: 0→1   E = 10 V   (Z = 0)\nb: 1→2   2 Ω\nc: 2→0   1 Ω\nd: 2→3   2 Ω ,  current source IB = 2 A (in the branch direction)\ne: 3→0   2 Ω\nf: 1→3   4 Ω",
+       "q": "The circuit below has 4 nodes (ground = 0) and 6\nbranches.\n(1) The tree is {a, c, e}. Find the number of twigs\n    and links.\n(2) Write the tie-set matrix B.\n(3) Write Z, E, I_B and form (B Z Bᵀ) I_L = B E − B\n    Z I_B.\n(4) Find the link currents, then the current and\n    voltage of every branch.\n(5) Check KCL at node 2 and find every node voltage\n    w.r.t. ground.\n\na: 0→1   E = 10 V   (Z = 0)\nb: 1→2   2 Ω\nc: 2→0   1 Ω\nd: 2→3   2 Ω ,  IB = 2 A (with the branch)\ne: 3→0   2 Ω\nf: 1→3   4 Ω",
        "steps": [
         {
          "d": "أولًا: العدّ",
@@ -2614,7 +2033,8 @@ window.SUBJECT={
          "tip": "عند <bdi dir=\"ltr\">node 2</bdi>: الـ <bdi dir=\"ltr\">b</bdi> داخل <bdi dir=\"ltr\">(−)</bdi> والـ <bdi dir=\"ltr\">c</bdi> والـ <bdi dir=\"ltr\">d</bdi> خارجين <bdi dir=\"ltr\">(+)</bdi>. والجهود من الأرضي: <bdi dir=\"ltr\">V1</bdi> من <bdi dir=\"ltr\">a</bdi>، وبعدين اطرح جهد كل فرع وانت ماشي."
         }
        ],
-       "lvl": 1
+       "lvl": 1,
+       "qfig": "<svg viewBox=\"0 0 400 262\" width=\"100%\" style=\"max-width:380px;display:block;margin:auto;direction:ltr\" role=\"img\" font-family=\"IBM Plex Sans Arabic, sans-serif\"><line x1=\"187.12310564686962\" y1=\"141.49414159066896\" x2=\"62.876894353130396\" y2=\"194.50585840933104\" stroke=\"#2f6fde\" stroke-width=\"3\"/><polygon points=\"121.1,169.6 132.4,159.6 136.2,168.5\" fill=\"#2f6fde\"/><text x=\"118.72098103923547\" y=\"153.2835493107081\" fill=\"#2f6fde\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">a</text><line x1=\"59.38623068725162\" y1=\"189.61257137277488\" x2=\"190.6137693127484\" y2=\"44.38742862722512\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"127.8,113.9 121.9,127.7 114.6,121.2\" fill=\"currentColor\"/><text x=\"136.871347002543\" y=\"127.72712078543042\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">b</text><line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"122\" stroke=\"#2f6fde\" stroke-width=\"3\"/><polygon points=\"200.0,89.2 195.1,74.9 204.9,74.9\" fill=\"#2f6fde\"/><text x=\"214\" y=\"85\" fill=\"#2f6fde\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">c</text><line x1=\"209.3862306872516\" y1=\"44.38742862722512\" x2=\"340.6137693127484\" y2=\"189.61257137277488\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"277.8,120.1 264.6,112.8 271.9,106.3\" fill=\"currentColor\"/><text x=\"263.128652997457\" y=\"127.72712078543042\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">d</text><line x1=\"337.1231056468696\" y1=\"194.50585840933104\" x2=\"212.87689435313038\" y2=\"141.49414159066896\" stroke=\"#2f6fde\" stroke-width=\"3\"/><polygon points=\"271.1,166.4 286.2,167.5 282.4,176.4\" fill=\"#2f6fde\"/><text x=\"281.2790189607645\" y=\"153.2835493107081\" fill=\"#2f6fde\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">e</text><line x1=\"64\" y1=\"200\" x2=\"336\" y2=\"200\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><polygon points=\"204.2,200.0 189.9,204.9 189.9,195.1\" fill=\"currentColor\"/><text x=\"200\" y=\"216\" fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">f</text><circle cx=\"200\" cy=\"136\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"200\" y=\"137\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">0</text><circle cx=\"50\" cy=\"200\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"50\" y=\"201\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">1</text><circle cx=\"200\" cy=\"34\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"200\" y=\"35\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">2</text><circle cx=\"350\" cy=\"200\" r=\"14\" fill=\"var(--bg,#fff)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"350\" y=\"201\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\" dominant-baseline=\"middle\">3</text><line x1=\"10\" y1=\"248\" x2=\"34\" y2=\"248\" stroke=\"#2f6fde\" stroke-width=\"3\"/><text x=\"40\" y=\"248\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"start\" dominant-baseline=\"middle\">tree (twigs)</text><line x1=\"140\" y1=\"248\" x2=\"164\" y2=\"248\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><text x=\"170\" y=\"248\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"start\" dominant-baseline=\"middle\">links</text></svg>"
       }
      ]
     },
@@ -2650,7 +2070,8 @@ window.SUBJECT={
         {
          "d": "خامسًا: الـ inertial delay",
          "p": "Inertial delay: the output follows the input after d,\nand any input pulse shorter than d is filtered out.\n\nPulse 10–12 (2 < 3)  → no change on F\nPulse 20–30          → F = 1 from 23 to 33",
-         "tip": "أي <bdi dir=\"ltr\">pulse</bdi> أقصر من الـ <bdi dir=\"ltr\">delay</bdi> بتتبلع. الأولى طولها <bdi dir=\"ltr\">2 < 3</bdi> فاتبلعت. التانية طولها <bdi dir=\"ltr\">10</bdi>، فبتطلع كلها متأخرة <bdi dir=\"ltr\">3</bdi>."
+         "tip": "أي <bdi dir=\"ltr\">pulse</bdi> أقصر من الـ <bdi dir=\"ltr\">delay</bdi> بتتبلع. الأولى طولها <bdi dir=\"ltr\">2 < 3</bdi> فاتبلعت. التانية طولها <bdi dir=\"ltr\">10</bdi>، فبتطلع كلها متأخرة <bdi dir=\"ltr\">3</bdi>.",
+         "fig": "<svg viewBox=\"0 0 520 126\" width=\"100%\" style=\"max-width:520px;display:block;margin:auto;direction:ltr\" role=\"img\" font-family=\"IBM Plex Sans Arabic, sans-serif\"><line x1=\"170\" y1=\"8\" x2=\"170\" y2=\"100\" stroke=\"#999\" stroke-width=\"1\" stroke-dasharray=\"2 4\"/><text x=\"170\" y=\"112\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">10</text><line x1=\"192\" y1=\"8\" x2=\"192\" y2=\"100\" stroke=\"#999\" stroke-width=\"1\" stroke-dasharray=\"2 4\"/><text x=\"192\" y=\"112\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">12</text><line x1=\"280\" y1=\"8\" x2=\"280\" y2=\"100\" stroke=\"#999\" stroke-width=\"1\" stroke-dasharray=\"2 4\"/><text x=\"280\" y=\"112\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">20</text><line x1=\"313\" y1=\"8\" x2=\"313\" y2=\"100\" stroke=\"#999\" stroke-width=\"1\" stroke-dasharray=\"2 4\"/><text x=\"313\" y=\"112\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">23</text><line x1=\"390\" y1=\"8\" x2=\"390\" y2=\"100\" stroke=\"#999\" stroke-width=\"1\" stroke-dasharray=\"2 4\"/><text x=\"390\" y=\"112\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">30</text><line x1=\"423\" y1=\"8\" x2=\"423\" y2=\"100\" stroke=\"#999\" stroke-width=\"1\" stroke-dasharray=\"2 4\"/><text x=\"423\" y=\"112\" fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\" dominant-baseline=\"middle\">33</text><text x=\"48\" y=\"27\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"end\" font-weight=\"600\" dominant-baseline=\"middle\">A</text><path d=\"M60 40 L170 40 L170 14 L192 14 L192 40 L280 40 L280 14 L390 14 L390 40 L500 40\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"48\" y=\"73\" fill=\"#2f6fde\" font-size=\"13\" text-anchor=\"end\" font-weight=\"600\" dominant-baseline=\"middle\">F</text><path d=\"M60 86 L313 86 L313 60 L423 60 L423 86 L500 86\" fill=\"none\" stroke=\"#2f6fde\" stroke-width=\"2\"/></svg>"
         }
        ],
        "lvl": 1

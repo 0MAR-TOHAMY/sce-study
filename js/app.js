@@ -126,7 +126,7 @@
     }
     if (q.kind === "prob") {
       const g = { title: null, intro: null, rows: [] };
-      q.b.steps.forEach((s) => { const r = { i: rows.length, n: g.rows.length + 1, t: s.d, html: "<pre>" + esc(s.p) + "</pre>", note: s.tip, prob: true }; rows.push(r); g.rows.push(r); });
+      q.b.steps.forEach((s) => { const r = { i: rows.length, n: g.rows.length + 1, t: s.d, html: (s.p ? "<pre>" + esc(s.p) + "</pre>" : "") + (s.fig ? '<div class="sfig">' + s.fig + "</div>" : ""), note: s.tip, prob: true }; rows.push(r); g.rows.push(r); });
       groups.push(g);
     } else if (q.kind === "theory") {
       let g = null;
@@ -222,6 +222,7 @@
     if (m === "rv") meta += ' <mark class="hl hl-p">محتاج مراجعة</mark>';
     if (meta) h += '<div class="meta">' + meta + "</div>";
     if (q.b.q) h += '<div class="lbl">السؤال</div><div class="block"><pre>' + esc(q.b.q) + "</pre></div>";
+    if (q.b.qfig) h += '<div class="block fig">' + q.b.qfig + "</div>";
     h += answerHtml(q);
     c.innerHTML = h;
     $("#pC").scrollTop = 0;
