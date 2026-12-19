@@ -111,6 +111,26 @@
 
   /* ---------------- answer model: groups of rows ---------------- */
   const HEAD = /^(<p[^>]*>)?\s*<b>([^<]*?):?\s*<\/b>\s*[:—–-]?\s*/;
+  /* rich subjects: Verilog colouring and step badges */
+  const RICH = !!SUB.rich;
+  if (RICH) document.body.classList.add("rich");
+  const VLK = /^(module|endmodule|input|output|inout|wire|reg|integer|real|time|assign|always|initial|begin|end|fork|join|if|else|case|casez|casex|endcase|default|for|while|repeat|forever|disable|posedge|negedge|or|and|nand|nor|xor|xnor|not|buf|primitive|endprimitive|table|endtable|parameter)$/;
+  const isVL = (p) => /\b(module|assign|always|initial|primitive|endmodule)\b|\$display|<=/.test(p || "");
+  function hlCode(p) {
+    if (!isVL(p)) return esc(p);
+    return String(p).split("\n").map((line) => {
+      const ci = line.indexOf("//"); const code = ci >= 0 ? line.slice(0, ci) : line, cm = ci >= 0 ? line.slice(ci) : "";
+      const body = code.split(/(\b[A-Za-z_]\w*\b|\d*'[bBhHdDoO][0-9a-fA-FxXzZ_?]+|\$\w+|`\w+|#\d+)/).map((tok, i) => {
+        if (i % 2 === 0) return esc(tok);
+        if (VLK.test(tok)) return '<span class="k">' + tok + "</span>";
+        if (/'|^#/.test(tok)) return '<span class="nb">' + esc(tok) + "</span>";
+        if (/^[$`]/.test(tok)) return '<span class="sy">' + esc(tok) + "</span>";
+        return esc(tok);
+      }).join("");
+      return body + (cm ? '<span class="cm">' + esc(cm) + "</span>" : "");
+    }).join("\n");
+  }
+  const BADGE = { final: ["g", "الإجابة"], check: ["v", "مراجعة"], code: ["b", "Verilog"] };
   const strip = (h) => h.replace(/^(<p[^>]*>)?\s*(\d+\s*[-.)]\s*)/, "$1");
   const isBlank = (h) => !h.replace(/<[^>]+>/g, "").trim();
 
@@ -126,7 +146,11 @@
     }
     if (q.kind === "prob") {
       const g = { title: null, intro: null, rows: [] };
-      q.b.steps.forEach((s) => { const r = { i: rows.length, n: g.rows.length + 1, t: s.d, html: (s.p ? "<pre>" + esc(s.p) + "</pre>" : "") + (s.fig ? '<div class="sfig">' + s.fig + "</div>" : ""), note: s.tip, prob: true }; rows.push(r); g.rows.push(r); });
+      q.b.steps.forEach((s) => {
+        const tag = !RICH ? "" : s.tag || (/^(الناتج|الإجابة|الحل النهائي)/.test(s.d) ? "final" : /^راجع|المراجعة/.test(s.d) ? "check" : isVL(s.p) ? "code" : "");
+        const pre = s.p ? "<pre" + (tag === "code" ? ' class="vl"' : "") + ">" + (RICH ? hlCode(s.p) : esc(s.p)) + "</pre>" : "";
+        const r = { i: rows.length, n: g.rows.length + 1, t: s.d, tag, html: pre + (s.fig ? '<div class="sfig">' + s.fig + "</div>" : ""), note: s.tip, prob: true }; rows.push(r); g.rows.push(r);
+      });
       groups.push(g);
     } else if (q.kind === "theory") {
       let g = null;
@@ -198,8 +222,8 @@
         if (g.title) h += '<div class="gt">' + esc(g.title) + "</div>";
         g.rows.forEach((r) => {
           if (r.prob) {
-            h += '<div class="row" data-i="' + r.i + '"><div class="body"><div class="rh"><span class="rn">' + r.n + '</span><span class="rt">' +
-              esc(r.t || "") + "</span></div>" + r.html + "</div></div>";
+            h += '<div class="row' + (r.tag === "final" ? " final" : "") + '" data-i="' + r.i + '"><div class="body"><div class="rh"><span class="rn">' + r.n + '</span><span class="rt">' +
+              esc(r.t || "") + "</span>" + (BADGE[r.tag] ? '<span class="bdg bdg-' + BADGE[r.tag][0] + '">' + BADGE[r.tag][1] + "</span>" : "") + "</div>" + r.html + "</div></div>";
           } else {
             h += '<div class="row li" data-i="' + r.i + '"><div class="body"><span class="rn">' + r.n + '.</span>' + mk(r.html, "b") + "</div></div>";
           }
