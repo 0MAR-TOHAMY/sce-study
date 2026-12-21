@@ -101,11 +101,12 @@ window.SUBJECT={
       {
        "type": "theory",
        "h": "أسئلة النظري والاختيار — الـ Modes والـ PRNG",
-       "q": "Q1\n(1) Why does double DES not give 112-bit security?\n    Describe the meet-in-the-middle attack.\n(2) Draw the encryption and decryption of triple DES\n    with two keys. Why is the middle stage a decryption?\n(3) Draw M = D(k3, E(k2, D(k1, C))).\n\nQ2\nAn image encrypted with AES still shows its outline.\nAlice sends Bob a two-block message (128-bit blocks)\nwith AES-256 in OFB mode.\n(1) Which mode was used for the image? Why is it bad\n    for images? Draw its first two blocks.\n(2) Name three modes that give a better encrypted\n    image.\n(3) What is a nonce? How many bits does it need\n    here? How can Alice send it to Bob securely?\n(4) Draw OFB encryption and decryption and write the\n    number of bits on every element.\n(5) Compare CBC, OFB and CTR.\n\nQ3\n(1) List the uses of random numbers in cryptography\n    and their two requirements.\n(2) What is a PRNG? State its requirements.\n(3) How can a block cipher be used as a PRNG?\n(4) State the design considerations of a stream\n    cipher. What is RC4?\n\nQ4\n(1) State the advantages and limitations of ECB.\n(2) How is a last short block padded? Show the\n    padded block for 3 data bytes D1, D2, D3 and an\n    8-byte block. Why may this method need an extra\n    whole block?\n\nMCQ (18)\n\n1) To break the two keys of a double DES encryption\n   system, a brute force attack takes O(2^x) steps and\n   the MitM attack takes O(2^y) steps. {DES key size is\n   56 bits}\n\n   a) x=56, y=112\n   b) x=112, y=112\n   c) x=112, y=56\n   d) x=56, y=56\n\n2) In the …… encryption mode, each block is encoded\n   independently of the other blocks. This mode is ……\n   to send an image securely.\n\n   a) CTR, good\n   b) ECB, good\n   c) CTR, bad\n   d) ECB, bad\n\n3) What is the name of the encryption mode shown in the\n   diagram? (IV ⊕ P1 → Encrypt → C1, and C1 feeds the\n   next ⊕)\n\n   a) ECB\n   b) CBC\n   c) CTR\n   d) OFB\n\n4) The …… encryption mode converts a block cipher into\n   a stream cipher.\n\n   a) ECB\n   b) CBC\n   c) CTR\n   d) All of the above\n\n5) The …… encryption mode converts a block cipher into\n   a stream cipher.\n\n   a) CBC\n   b) OFB\n   c) ECB\n   d) all of the above\n\n6) Which encryption mode(s) needs an IV (nonce) that\n   must be unique for each use?\n\n   a) ECB\n   b) CBC\n   c) CTR\n   d) both b and c\n\n7) Encryption is done by XORing plaintext blocks with\n   random bits in the …… mode(s).\n\n   a) ECB\n   b) CBC\n   c) CTR\n   d) both b and c\n\n8) Which encryption mode can do parallel encryptions\n   and is good for bursty high speed links?\n\n   a) ECB\n   b) CBC\n   c) CTR\n   d) OFB\n\n9) A message is encrypted using the triple-DES\n   arrangement with …… keys each having N bits. To do\n   an MitM attack on this message, an attacker needs a\n   computing effort in the order of …… to break the\n   encryption.\n\n   a) two, 2^N\n   b) two, 2^(2N)\n   c) three, 2^N\n   d) three, 2^(2N)\n\n10) The attack on …… DES is possible with almost the\n   same computing effort as breaking a single DES. This\n   is a characteristic for ……\n\n   a) double, DES only\n   b) double, any symmetric encryption\n   c) triple, DES only\n   d) triple, any symmetric encryption\n\n11) The …… mode allows random access to encrypted data\n   blocks.\n\n   a) ECB\n   b) CBC\n   c) CTR\n   d) OFB\n\n12) The …… encryption mode provides high speed by\n   allowing to do parallel processing using high\n   performance parallel computers.\n\n   a) OFB\n   b) CTR\n   c) CBC\n   d) both (a) and (b)\n\n13) What is the name of the encryption mode shown in the\n   diagram? (Nonce → Encrypt → output feeds the next\n   Encrypt, and output ⊕ P gives C)\n\n   a) ECB\n   b) CBC\n   c) CTR\n   d) OFB\n\n14) Block encryption and decryption in the …… mode,\n   requires only the use of the block encryption\n   algorithm, and the block decryption algorithm is not\n   needed any more.\n\n   a) CBC\n   b) OFB\n   c) CTR\n   d) both a and b\n\n15) Pseudorandom numbers are created by Pseudorandom\n   Number Generators (PRNGs) that use …… algorithmic\n   techniques. They are not truly random, but they must\n   pass many …… of randomness.\n\n   a) random, tests\n   b) deterministic, tests\n   c) random, ways\n   d) deterministic, ways\n\n16) For creating session keys from master key in\n   cryptographic applications, a block cipher can be\n   used to generate random numbers using the …… mode.\n\n   a) CTR\n   b) OFB\n   c) CBC\n   d) both a and b\n\n17) …… number generators often use …… algorithmic\n   techniques to create “random numbers”. They can pass\n   many tests of randomness.\n\n   a) pseudorandom, deterministic\n   b) true, deterministic\n   c) pseudorandom, probabilistic\n   d) true, probabilistic\n\n18) The equation {Xi = EK[Xi-1]} describes a\n   pseudorandom number generator PRNG that uses the ……\n   encryption mode.\n\n   a) ECB\n   b) CBC\n   c) CTR\n   d) OFB",
+       "q": "",
        "items": [
         {
          "en": "<b>Q1 · (1) Double DES and MitM:</b>",
-         "ar": "الـ <bdi dir=\"ltr\">2DES</bdi> وهجوم <bdi dir=\"ltr\">MitM</bdi> والـ <bdi dir=\"ltr\">3DES</bdi> — جه مرتين: فاينل <bdi dir=\"ltr\">2023-2024</bdi> س<bdi dir=\"ltr\">3</bdi> (جزء <bdi dir=\"ltr\">3DES</bdi>) وفاينل <bdi dir=\"ltr\">2020</bdi> س<bdi dir=\"ltr\">5</bdi>. المجهود المتوقع <bdi dir=\"ltr\">2^112</bdi>، بس الهجوم بيخليه حوالي <bdi dir=\"ltr\">2^56</bdi>."
+         "ar": "الـ <bdi dir=\"ltr\">2DES</bdi> وهجوم <bdi dir=\"ltr\">MitM</bdi> والـ <bdi dir=\"ltr\">3DES</bdi> — جه مرتين: فاينل <bdi dir=\"ltr\">2023-2024</bdi> س<bdi dir=\"ltr\">3</bdi> (جزء <bdi dir=\"ltr\">3DES</bdi>) وفاينل <bdi dir=\"ltr\">2020</bdi> س<bdi dir=\"ltr\">5</bdi>. المجهود المتوقع <bdi dir=\"ltr\">2^112</bdi>، بس الهجوم بيخليه حوالي <bdi dir=\"ltr\">2^56</bdi>.",
+         "q": "(1) Why does double DES not give 112-bit security?\n    Describe the meet-in-the-middle attack.\n(2) Draw the encryption and decryption of triple DES\n    with two keys. Why is the middle stage a decryption?\n(3) Draw M = D(k3, E(k2, D(k1, C)))."
         },
         {
          "en": "Double DES is C = E(K2, E(K1, P)). With two 56-bit keys a brute force attack needs 2^112 trials.",
@@ -153,7 +154,8 @@ window.SUBJECT={
         },
         {
          "en": "<b>Q2 · (1) The image mode:</b>",
-         "ar": "صورة الـ <bdi dir=\"ltr\">ECB</bdi> والـ <bdi dir=\"ltr\">nonce</bdi> ورسمة الـ <bdi dir=\"ltr\">OFB</bdi> — جه مرتين: فاينل <bdi dir=\"ltr\">2023-2024</bdi> س<bdi dir=\"ltr\">2</bdi> وس<bdi dir=\"ltr\">3</bdi>، وفاينل <bdi dir=\"ltr\">2020</bdi> س<bdi dir=\"ltr\">4</bdi>. الـ <bdi dir=\"ltr\">ECB</bdi> هو الـ <bdi dir=\"ltr\">mode</bdi> اللي مالوش أي ربط بين البلوكات."
+         "ar": "صورة الـ <bdi dir=\"ltr\">ECB</bdi> والـ <bdi dir=\"ltr\">nonce</bdi> ورسمة الـ <bdi dir=\"ltr\">OFB</bdi> — جه مرتين: فاينل <bdi dir=\"ltr\">2023-2024</bdi> س<bdi dir=\"ltr\">2</bdi> وس<bdi dir=\"ltr\">3</bdi>، وفاينل <bdi dir=\"ltr\">2020</bdi> س<bdi dir=\"ltr\">4</bdi>. الـ <bdi dir=\"ltr\">ECB</bdi> هو الـ <bdi dir=\"ltr\">mode</bdi> اللي مالوش أي ربط بين البلوكات.",
+         "q": "An image encrypted with AES still shows its outline.\nAlice sends Bob a two-block message (128-bit blocks)\nwith AES-256 in OFB mode.\n(1) Which mode was used for the image? Why is it bad\n    for images? Draw its first two blocks.\n(2) Name three modes that give a better encrypted\n    image.\n(3) What is a nonce? How many bits does it need\n    here? How can Alice send it to Bob securely?\n(4) Draw OFB encryption and decryption and write the\n    number of bits on every element.\n(5) Compare CBC, OFB and CTR."
         },
         {
          "en": "ECB: every block is encrypted independently with the same key, so identical plaintext blocks give identical ciphertext blocks and the image outline stays visible.",
@@ -213,7 +215,8 @@ window.SUBJECT={
         },
         {
          "en": "<b>Q3 · (1) Uses and requirements:</b>",
-         "ar": "الـ <bdi dir=\"ltr\">PRNG</bdi> والـ <bdi dir=\"ltr\">Stream cipher</bdi> — سؤال متوقع من السلايدز (مجاش مكتوب قبل كده). أول سلايدات <bdi dir=\"ltr\">CH 7</bdi>."
+         "ar": "الـ <bdi dir=\"ltr\">PRNG</bdi> والـ <bdi dir=\"ltr\">Stream cipher</bdi> — سؤال متوقع من السلايدز (مجاش مكتوب قبل كده). أول سلايدات <bdi dir=\"ltr\">CH 7</bdi>.",
+         "q": "(1) List the uses of random numbers in cryptography\n    and their two requirements.\n(2) What is a PRNG? State its requirements.\n(3) How can a block cipher be used as a PRNG?\n(4) State the design considerations of a stream\n    cipher. What is RC4?"
         },
         {
          "en": "Uses: nonces in authentication protocols (to prevent replay), session keys, public-key generation and the keystream of a one-time pad.",
@@ -265,7 +268,8 @@ window.SUBJECT={
         },
         {
          "en": "<b>Q4 · (1) ECB:</b>",
-         "ar": "الـ <bdi dir=\"ltr\">ECB</bdi> والـ <bdi dir=\"ltr\">Message padding</bdi> — نقطة من السلايدز (مجاتش في امتحان قبل كده). سلايد <bdi dir=\"ltr\">13</bdi>."
+         "ar": "الـ <bdi dir=\"ltr\">ECB</bdi> والـ <bdi dir=\"ltr\">Message padding</bdi> — نقطة من السلايدز (مجاتش في امتحان قبل كده). سلايد <bdi dir=\"ltr\">13</bdi>.",
+         "q": "(1) State the advantages and limitations of ECB.\n(2) How is a last short block padded? Show the\n    padded block for 3 data bytes D1, D2, D3 and an\n    8-byte block. Why may this method need an extra\n    whole block?"
         },
         {
          "en": "Message repetitions may show in the ciphertext if aligned with the message block, particularly with graphics or messages that change very little (a codebook analysis problem).",
@@ -292,80 +296,166 @@ window.SUBJECT={
          "ar": "ده إجابة سؤال «<bdi dir=\"ltr\">Why??</bdi>» اللي في السلايد."
         },
         {
-         "en": "<b>MCQ:</b>",
-         "ar": "أسئلة الاختيار من الامتحانات اللي فاتت، وجنب كل واحد السنين اللي جه فيها."
+         "en": "<b>MCQ 1:</b>",
+         "ar": "أسئلة الاختيار من الامتحانات اللي فاتت. السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">1</bdi>.",
+         "q": "To break the two keys of a double DES encryption\nsystem, a brute force attack takes O(2^x) steps and\nthe MitM attack takes O(2^y) steps. {DES key size is\n56 bits}\n\na) x=56, y=112\nb) x=112, y=112\nc) x=112, y=56\nd) x=56, y=56"
         },
         {
-         "en": "1) <b>(c) x=112, y=56</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">1</bdi>. الـ <bdi dir=\"ltr\">brute force</bdi> على مفتاحين بياخد <bdi dir=\"ltr\"><code>2^112</code></bdi>، والـ <bdi dir=\"ltr\">MitM</bdi> بياخد <bdi dir=\"ltr\"><code>2^56</code></bdi> (سلايد <bdi dir=\"ltr\">5</bdi>)."
+         "en": "Answer: <b>(c) x=112, y=56</b>",
+         "ar": "الـ <bdi dir=\"ltr\">brute force</bdi> على مفتاحين بياخد <bdi dir=\"ltr\"><code>2^112</code></bdi>، والـ <bdi dir=\"ltr\">MitM</bdi> بياخد <bdi dir=\"ltr\"><code>2^56</code></bdi> (سلايد <bdi dir=\"ltr\">5</bdi>)."
         },
         {
-         "en": "2) <b>(d) ECB, bad</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">2</bdi>. الـ <bdi dir=\"ltr\">ECB</bdi> بيشفر كل بلوك لوحده، فنفس الـ <bdi dir=\"ltr\">plaintext</bdi> بيدي نفس الـ <bdi dir=\"ltr\">ciphertext</bdi>، والصورة بتبان."
+         "en": "<b>MCQ 2:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">2</bdi>.",
+         "q": "In the …… encryption mode, each block is encoded\nindependently of the other blocks. This mode is ……\nto send an image securely.\n\na) CTR, good\nb) ECB, good\nc) CTR, bad\nd) ECB, bad"
         },
         {
-         "en": "3) <b>(b) CBC</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">3</bdi>. الـ <bdi dir=\"ltr\">IV</bdi> بيدخل <bdi dir=\"ltr\">XOR</bdi> مع <bdi dir=\"ltr\">P1</bdi> قبل الـ <bdi dir=\"ltr\">Encrypt</bdi>، والـ <bdi dir=\"ltr\">C1</bdi> بيتوصل لـ <bdi dir=\"ltr\">XOR</bdi> البلوك اللي بعده: ده <bdi dir=\"ltr\">CBC</bdi>."
+         "en": "Answer: <b>(d) ECB, bad</b>",
+         "ar": "الـ <bdi dir=\"ltr\">ECB</bdi> بيشفر كل بلوك لوحده، فنفس الـ <bdi dir=\"ltr\">plaintext</bdi> بيدي نفس الـ <bdi dir=\"ltr\">ciphertext</bdi>، والصورة بتبان."
         },
         {
-         "en": "4) <b>(c) CTR</b>",
-         "ar": "جه مرتين: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">5 + 2025</bdi> س<bdi dir=\"ltr\">3</bdi>. الـ <bdi dir=\"ltr\">stream modes</bdi> هي <bdi dir=\"ltr\">CFB</bdi> و<bdi dir=\"ltr\">OFB</bdi> و<bdi dir=\"ltr\">CTR</bdi>. وفي ورقة <bdi dir=\"ltr\">2025</bdi> الدايرة كانت على <bdi dir=\"ltr\">(d)</bdi> غلط، لأن <bdi dir=\"ltr\">ECB</bdi> و<bdi dir=\"ltr\">CBC block modes</bdi>."
+         "en": "<b>MCQ 3:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">3</bdi>.",
+         "q": "What is the name of the encryption mode shown in the\ndiagram? (IV ⊕ P1 → Encrypt → C1, and C1 feeds the\nnext ⊕)\n\na) ECB\nb) CBC\nc) CTR\nd) OFB"
         },
         {
-         "en": "5) <b>(b) OFB</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2020</bdi> س<bdi dir=\"ltr\">10</bdi>. هنا الاختيار الـ <bdi dir=\"ltr\">stream</bdi> الوحيد هو <bdi dir=\"ltr\">OFB</bdi>."
+         "en": "Answer: <b>(b) CBC</b>",
+         "ar": "الـ <bdi dir=\"ltr\">IV</bdi> بيدخل <bdi dir=\"ltr\">XOR</bdi> مع <bdi dir=\"ltr\">P1</bdi> قبل الـ <bdi dir=\"ltr\">Encrypt</bdi>، والـ <bdi dir=\"ltr\">C1</bdi> بيتوصل لـ <bdi dir=\"ltr\">XOR</bdi> البلوك اللي بعده: ده <bdi dir=\"ltr\">CBC</bdi>."
         },
         {
-         "en": "6) <b>(d) both b and c</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">1</bdi>. الـ <bdi dir=\"ltr\">CBC</bdi> محتاج <bdi dir=\"ltr\">IV</bdi>، والـ <bdi dir=\"ltr\">CTR</bdi> محتاج <bdi dir=\"ltr\">counter</bdi> ماينفعش يتكرر. والـ <bdi dir=\"ltr\">ECB</bdi> مالوش <bdi dir=\"ltr\">IV</bdi>."
+         "en": "<b>MCQ 4:</b>",
+         "ar": "السؤال ده جه مرتين: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">5 + 2025</bdi> س<bdi dir=\"ltr\">3</bdi>.",
+         "q": "The …… encryption mode converts a block cipher into\na stream cipher.\n\na) ECB\nb) CBC\nc) CTR\nd) All of the above"
         },
         {
-         "en": "7) <b>(c) CTR</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">2</bdi>. في <bdi dir=\"ltr\">CTR</bdi> الـ <bdi dir=\"ltr\">plaintext</bdi> بيتعمله <bdi dir=\"ltr\">XOR</bdi> مع <bdi dir=\"ltr\">output</bdi> الـ <bdi dir=\"ltr\">cipher</bdi>، اللي شغال كـ <bdi dir=\"ltr\">PRNG</bdi> (سلايد <bdi dir=\"ltr\">21</bdi>). أما في <bdi dir=\"ltr\">CBC</bdi> فالـ <bdi dir=\"ltr\">XOR</bdi> بيبقى مع الـ <bdi dir=\"ltr\">ciphertext</bdi> اللي قبله، فده مش <bdi dir=\"ltr\">random bits</bdi>."
+         "en": "Answer: <b>(c) CTR</b>",
+         "ar": "الـ <bdi dir=\"ltr\">stream modes</bdi> هي <bdi dir=\"ltr\">CFB</bdi> و<bdi dir=\"ltr\">OFB</bdi> و<bdi dir=\"ltr\">CTR</bdi>. وفي ورقة <bdi dir=\"ltr\">2025</bdi> الدايرة كانت على <bdi dir=\"ltr\">(d)</bdi> غلط، لأن <bdi dir=\"ltr\">ECB</bdi> و<bdi dir=\"ltr\">CBC block modes</bdi>."
         },
         {
-         "en": "8) <b>(c) CTR</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">3</bdi>. دي مميزات <bdi dir=\"ltr\">CTR</bdi> بالنص (سلايد <bdi dir=\"ltr\">27</bdi>)."
+         "en": "<b>MCQ 5:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2020</bdi> س<bdi dir=\"ltr\">10</bdi>.",
+         "q": "The …… encryption mode converts a block cipher into\na stream cipher.\n\na) CBC\nb) OFB\nc) ECB\nd) all of the above"
         },
         {
-         "en": "9) <b>(b) two, 2^(2N)</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">4</bdi>. سلايد <bdi dir=\"ltr\">8</bdi>: الـ <bdi dir=\"ltr\">3DES</bdi> بمفتاحين، والـ <bdi dir=\"ltr\">MitM</bdi> عليه بياخد <bdi dir=\"ltr\"><code>2^(N+N)</code></bdi>."
+         "en": "Answer: <b>(b) OFB</b>",
+         "ar": "هنا الاختيار الـ <bdi dir=\"ltr\">stream</bdi> الوحيد هو <bdi dir=\"ltr\">OFB</bdi>."
         },
         {
-         "en": "10) <b>(b) double, any symmetric encryption</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">4</bdi>. سلايد <bdi dir=\"ltr\">4</bdi>: الـ <bdi dir=\"ltr\">MitM</bdi> على <bdi dir=\"ltr\">double encryption</bdi> بيحصل مع أي <bdi dir=\"ltr\">symmetric cipher</bdi>، زي <bdi dir=\"ltr\">DES</bdi> أو <bdi dir=\"ltr\">AES</bdi>."
+         "en": "<b>MCQ 6:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">1</bdi>.",
+         "q": "Which encryption mode(s) needs an IV (nonce) that\nmust be unique for each use?\n\na) ECB\nb) CBC\nc) CTR\nd) both b and c"
         },
         {
-         "en": "11) <b>(c) CTR</b>",
-         "ar": "جه مرتين: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">7 + 2020</bdi> س<bdi dir=\"ltr\">9</bdi>. الـ <bdi dir=\"ltr\">CTR</bdi> بيقدر يحسب <bdi dir=\"ltr\"><code>E(k, counter_i)</code></bdi> لأي بلوك على طول. (في <bdi dir=\"ltr\">2020</bdi> الاختيار <bdi dir=\"ltr\">(d)</bdi> كان «<bdi dir=\"ltr\">both b and c</bdi>»، والإجابة برضه <bdi dir=\"ltr\">CTR</bdi> لوحده.)"
+         "en": "Answer: <b>(d) both b and c</b>",
+         "ar": "الـ <bdi dir=\"ltr\">CBC</bdi> محتاج <bdi dir=\"ltr\">IV</bdi>، والـ <bdi dir=\"ltr\">CTR</bdi> محتاج <bdi dir=\"ltr\">counter</bdi> ماينفعش يتكرر. والـ <bdi dir=\"ltr\">ECB</bdi> مالوش <bdi dir=\"ltr\">IV</bdi>."
         },
         {
-         "en": "12) <b>(b) CTR</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">8</bdi>. الـ <bdi dir=\"ltr\">OFB</bdi> تسلسلي، لأن كل <bdi dir=\"ltr\">O</bdi> معتمد على اللي قبله. الـ <bdi dir=\"ltr\">parallel</bdi> ده للـ <bdi dir=\"ltr\">CTR</bdi> بس."
+         "en": "<b>MCQ 7:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">2</bdi>.",
+         "q": "Encryption is done by XORing plaintext blocks with\nrandom bits in the …… mode(s).\n\na) ECB\nb) CBC\nc) CTR\nd) both b and c"
         },
         {
-         "en": "13) <b>(d) OFB</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">10</bdi>. الـ <bdi dir=\"ltr\">output</bdi> بيرجع يدخل الـ <bdi dir=\"ltr\">Encrypt</bdi> اللي بعده <bdi dir=\"ltr\">(feedback)</bdi> وما بيعتمدش على الـ <bdi dir=\"ltr\">P</bdi>: ده <bdi dir=\"ltr\">OFB</bdi>."
+         "en": "Answer: <b>(c) CTR</b>",
+         "ar": "في <bdi dir=\"ltr\">CTR</bdi> الـ <bdi dir=\"ltr\">plaintext</bdi> بيتعمله <bdi dir=\"ltr\">XOR</bdi> مع <bdi dir=\"ltr\">output</bdi> الـ <bdi dir=\"ltr\">cipher</bdi>، اللي شغال كـ <bdi dir=\"ltr\">PRNG</bdi> (سلايد <bdi dir=\"ltr\">21</bdi>). أما في <bdi dir=\"ltr\">CBC</bdi> فالـ <bdi dir=\"ltr\">XOR</bdi> بيبقى مع الـ <bdi dir=\"ltr\">ciphertext</bdi> اللي قبله، فده مش <bdi dir=\"ltr\">random bits</bdi>."
         },
         {
-         "en": "14) <b>(b) OFB</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2020</bdi> س<bdi dir=\"ltr\">11</bdi>. الإجابة العلمية: <bdi dir=\"ltr\">OFB</bdi> و<bdi dir=\"ltr\">CTR</bdi> الاتنين. السؤال فيه عيب: <bdi dir=\"ltr\">(d)</bdi> معناها <bdi dir=\"ltr\">CBC</bdi> و<bdi dir=\"ltr\">OFB</bdi>، و<bdi dir=\"ltr\">CBC</bdi> محتاجة <bdi dir=\"ltr\">Decrypt</bdi>. لو لازم تختار حرف واحد، اكتب <bdi dir=\"ltr\">OFB</bdi> وقول إن <bdi dir=\"ltr\">CTR</bdi> كمان صح."
+         "en": "<b>MCQ 8:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">3</bdi>.",
+         "q": "Which encryption mode can do parallel encryptions\nand is good for bursty high speed links?\n\na) ECB\nb) CBC\nc) CTR\nd) OFB"
         },
         {
-         "en": "15) <b>(b) deterministic, tests</b>",
-         "ar": "جه مرتين: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">6 + 2025</bdi> س<bdi dir=\"ltr\">1</bdi>. سلايد <bdi dir=\"ltr\">3</bdi> بالنص: <bdi dir=\"ltr\">deterministic algorithmic techniques</bdi>، وبيعدّي <bdi dir=\"ltr\">tests</bdi> كتير."
+         "en": "Answer: <b>(c) CTR</b>",
+         "ar": "دي مميزات <bdi dir=\"ltr\">CTR</bdi> بالنص (سلايد <bdi dir=\"ltr\">27</bdi>)."
         },
         {
-         "en": "16) <b>(d) both a and b</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">2</bdi>. سلايد <bdi dir=\"ltr\">6</bdi>: الطريقتين <bdi dir=\"ltr\">CTR</bdi> و<bdi dir=\"ltr\">OFB</bdi>."
+         "en": "<b>MCQ 9:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">4</bdi>.",
+         "q": "A message is encrypted using the triple-DES\narrangement with …… keys each having N bits. To do\nan MitM attack on this message, an attacker needs a\ncomputing effort in the order of …… to break the\nencryption.\n\na) two, 2^N\nb) two, 2^(2N)\nc) three, 2^N\nd) three, 2^(2N)"
         },
         {
-         "en": "17) <b>(a) pseudorandom, deterministic</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">5</bdi>. الـ <bdi dir=\"ltr\">PRNG</bdi> هو اللي <bdi dir=\"ltr\">deterministic</bdi>."
+         "en": "Answer: <b>(b) two, 2^(2N)</b>",
+         "ar": "سلايد <bdi dir=\"ltr\">8</bdi>: الـ <bdi dir=\"ltr\">3DES</bdi> بمفتاحين، والـ <bdi dir=\"ltr\">MitM</bdi> عليه بياخد <bdi dir=\"ltr\"><code>2^(N+N)</code></bdi>."
         },
         {
-         "en": "18) <b>(d) OFB</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">6</bdi>. الـ <bdi dir=\"ltr\">output</bdi> بيرجع يدخل الـ <bdi dir=\"ltr\">Encrypt (feedback)</bdi>، فده <bdi dir=\"ltr\">OFB</bdi>."
+         "en": "<b>MCQ 10:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">4</bdi>.",
+         "q": "The attack on …… DES is possible with almost the\nsame computing effort as breaking a single DES. This\nis a characteristic for ……\n\na) double, DES only\nb) double, any symmetric encryption\nc) triple, DES only\nd) triple, any symmetric encryption"
+        },
+        {
+         "en": "Answer: <b>(b) double, any symmetric encryption</b>",
+         "ar": "سلايد <bdi dir=\"ltr\">4</bdi>: الـ <bdi dir=\"ltr\">MitM</bdi> على <bdi dir=\"ltr\">double encryption</bdi> بيحصل مع أي <bdi dir=\"ltr\">symmetric cipher</bdi>، زي <bdi dir=\"ltr\">DES</bdi> أو <bdi dir=\"ltr\">AES</bdi>."
+        },
+        {
+         "en": "<b>MCQ 11:</b>",
+         "ar": "السؤال ده جه مرتين: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">7 + 2020</bdi> س<bdi dir=\"ltr\">9</bdi>.",
+         "q": "The …… mode allows random access to encrypted data\nblocks.\n\na) ECB\nb) CBC\nc) CTR\nd) OFB"
+        },
+        {
+         "en": "Answer: <b>(c) CTR</b>",
+         "ar": "الـ <bdi dir=\"ltr\">CTR</bdi> بيقدر يحسب <bdi dir=\"ltr\"><code>E(k, counter_i)</code></bdi> لأي بلوك على طول. (في <bdi dir=\"ltr\">2020</bdi> الاختيار <bdi dir=\"ltr\">(d)</bdi> كان «<bdi dir=\"ltr\">both b and c</bdi>»، والإجابة برضه <bdi dir=\"ltr\">CTR</bdi> لوحده.)"
+        },
+        {
+         "en": "<b>MCQ 12:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">8</bdi>.",
+         "q": "The …… encryption mode provides high speed by\nallowing to do parallel processing using high\nperformance parallel computers.\n\na) OFB\nb) CTR\nc) CBC\nd) both (a) and (b)"
+        },
+        {
+         "en": "Answer: <b>(b) CTR</b>",
+         "ar": "الـ <bdi dir=\"ltr\">OFB</bdi> تسلسلي، لأن كل <bdi dir=\"ltr\">O</bdi> معتمد على اللي قبله. الـ <bdi dir=\"ltr\">parallel</bdi> ده للـ <bdi dir=\"ltr\">CTR</bdi> بس."
+        },
+        {
+         "en": "<b>MCQ 13:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">10</bdi>.",
+         "q": "What is the name of the encryption mode shown in the\ndiagram? (Nonce → Encrypt → output feeds the next\nEncrypt, and output ⊕ P gives C)\n\na) ECB\nb) CBC\nc) CTR\nd) OFB"
+        },
+        {
+         "en": "Answer: <b>(d) OFB</b>",
+         "ar": "الـ <bdi dir=\"ltr\">output</bdi> بيرجع يدخل الـ <bdi dir=\"ltr\">Encrypt</bdi> اللي بعده <bdi dir=\"ltr\">(feedback)</bdi> وما بيعتمدش على الـ <bdi dir=\"ltr\">P</bdi>: ده <bdi dir=\"ltr\">OFB</bdi>."
+        },
+        {
+         "en": "<b>MCQ 14:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2020</bdi> س<bdi dir=\"ltr\">11</bdi>.",
+         "q": "Block encryption and decryption in the …… mode,\nrequires only the use of the block encryption\nalgorithm, and the block decryption algorithm is not\nneeded any more.\n\na) CBC\nb) OFB\nc) CTR\nd) both a and b"
+        },
+        {
+         "en": "Answer: <b>(b) OFB</b>",
+         "ar": "الإجابة العلمية: <bdi dir=\"ltr\">OFB</bdi> و<bdi dir=\"ltr\">CTR</bdi> الاتنين. السؤال فيه عيب: <bdi dir=\"ltr\">(d)</bdi> معناها <bdi dir=\"ltr\">CBC</bdi> و<bdi dir=\"ltr\">OFB</bdi>، و<bdi dir=\"ltr\">CBC</bdi> محتاجة <bdi dir=\"ltr\">Decrypt</bdi>. لو لازم تختار حرف واحد، اكتب <bdi dir=\"ltr\">OFB</bdi> وقول إن <bdi dir=\"ltr\">CTR</bdi> كمان صح."
+        },
+        {
+         "en": "<b>MCQ 15:</b>",
+         "ar": "السؤال ده جه مرتين: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">6 + 2025</bdi> س<bdi dir=\"ltr\">1</bdi>.",
+         "q": "Pseudorandom numbers are created by Pseudorandom\nNumber Generators (PRNGs) that use …… algorithmic\ntechniques. They are not truly random, but they must\npass many …… of randomness.\n\na) random, tests\nb) deterministic, tests\nc) random, ways\nd) deterministic, ways"
+        },
+        {
+         "en": "Answer: <b>(b) deterministic, tests</b>",
+         "ar": "سلايد <bdi dir=\"ltr\">3</bdi> بالنص: <bdi dir=\"ltr\">deterministic algorithmic techniques</bdi>، وبيعدّي <bdi dir=\"ltr\">tests</bdi> كتير."
+        },
+        {
+         "en": "<b>MCQ 16:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">2</bdi>.",
+         "q": "For creating session keys from master key in\ncryptographic applications, a block cipher can be\nused to generate random numbers using the …… mode.\n\na) CTR\nb) OFB\nc) CBC\nd) both a and b"
+        },
+        {
+         "en": "Answer: <b>(d) both a and b</b>",
+         "ar": "سلايد <bdi dir=\"ltr\">6</bdi>: الطريقتين <bdi dir=\"ltr\">CTR</bdi> و<bdi dir=\"ltr\">OFB</bdi>."
+        },
+        {
+         "en": "<b>MCQ 17:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">5</bdi>.",
+         "q": "…… number generators often use …… algorithmic\ntechniques to create “random numbers”. They can pass\nmany tests of randomness.\n\na) pseudorandom, deterministic\nb) true, deterministic\nc) pseudorandom, probabilistic\nd) true, probabilistic"
+        },
+        {
+         "en": "Answer: <b>(a) pseudorandom, deterministic</b>",
+         "ar": "الـ <bdi dir=\"ltr\">PRNG</bdi> هو اللي <bdi dir=\"ltr\">deterministic</bdi>."
+        },
+        {
+         "en": "<b>MCQ 18:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">6</bdi>.",
+         "q": "The equation {Xi = EK[Xi-1]} describes a\npseudorandom number generator PRNG that uses the ……\nencryption mode.\n\na) ECB\nb) CBC\nc) CTR\nd) OFB"
+        },
+        {
+         "en": "Answer: <b>(d) OFB</b>",
+         "ar": "الـ <bdi dir=\"ltr\">output</bdi> بيرجع يدخل الـ <bdi dir=\"ltr\">Encrypt (feedback)</bdi>، فده <bdi dir=\"ltr\">OFB</bdi>."
         }
        ],
        "cnt": "4 أسئلة مقالي و18 سؤال اختيار",
@@ -632,11 +722,12 @@ window.SUBJECT={
       {
        "type": "theory",
        "h": "أسئلة النظري والاختيار — الـ RSA",
-       "q": "Q1\n(1) Why was public-key cryptography developed? State\n    its three applications and its requirements.\n(2) Why is public-key encryption not used for long\n    messages?\n(3) On what is the security of RSA based? Why must p\n    and q be large?\n(4) List the attacks on RSA and the defence of each.\n\nQ2\n(1) Compare conventional (symmetric) and public-key\n    encryption: what is needed to work and what is\n    needed for security.\n(2) Describe the real RSA example with 512-bit\n    primes.\n(3) What is the power of the fastest supercomputer?\n(4) What is OAEP used for?\n\nMCQ (5)\n\n1) The security of the RSA algorithm is based on the\n   difficulty to ……\n\n   a) Solve a discrete-log equation for large numbers\n   b) Factorize large numbers\n   c) Prevent the Man-in-the-Middle attack\n   d) All of the above\n\n2) Compared to traditional symmetric key encryption\n   schemes, public-key encryption is very …… because it\n   uses very …… numbers.\n\n   a) slow, small\n   b) fast, large\n   c) fast, small\n   d) slow, large\n\n3) The following keys are needed to send a secure\n   message from Alice to Bob using RSA encryption.\n\n   a) Bob’s public and private keys\n   b) Alice’s public and private keys\n   c) one shared session key\n   d) both (a) and (b)\n\n4) It is difficult for an attacker to break the private\n   key of the RSA encryption algorithm because of the\n   difficulty to ……\n\n   a) factorize a large prime number\n   b) find a discrete logarithm of a large number\n   c) launch a Birthday Attack\n   d) none of the above\n\n5) (12) It is not practical to use public-key\n        cryptography for encrypting very long messages. (13)\n        Public key cryptography evolved to address the\n        problem of …… associated with symmetric encryption.\n        (15) The difficulty of attacking RSA is based on\n        finding the prime factors of a composite number.\n\n   a) 12 true, 13 Key distribution, 15 true\n   b) 12 false, 13 Encryption and decryption, 15 true\n   c) 12 true, 13 Message authentication, 15 false\n   d) all false",
+       "q": "",
        "items": [
         {
          "en": "<b>Q1 · (1) Public key:</b>",
-         "ar": "الـ <bdi dir=\"ltr\">Public-key</bdi> والـ <bdi dir=\"ltr\">RSA</bdi> والهجمات — سؤال متوقع من السلايدز (مجاش مكتوب قبل كده). اخترعوه <bdi dir=\"ltr\">Diffie</bdi> و<bdi dir=\"ltr\">Hellman</bdi> سنة <bdi dir=\"ltr\">1976</bdi>، والـ <bdi dir=\"ltr\">RSA</bdi> سنة <bdi dir=\"ltr\">1977</bdi> في <bdi dir=\"ltr\">MIT</bdi>."
+         "ar": "الـ <bdi dir=\"ltr\">Public-key</bdi> والـ <bdi dir=\"ltr\">RSA</bdi> والهجمات — سؤال متوقع من السلايدز (مجاش مكتوب قبل كده). اخترعوه <bdi dir=\"ltr\">Diffie</bdi> و<bdi dir=\"ltr\">Hellman</bdi> سنة <bdi dir=\"ltr\">1976</bdi>، والـ <bdi dir=\"ltr\">RSA</bdi> سنة <bdi dir=\"ltr\">1977</bdi> في <bdi dir=\"ltr\">MIT</bdi>.",
+         "q": "(1) Why was public-key cryptography developed? State\n    its three applications and its requirements.\n(2) Why is public-key encryption not used for long\n    messages?\n(3) On what is the security of RSA based? Why must p\n    and q be large?\n(4) List the attacks on RSA and the defence of each."
         },
         {
          "en": "It was developed to solve key distribution and digital signatures; it complements, not replaces, private-key cryptography.",
@@ -684,7 +775,8 @@ window.SUBJECT={
         },
         {
          "en": "<b>Q2 · (1) Symmetric vs public-key:</b>",
-         "ar": "الـ <bdi dir=\"ltr\">Symmetric</bdi> مقابل الـ <bdi dir=\"ltr\">Public-key</bdi>، ومثال <bdi dir=\"ltr\">RSA</bdi> الحقيقي — نقطة من السلايدز (مجاتش في امتحان قبل كده). السلايد ده صورة بس، والكلام ده من كتاب <bdi dir=\"ltr\">Stallings</bdi>."
+         "ar": "الـ <bdi dir=\"ltr\">Symmetric</bdi> مقابل الـ <bdi dir=\"ltr\">Public-key</bdi>، ومثال <bdi dir=\"ltr\">RSA</bdi> الحقيقي — نقطة من السلايدز (مجاتش في امتحان قبل كده). السلايد ده صورة بس، والكلام ده من كتاب <bdi dir=\"ltr\">Stallings</bdi>.",
+         "q": "(1) Compare conventional (symmetric) and public-key\n    encryption: what is needed to work and what is\n    needed for security.\n(2) Describe the real RSA example with 512-bit\n    primes.\n(3) What is the power of the fastest supercomputer?\n(4) What is OAEP used for?"
         },
         {
          "en": "Conventional, to work: the same algorithm with the same key for encryption and decryption; sender and receiver share the algorithm and the key.",
@@ -731,28 +823,49 @@ window.SUBJECT={
          "ar": "فكرة بس من غير تفاصيل."
         },
         {
-         "en": "<b>MCQ:</b>",
-         "ar": "أسئلة الاختيار من الامتحانات اللي فاتت، وجنب كل واحد السنين اللي جه فيها."
+         "en": "<b>MCQ 1:</b>",
+         "ar": "أسئلة الاختيار من الامتحانات اللي فاتت. السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">8</bdi>.",
+         "q": "The security of the RSA algorithm is based on the\ndifficulty to ……\n\na) Solve a discrete-log equation for large numbers\nb) Factorize large numbers\nc) Prevent the Man-in-the-Middle attack\nd) All of the above"
         },
         {
-         "en": "1) <b>(b) Factorize large numbers</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">8</bdi>. الـ <bdi dir=\"ltr\">RSA</bdi> أمانه من الـ <bdi dir=\"ltr\">factorization</bdi>. أما الـ <bdi dir=\"ltr\">discrete log</bdi> فده <bdi dir=\"ltr\">DH</bdi> و<bdi dir=\"ltr\">ElGamal</bdi>."
+         "en": "Answer: <b>(b) Factorize large numbers</b>",
+         "ar": "الـ <bdi dir=\"ltr\">RSA</bdi> أمانه من الـ <bdi dir=\"ltr\">factorization</bdi>. أما الـ <bdi dir=\"ltr\">discrete log</bdi> فده <bdi dir=\"ltr\">DH</bdi> و<bdi dir=\"ltr\">ElGamal</bdi>."
         },
         {
-         "en": "2) <b>(d) slow, large</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">4</bdi>. سلايد <bdi dir=\"ltr\">12</bdi>: بيستخدم أرقام كبيرة جدًا، فبيبقى بطيء."
+         "en": "<b>MCQ 2:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">4</bdi>.",
+         "q": "Compared to traditional symmetric key encryption\nschemes, public-key encryption is very …… because it\nuses very …… numbers.\n\na) slow, small\nb) fast, large\nc) fast, small\nd) slow, large"
         },
         {
-         "en": "3) <b>(a) Bob’s public and private keys</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">11</bdi>. هنا <bdi dir=\"ltr\">Alice</bdi> بتشفر بالـ <bdi dir=\"ltr\">PUb</bdi>، و<bdi dir=\"ltr\">Bob</bdi> بيفك بالـ <bdi dir=\"ltr\">PRb</bdi>."
+         "en": "Answer: <b>(d) slow, large</b>",
+         "ar": "سلايد <bdi dir=\"ltr\">12</bdi>: بيستخدم أرقام كبيرة جدًا، فبيبقى بطيء."
         },
         {
-         "en": "4) <b>(a) factorize a large prime number</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">21</bdi>. المقصود <bdi dir=\"ltr\">factorization</bdi>. (الصح علميًا «<bdi dir=\"ltr\">large composite number</bdi>»، لأن العدد الأولي مابيتحللش، بس ده الاختيار المقصود.)"
+         "en": "<b>MCQ 3:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">11</bdi>.",
+         "q": "The following keys are needed to send a secure\nmessage from Alice to Bob using RSA encryption.\n\na) Bob’s public and private keys\nb) Alice’s public and private keys\nc) one shared session key\nd) both (a) and (b)"
         },
         {
-         "en": "5) <b>(a) 12 true, 13 Key distribution, 15 true</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2020</bdi> س<bdi dir=\"ltr\">12 + 13 + 15</bdi>. الـ <bdi dir=\"ltr\">PK</bdi> بطيء، فمش عملي للرسايل الطويلة. واتعمل عشان <bdi dir=\"ltr\">key distribution</bdi> (والـ <bdi dir=\"ltr\">digital signatures</bdi>). والـ <bdi dir=\"ltr\">RSA</bdi> أمانه من الـ <bdi dir=\"ltr\">factorization</bdi>."
+         "en": "Answer: <b>(a) Bob’s public and private keys</b>",
+         "ar": "هنا <bdi dir=\"ltr\">Alice</bdi> بتشفر بالـ <bdi dir=\"ltr\">PUb</bdi>، و<bdi dir=\"ltr\">Bob</bdi> بيفك بالـ <bdi dir=\"ltr\">PRb</bdi>."
+        },
+        {
+         "en": "<b>MCQ 4:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">21</bdi>.",
+         "q": "It is difficult for an attacker to break the private\nkey of the RSA encryption algorithm because of the\ndifficulty to ……\n\na) factorize a large prime number\nb) find a discrete logarithm of a large number\nc) launch a Birthday Attack\nd) none of the above"
+        },
+        {
+         "en": "Answer: <b>(a) factorize a large prime number</b>",
+         "ar": "المقصود <bdi dir=\"ltr\">factorization</bdi>. (الصح علميًا «<bdi dir=\"ltr\">large composite number</bdi>»، لأن العدد الأولي مابيتحللش، بس ده الاختيار المقصود.)"
+        },
+        {
+         "en": "<b>MCQ 5:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2020</bdi> س<bdi dir=\"ltr\">12 + 13 + 15</bdi>.",
+         "q": "(12) It is not practical to use public-key\n     cryptography for encrypting very long messages. (13)\n     Public key cryptography evolved to address the\n     problem of …… associated with symmetric encryption.\n     (15) The difficulty of attacking RSA is based on\n     finding the prime factors of a composite number.\n\na) 12 true, 13 Key distribution, 15 true\nb) 12 false, 13 Encryption and decryption, 15 true\nc) 12 true, 13 Message authentication, 15 false\nd) all false"
+        },
+        {
+         "en": "Answer: <b>(a) 12 true, 13 Key distribution, 15 true</b>",
+         "ar": "الـ <bdi dir=\"ltr\">PK</bdi> بطيء، فمش عملي للرسايل الطويلة. واتعمل عشان <bdi dir=\"ltr\">key distribution</bdi> (والـ <bdi dir=\"ltr\">digital signatures</bdi>). والـ <bdi dir=\"ltr\">RSA</bdi> أمانه من الـ <bdi dir=\"ltr\">factorization</bdi>."
         }
        ],
        "cnt": "2 أسئلة مقالي و5 سؤال اختيار",
@@ -843,11 +956,12 @@ window.SUBJECT={
       {
        "type": "theory",
        "h": "أسئلة النظري والاختيار — الـ DH",
-       "q": "Q1\nThe Diffie-Hellman (DH) algorithm computes a public\nkey Y = α^X (mod q), using two parameters q and α\nand a private key X. Let XA and YA be the private\nand public keys for Alice, and XB and YB be the keys\nfor Bob.\n(a) What is the relation between the two parameters\n    q and α?\n(b) Why would Alice and Bob use the DH algorithm?\n(c) Briefly mention how Alice and Bob would use the\n    DH algorithm to do the purpose mentioned in part\n    (b).\n(d) Briefly describe the MitM attack on the DH\n    algorithm. Use a diagram to show the exchanged\n    messages during the attack.\n(e) Briefly state how to prevent the MitM attack.\n(f) Briefly explain why it is difficult to break the\n    DH algorithm analytically. Mention the equation that\n    the attacker must solve to break the algorithm.\n\nQ2\n(1) Compare ElGamal and ECC with RSA.\n(2) On what is the security of each algorithm based?\n(3) Give the equivalent key sizes of symmetric, ECC\n    and RSA.\n\nQ3\n(1) How can users use Diffie-Hellman keys in a key\n    exchange protocol? What is the weakness?\n(2) State the two attacks possible on\n    Diffie-Hellman.\n\nMCQ (5)\n\n1) The …… algorithms are secure because it is extremely\n   difficult to solve a discrete-log equation for large\n   numbers.\n\n   a) RSA and ECC\n   b) ECC and ElGamal\n   c) ElGamal and DH\n   d) DH and RSA\n\n2) To prevent the MitM attack on Diffie-Hellman\n   algorithm, it is necessary to ……\n\n   a) send public keys by secure email\n   b) keep the private keys secret\n   c) keep the public keys secret\n   d) authenticate the public keys\n\n3) The security of the Diffie-Hellman algorithm is\n   based on the difficulty to ……\n\n   a) Solve a discrete-log equation for large numbers\n   b) Factorize large numbers\n   c) Prevent the Man-in-the-Middle attack\n   d) All of the above\n\n4) The security in the …… algorithm lies in the fact\n   that it is very difficult to calculate discrete\n   logarithms.\n\n   a) Diffie-Hellman\n   b) ElGamal\n   c) RSA\n   d) both a and b\n\n5) Which scheme can be used securely to exchange a\n   secret key between Alice and Bob?\n\n   a) Diffie-Hellman\n   b) RSA\n   c) DES\n   d) both a and b",
+       "q": "",
        "items": [
         {
          "en": "<b>Q1 · (a) Relation:</b>",
-         "ar": "الـ <bdi dir=\"ltr\">DH</bdi> وهجوم <bdi dir=\"ltr\">MitM</bdi> — فاينل <bdi dir=\"ltr\">2025-2026</bdi> س<bdi dir=\"ltr\">3 [8]</bdi> — جه <bdi dir=\"ltr\">4</bdi> مرات: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">3</bdi>، و<bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">3</bdi>، و<bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">6</bdi>، و<bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">6</bdi>. لو اتسأل ليه: عشان كل <bdi dir=\"ltr\">private key</bdi> يبقى ليه <bdi dir=\"ltr\">public key</bdi> مختلف."
+         "ar": "الـ <bdi dir=\"ltr\">DH</bdi> وهجوم <bdi dir=\"ltr\">MitM</bdi> — فاينل <bdi dir=\"ltr\">2025-2026</bdi> س<bdi dir=\"ltr\">3 [8]</bdi> — جه <bdi dir=\"ltr\">4</bdi> مرات: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">3</bdi>، و<bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">3</bdi>، و<bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">6</bdi>، و<bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">6</bdi>. لو اتسأل ليه: عشان كل <bdi dir=\"ltr\">private key</bdi> يبقى ليه <bdi dir=\"ltr\">public key</bdi> مختلف.",
+         "q": "The Diffie-Hellman (DH) algorithm computes a public\nkey Y = α^X (mod q), using two parameters q and α\nand a private key X. Let XA and YA be the private\nand public keys for Alice, and XB and YB be the keys\nfor Bob.\n(a) What is the relation between the two parameters\n    q and α?\n(b) Why would Alice and Bob use the DH algorithm?\n(c) Briefly mention how Alice and Bob would use the\n    DH algorithm to do the purpose mentioned in part\n    (b).\n(d) Briefly describe the MitM attack on the DH\n    algorithm. Use a diagram to show the exchanged\n    messages during the attack.\n(e) Briefly state how to prevent the MitM attack.\n(f) Briefly explain why it is difficult to break the\n    DH algorithm analytically. Mention the equation that\n    the attacker must solve to break the algorithm."
         },
         {
          "en": "q is a large prime number and α is a primitive root of q: the powers α^1 … α^(q−1) mod q give all the values 1 … q−1.",
@@ -911,7 +1025,8 @@ window.SUBJECT={
         },
         {
          "en": "<b>Q2 · (1) ElGamal and ECC:</b>",
-         "ar": "الـ <bdi dir=\"ltr\">ElGamal</bdi> والـ <bdi dir=\"ltr\">ECC</bdi> والمفاتيح المتكافئة — سؤال متوقع من السلايدز (مجاش مكتوب قبل كده). باقي الشابتر، بييجي <bdi dir=\"ltr\">MCQ</bdi>."
+         "ar": "الـ <bdi dir=\"ltr\">ElGamal</bdi> والـ <bdi dir=\"ltr\">ECC</bdi> والمفاتيح المتكافئة — سؤال متوقع من السلايدز (مجاش مكتوب قبل كده). باقي الشابتر، بييجي <bdi dir=\"ltr\">MCQ</bdi>.",
+         "q": "(1) Compare ElGamal and ECC with RSA.\n(2) On what is the security of each algorithm based?\n(3) Give the equivalent key sizes of symmetric, ECC\n    and RSA."
         },
         {
          "en": "ElGamal is related to DH and, like RSA, gives encryption, key sharing and digital signatures.",
@@ -939,7 +1054,8 @@ window.SUBJECT={
         },
         {
          "en": "<b>Q3 · (1) Key exchange protocols:</b>",
-         "ar": "الـ <bdi dir=\"ltr\">Key exchange protocols</bdi> وأمان الـ <bdi dir=\"ltr\">DH</bdi> — نقطة من السلايدز (مجاتش في امتحان قبل كده). سلايد <bdi dir=\"ltr\">9</bdi>."
+         "ar": "الـ <bdi dir=\"ltr\">Key exchange protocols</bdi> وأمان الـ <bdi dir=\"ltr\">DH</bdi> — نقطة من السلايدز (مجاتش في امتحان قبل كده). سلايد <bdi dir=\"ltr\">9</bdi>.",
+         "q": "(1) How can users use Diffie-Hellman keys in a key\n    exchange protocol? What is the weakness?\n(2) State the two attacks possible on\n    Diffie-Hellman."
         },
         {
          "en": "Users could create random private/public DH keys each time they communicate.",
@@ -966,28 +1082,49 @@ window.SUBJECT={
          "ar": "مفيش <bdi dir=\"ltr\">authentication</bdi>."
         },
         {
-         "en": "<b>MCQ:</b>",
-         "ar": "أسئلة الاختيار من الامتحانات اللي فاتت، وجنب كل واحد السنين اللي جه فيها."
+         "en": "<b>MCQ 1:</b>",
+         "ar": "أسئلة الاختيار من الامتحانات اللي فاتت. السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">9</bdi>.",
+         "q": "The …… algorithms are secure because it is extremely\ndifficult to solve a discrete-log equation for large\nnumbers.\n\na) RSA and ECC\nb) ECC and ElGamal\nc) ElGamal and DH\nd) DH and RSA"
         },
         {
-         "en": "1) <b>(c) ElGamal and DH</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">9</bdi>. الاتنين أمانهم من الـ <bdi dir=\"ltr\">discrete log</bdi>. أما <bdi dir=\"ltr\">RSA</bdi> فمن الـ <bdi dir=\"ltr\">factoring</bdi>، و<bdi dir=\"ltr\">ECC</bdi> من الـ <bdi dir=\"ltr\">elliptic curve log</bdi>."
+         "en": "Answer: <b>(c) ElGamal and DH</b>",
+         "ar": "الاتنين أمانهم من الـ <bdi dir=\"ltr\">discrete log</bdi>. أما <bdi dir=\"ltr\">RSA</bdi> فمن الـ <bdi dir=\"ltr\">factoring</bdi>، و<bdi dir=\"ltr\">ECC</bdi> من الـ <bdi dir=\"ltr\">elliptic curve log</bdi>."
         },
         {
-         "en": "2) <b>(d) authenticate the public keys</b>",
-         "ar": "جه <bdi dir=\"ltr\">3</bdi> مرات: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">10 + 2025</bdi> س<bdi dir=\"ltr\">8 + 2022</bdi> س<bdi dir=\"ltr\">20</bdi>. سلايد <bdi dir=\"ltr\">9: Authentication of the keys is needed</bdi>. (ترتيب الحروف بيتغير من سنة لسنة، فدوّر على الجملة.)"
+         "en": "<b>MCQ 2:</b>",
+         "ar": "السؤال ده جه <bdi dir=\"ltr\">3</bdi> مرات: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">10 + 2025</bdi> س<bdi dir=\"ltr\">8 + 2022</bdi> س<bdi dir=\"ltr\">20</bdi>.",
+         "q": "To prevent the MitM attack on Diffie-Hellman\nalgorithm, it is necessary to ……\n\na) send public keys by secure email\nb) keep the private keys secret\nc) keep the public keys secret\nd) authenticate the public keys"
         },
         {
-         "en": "3) <b>(a) Solve a discrete-log equation for large numbers</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">7</bdi>. الـ <bdi dir=\"ltr\">discrete log</bdi>."
+         "en": "Answer: <b>(d) authenticate the public keys</b>",
+         "ar": "سلايد <bdi dir=\"ltr\">9: Authentication of the keys is needed</bdi>. (ترتيب الحروف بيتغير من سنة لسنة، فدوّر على الجملة.)"
         },
         {
-         "en": "4) <b>(d) both a and b</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">14</bdi>. الـ <bdi dir=\"ltr\">DH</bdi> والـ <bdi dir=\"ltr\">ElGamal</bdi> الاتنين."
+         "en": "<b>MCQ 3:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">7</bdi>.",
+         "q": "The security of the Diffie-Hellman algorithm is\nbased on the difficulty to ……\n\na) Solve a discrete-log equation for large numbers\nb) Factorize large numbers\nc) Prevent the Man-in-the-Middle attack\nd) All of the above"
         },
         {
-         "en": "5) <b>(d) both a and b</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">16</bdi>. الـ <bdi dir=\"ltr\">RSA</bdi> بيعمل <bdi dir=\"ltr\">key exchange</bdi> (من التطبيقات التلاتة)، والـ <bdi dir=\"ltr\">DH</bdi> معمول للغرض ده."
+         "en": "Answer: <b>(a) Solve a discrete-log equation for large numbers</b>",
+         "ar": "الـ <bdi dir=\"ltr\">discrete log</bdi>."
+        },
+        {
+         "en": "<b>MCQ 4:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">14</bdi>.",
+         "q": "The security in the …… algorithm lies in the fact\nthat it is very difficult to calculate discrete\nlogarithms.\n\na) Diffie-Hellman\nb) ElGamal\nc) RSA\nd) both a and b"
+        },
+        {
+         "en": "Answer: <b>(d) both a and b</b>",
+         "ar": "الـ <bdi dir=\"ltr\">DH</bdi> والـ <bdi dir=\"ltr\">ElGamal</bdi> الاتنين."
+        },
+        {
+         "en": "<b>MCQ 5:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">16</bdi>.",
+         "q": "Which scheme can be used securely to exchange a\nsecret key between Alice and Bob?\n\na) Diffie-Hellman\nb) RSA\nc) DES\nd) both a and b"
+        },
+        {
+         "en": "Answer: <b>(d) both a and b</b>",
+         "ar": "الـ <bdi dir=\"ltr\">RSA</bdi> بيعمل <bdi dir=\"ltr\">key exchange</bdi> (من التطبيقات التلاتة)، والـ <bdi dir=\"ltr\">DH</bdi> معمول للغرض ده."
         }
        ],
        "cnt": "3 أسئلة مقالي و5 سؤال اختيار",
@@ -1200,11 +1337,12 @@ window.SUBJECT={
       {
        "type": "theory",
        "h": "أسئلة النظري والاختيار — الـ Hash والـ MAC",
-       "q": "Q1\nTo check the data integrity when Alice sends a\nmessage to Bob, Alice computes the hash value of the\ndata and transmits both data and hash together to\nBob.\n(a) Is this scheme safe to assure the integrity of\n    the transmitted data? Why?\n(b) Describe how a man in the middle can attack it.\n(c) How can the scheme be made safe?\n(d) State the requirements of a cryptographic hash\n    function.\n\nQ2\nBriefly describe how the Birthday Attack works to\nget a valid digital signature on a forged message.\n\nQ3\nAlice sends Bob Z = M || C(K, M).\n(a) Draw a simple diagram for the generation and the\n    verification of Z.\n(b) What is the importance of the MAC in this\n    message?\n(c) Mention two methods to implement the function C(\n    ).\n(d) Why use a MAC instead of encryption? Is a MAC a\n    digital signature?\n\nQ4\n(1) State the requirements of a MAC and the effort\n    of a brute-force attack on it.\n(2) Why build a MAC from a hash? Describe HMAC.\n(3) What are DAA, CMAC and CCM?\n(4) Compare SHA-1, SHA-256 and SHA-512.\n\nQ5\n(1) Give other uses of hash functions.\n(2) What are the two approaches to attacking a hash\n    function? What is hash cryptanalysis based on?\n(3) Describe the SHA-512 compression function.\n\nQ6\n(1) List the attacks related to message\n    confidentiality and to message authentication. What\n    are the three types of authenticator?\n(2) Can symmetric encryption provide authentication?\n    Can public-key encryption?\n(3) How are MACs attacked?\n\nMCQ (16)\n\n1) To check the data integrity when Alice sends a\n   message to Bob, Alice computes the hash value of the\n   data and transmits both data and hash together to\n   Bob. This scheme is unsafe because it is prone to ……\n   attack.\n\n   a) analytical\n   b) MitM\n   c) brute force\n   d) Timing\n\n2) A hash function having “m” bits output is prone to\n   the Birthday attack that has a level of effort\n   proportional to …… This is a/an …… attack.\n\n   a) 2^(m/2), brute force\n   b) 2^(m/2), analytic\n   c) 2^m, brute force\n   d) 2^m, analytic\n\n3) The …… property of the hash function means that it\n   is computationally infeasible to find y != x, with\n   H(y) = H(x).\n\n   a) Weak collision resistant\n   b) One-way\n   c) Strong collision resistant\n   d) Pseudorandomness\n\n4) The Birthday attack is a/an …… attack on the ……\n   function.\n\n   a) brute force, hash\n   b) analytic, MAC\n   c) brute force, MAC\n   d) analytic, hash\n\n5) The …… property of the hash function means that it\n   is computationally infeasible to find any pair “x”\n   and “y” such that H(x) = H(y).\n\n   a) Weak collision resistant\n   b) One-way\n   c) Strong collision resistant\n   d) Pseudorandomness\n\n6) The Birthday attack on a hash function is done by\n   trying to find ……\n\n   a) Any pair of messages “x” and “y” such that H(x) =\n   H(y)\n   b) A message “x” mapping to specific hash value “h”\n   c) A hash function with a very large size of the\n   hash value\n   d) Two different messages “x” and “y” with H(y) =\n   H(x)\n\n7) For any given hash value h, it is computationally\n   infeasible to find a message y such that H(y) = h.\n   Which requirement matches?\n\n   a) One-way property\n   b) Weak collision resistant\n   c) Strong collision resistant\n   d) Pseudo-randomness\n\n8) An attacker tries to find two messages x & y with\n   same hash i.e., H(x) = H(y). This attack is called\n   …… and the value …… determines the strength of the\n   hash code against this attack.\n\n   a) Birthday Attack, 2^(m/2)\n   b) Birthday Attack, 2^m\n   c) Cryptanalytic Attack, 2^(m/2)\n   d) Cryptanalytic Attack, 2^m\n\n9) To combine a valid digital signature with a\n   fabricated message, an attacker has to …… in order\n   to pass the signature verification at the receiver\n   side.\n\n   a) factorize a large prime number\n   b) find a discrete logarithm of a large number\n   c) launch a Birthday Attack\n   d) none of the above\n\n10) For a hash function having an m-bit hash value, the\n   Birthday Attack is expected to find two data blocks\n   with the same hash value within …… attempts.\n\n   a) 2^m\n   b) 2^(m/2)\n   c) 2^(m-1)\n   d) 2^(m+1)\n\n11) The MAC function can be implemented using the HMAC\n   algorithm which uses a hash function …… time(s)\n\n   a) one\n   b) two\n   c) three\n   d) many\n\n12) The MAC function can be implemented using the CMAC\n   algorithm which uses encryption operation(s) ……\n   time(s)\n\n   a) one\n   b) two\n   c) three\n   d) many\n\n13) Using both encryption and MAC provides secrecy and\n   authentication for transmitting messages. It is\n   better to do the encryption …… doing MAC; and to use\n   …… key(s) for encryption and MAC.\n\n   a) after, separate\n   b) before, separate\n   c) after, the same\n   d) before, the same\n\n14) Given a message M, and a private key PR used for\n   asymmetric encryption. What does E(PR, H(M))\n   represent?\n\n   a) message integrity\n   b) digital signature\n   c) message confidentiality\n   d) message authentication code (MAC)\n\n15) What are the cryptographic services offered by E(K,\n   [M || E(PR, H(M))])?\n\n   a) message integrity\n   b) message authentication\n   c) message confidentiality\n   d) both (b) and (c)\n\n16) …… condenses a variable-length message M using a\n   secret key K to a fixed-sized authenticator.\n\n   a) SHA-1\n   b) HMAC\n   c) PRNG\n   d) AES",
+       "q": "",
        "items": [
         {
          "en": "<b>Q1 · (a) Not safe:</b>",
-         "ar": "الـ <bdi dir=\"ltr\">Hash</bdi> لوحده مايضمنش الـ <bdi dir=\"ltr\">integrity</bdi> — فاينل <bdi dir=\"ltr\">2024-2025</bdi> س<bdi dir=\"ltr\">5 [4]</bdi> — جه مرتين: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">5</bdi> (مكتوب)، وفاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">11 (MCQ)</bdi>. الكلمة المهمة: <bdi dir=\"ltr\">no secret key</bdi>."
+         "ar": "الـ <bdi dir=\"ltr\">Hash</bdi> لوحده مايضمنش الـ <bdi dir=\"ltr\">integrity</bdi> — فاينل <bdi dir=\"ltr\">2024-2025</bdi> س<bdi dir=\"ltr\">5 [4]</bdi> — جه مرتين: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">5</bdi> (مكتوب)، وفاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">11 (MCQ)</bdi>. الكلمة المهمة: <bdi dir=\"ltr\">no secret key</bdi>.",
+         "q": "To check the data integrity when Alice sends a\nmessage to Bob, Alice computes the hash value of the\ndata and transmits both data and hash together to\nBob.\n(a) Is this scheme safe to assure the integrity of\n    the transmitted data? Why?\n(b) Describe how a man in the middle can attack it.\n(c) How can the scheme be made safe?\n(d) State the requirements of a cryptographic hash\n    function."
         },
         {
          "en": "No. The hash function is public and uses no secret key, so anyone can compute the hash of any message; it detects accidental errors only.",
@@ -1252,7 +1390,8 @@ window.SUBJECT={
         },
         {
          "en": "<b>Q2:</b>",
-         "ar": "الـ <bdi dir=\"ltr\">Birthday attack</bdi> على التوقيع — فاينل <bdi dir=\"ltr\">2025-2026</bdi> س<bdi dir=\"ltr\">5 [4]</bdi> — جه <bdi dir=\"ltr\">3</bdi> مرات: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">5</bdi>، و<bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">24 (MCQ)</bdi>، و<bdi dir=\"ltr\">2020</bdi> س<bdi dir=\"ltr\">16 (MCQ)</bdi>."
+         "ar": "الـ <bdi dir=\"ltr\">Birthday attack</bdi> على التوقيع — فاينل <bdi dir=\"ltr\">2025-2026</bdi> س<bdi dir=\"ltr\">5 [4]</bdi> — جه <bdi dir=\"ltr\">3</bdi> مرات: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">5</bdi>، و<bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">24 (MCQ)</bdi>، و<bdi dir=\"ltr\">2020</bdi> س<bdi dir=\"ltr\">16 (MCQ)</bdi>.",
+         "q": "Briefly describe how the Birthday Attack works to\nget a valid digital signature on a forged message."
         },
         {
          "en": "The user is prepared to sign a valid message x (the signature is computed on its hash).",
@@ -1280,7 +1419,8 @@ window.SUBJECT={
         },
         {
          "en": "<b>Q3 · (a) Diagram:</b>",
-         "ar": "الـ <bdi dir=\"ltr\">MAC</bdi>: الرسمة والأهمية والطرق — فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">4 [6]</bdi> — جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">4</bdi>. نفس المفتاح <bdi dir=\"ltr\">K</bdi> عند الطرفين."
+         "ar": "الـ <bdi dir=\"ltr\">MAC</bdi>: الرسمة والأهمية والطرق — فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">4 [6]</bdi> — جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">4</bdi>. نفس المفتاح <bdi dir=\"ltr\">K</bdi> عند الطرفين.",
+         "q": "Alice sends Bob Z = M || C(K, M).\n(a) Draw a simple diagram for the generation and the\n    verification of Z.\n(b) What is the importance of the MAC in this\n    message?\n(c) Mention two methods to implement the function C(\n    ).\n(d) Why use a MAC instead of encryption? Is a MAC a\n    digital signature?"
         },
         {
          "en": "Sender: M → C(K) → MAC; send M || MAC.",
@@ -1316,7 +1456,8 @@ window.SUBJECT={
         },
         {
          "en": "<b>Q4 · (1) MAC requirements:</b>",
-         "ar": "الـ <bdi dir=\"ltr\">HMAC</bdi> والـ <bdi dir=\"ltr\">CMAC</bdi> ومتطلبات الـ <bdi dir=\"ltr\">MAC</bdi> والـ <bdi dir=\"ltr\">SHA</bdi> — سؤال متوقع من السلايدز (مجاش مكتوب قبل كده). الـ <bdi dir=\"ltr\">MAC many-to-one</bdi>."
+         "ar": "الـ <bdi dir=\"ltr\">HMAC</bdi> والـ <bdi dir=\"ltr\">CMAC</bdi> ومتطلبات الـ <bdi dir=\"ltr\">MAC</bdi> والـ <bdi dir=\"ltr\">SHA</bdi> — سؤال متوقع من السلايدز (مجاش مكتوب قبل كده). الـ <bdi dir=\"ltr\">MAC many-to-one</bdi>.",
+         "q": "(1) State the requirements of a MAC and the effort\n    of a brute-force attack on it.\n(2) Why build a MAC from a hash? Describe HMAC.\n(3) What are DAA, CMAC and CCM?\n(4) Compare SHA-1, SHA-256 and SHA-512."
         },
         {
          "en": "It must be infeasible to find another message with the same MAC; MACs are uniformly distributed over 0 … 2^m − 1; the MAC depends equally on all message bits.",
@@ -1364,7 +1505,8 @@ window.SUBJECT={
         },
         {
          "en": "<b>Q5 · (1) Other uses:</b>",
-         "ar": "استخدامات الـ <bdi dir=\"ltr\">Hash</bdi> التانية وأمانه والـ <bdi dir=\"ltr\">SHA-512</bdi> — نقطة من السلايدز (مجاتش في امتحان قبل كده). سلايدات <bdi dir=\"ltr\">7</bdi> و<bdi dir=\"ltr\">12</bdi>."
+         "ar": "استخدامات الـ <bdi dir=\"ltr\">Hash</bdi> التانية وأمانه والـ <bdi dir=\"ltr\">SHA-512</bdi> — نقطة من السلايدز (مجاتش في امتحان قبل كده). سلايدات <bdi dir=\"ltr\">7</bdi> و<bdi dir=\"ltr\">12</bdi>.",
+         "q": "(1) Give other uses of hash functions.\n(2) What are the two approaches to attacking a hash\n    function? What is hash cryptanalysis based on?\n(3) Describe the SHA-512 compression function."
         },
         {
          "en": "One-way password file: the OS stores the hash of the password, not the password itself.",
@@ -1400,7 +1542,8 @@ window.SUBJECT={
         },
         {
          "en": "<b>Q6 · (1) Requirements:</b>",
-         "ar": "متطلبات أمان الرسالة والتشفير كـ <bdi dir=\"ltr\">authentication</bdi> — نقطة من السلايدز (مجاتش في امتحان قبل كده). سلايد <bdi dir=\"ltr\">4</bdi>."
+         "ar": "متطلبات أمان الرسالة والتشفير كـ <bdi dir=\"ltr\">authentication</bdi> — نقطة من السلايدز (مجاتش في امتحان قبل كده). سلايد <bdi dir=\"ltr\">4</bdi>.",
+         "q": "(1) List the attacks related to message\n    confidentiality and to message authentication. What\n    are the three types of authenticator?\n(2) Can symmetric encryption provide authentication?\n    Can public-key encryption?\n(3) How are MACs attacked?"
         },
         {
          "en": "Confidentiality attacks: disclosure (reading the contents) and traffic analysis.",
@@ -1435,72 +1578,148 @@ window.SUBJECT={
          "ar": "الـ <bdi dir=\"ltr\">MAC</bdi> لازم <bdi dir=\"ltr\">128 bit</bdi> على الأقل، و<bdi dir=\"ltr\">160</bdi> أحسن."
         },
         {
-         "en": "<b>MCQ:</b>",
-         "ar": "أسئلة الاختيار من الامتحانات اللي فاتت، وجنب كل واحد السنين اللي جه فيها."
+         "en": "<b>MCQ 1:</b>",
+         "ar": "أسئلة الاختيار من الامتحانات اللي فاتت. السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">11</bdi>.",
+         "q": "To check the data integrity when Alice sends a\nmessage to Bob, Alice computes the hash value of the\ndata and transmits both data and hash together to\nBob. This scheme is unsafe because it is prone to ……\nattack.\n\na) analytical\nb) MitM\nc) brute force\nd) Timing"
         },
         {
-         "en": "1) <b>(b) MitM</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">11</bdi>. أي حد في النص يقدر يغيّر الـ <bdi dir=\"ltr\">data</bdi> ويحسب <bdi dir=\"ltr\">hash</bdi> جديد."
+         "en": "Answer: <b>(b) MitM</b>",
+         "ar": "أي حد في النص يقدر يغيّر الـ <bdi dir=\"ltr\">data</bdi> ويحسب <bdi dir=\"ltr\">hash</bdi> جديد."
         },
         {
-         "en": "2) <b>(a) 2^(m/2), brute force</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">12</bdi>. الـ <bdi dir=\"ltr\">birthday</bdi> مجهوده <bdi dir=\"ltr\"><code>2^(m/2)</code></bdi>، وهو <bdi dir=\"ltr\">brute force</bdi>."
+         "en": "<b>MCQ 2:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">12</bdi>.",
+         "q": "A hash function having “m” bits output is prone to\nthe Birthday attack that has a level of effort\nproportional to …… This is a/an …… attack.\n\na) 2^(m/2), brute force\nb) 2^(m/2), analytic\nc) 2^m, brute force\nd) 2^m, analytic"
         },
         {
-         "en": "3) <b>(a) Weak collision resistant</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">13</bdi>. الـ <bdi dir=\"ltr\">x</bdi> معطاة، ومطلوب <bdi dir=\"ltr\">y</bdi> تانية: ده <bdi dir=\"ltr\">second preimage</bdi>، يعني <bdi dir=\"ltr\">weak collision</bdi>."
+         "en": "Answer: <b>(a) 2^(m/2), brute force</b>",
+         "ar": "الـ <bdi dir=\"ltr\">birthday</bdi> مجهوده <bdi dir=\"ltr\"><code>2^(m/2)</code></bdi>، وهو <bdi dir=\"ltr\">brute force</bdi>."
         },
         {
-         "en": "4) <b>(a) brute force, hash</b>",
-         "ar": "جه مرتين: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">9 + 2022</bdi> س<bdi dir=\"ltr\">22</bdi>. هو <bdi dir=\"ltr\">brute force</bdi> على الـ <bdi dir=\"ltr\">hash</bdi>."
+         "en": "<b>MCQ 3:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">13</bdi>.",
+         "q": "The …… property of the hash function means that it\nis computationally infeasible to find y != x, with\nH(y) = H(x).\n\na) Weak collision resistant\nb) One-way\nc) Strong collision resistant\nd) Pseudorandomness"
         },
         {
-         "en": "5) <b>(c) Strong collision resistant</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">10</bdi>. كلمة «<bdi dir=\"ltr\">any pair</bdi>» معناها <bdi dir=\"ltr\">strong collision</bdi>. والدايرة على <bdi dir=\"ltr\">One-way</bdi> في ورقة <bdi dir=\"ltr\">2025</bdi> غلط."
+         "en": "Answer: <b>(a) Weak collision resistant</b>",
+         "ar": "الـ <bdi dir=\"ltr\">x</bdi> معطاة، ومطلوب <bdi dir=\"ltr\">y</bdi> تانية: ده <bdi dir=\"ltr\">second preimage</bdi>، يعني <bdi dir=\"ltr\">weak collision</bdi>."
         },
         {
-         "en": "6) <b>(d) Two different messages “x” and “y” with H(y) = H(x)</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">11</bdi>. الهدف رسالتين <b>مختلفتين</b> ليهم نفس الـ <bdi dir=\"ltr\">hash</bdi> (سلايد <bdi dir=\"ltr\">9</bdi>). الدايرة كانت على <bdi dir=\"ltr\">(a)</bdi>، وهي قريبة، بس <bdi dir=\"ltr\">(d)</bdi> أدق لأن <bdi dir=\"ltr\">x</bdi> و <bdi dir=\"ltr\">y</bdi> لازم يبقوا مختلفين."
+         "en": "<b>MCQ 4:</b>",
+         "ar": "السؤال ده جه مرتين: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">9 + 2022</bdi> س<bdi dir=\"ltr\">22</bdi>.",
+         "q": "The Birthday attack is a/an …… attack on the ……\nfunction.\n\na) brute force, hash\nb) analytic, MAC\nc) brute force, MAC\nd) analytic, hash"
         },
         {
-         "en": "7) <b>(a) One-way property</b>",
-         "ar": "جه مرتين: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">15 + 2020</bdi> س<bdi dir=\"ltr\">14</bdi>. معطى <bdi dir=\"ltr\">h</bdi> بس: ده <bdi dir=\"ltr\">one-way (preimage)</bdi>. وفي <bdi dir=\"ltr\">2020</bdi> كانت <bdi dir=\"ltr\">true/false</bdi>، وإجابتها <bdi dir=\"ltr\">true</bdi>."
+         "en": "Answer: <b>(a) brute force, hash</b>",
+         "ar": "هو <bdi dir=\"ltr\">brute force</bdi> على الـ <bdi dir=\"ltr\">hash</bdi>."
         },
         {
-         "en": "8) <b>(a) Birthday Attack, 2^(m/2)</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">18</bdi>. سلايد <bdi dir=\"ltr\">9</bdi>."
+         "en": "<b>MCQ 5:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">10</bdi>.",
+         "q": "The …… property of the hash function means that it\nis computationally infeasible to find any pair “x”\nand “y” such that H(x) = H(y).\n\na) Weak collision resistant\nb) One-way\nc) Strong collision resistant\nd) Pseudorandomness"
         },
         {
-         "en": "9) <b>(c) launch a Birthday Attack</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">24</bdi>. ده بالظبط سيناريو سلايد <bdi dir=\"ltr\">10</bdi>."
+         "en": "Answer: <b>(c) Strong collision resistant</b>",
+         "ar": "كلمة «<bdi dir=\"ltr\">any pair</bdi>» معناها <bdi dir=\"ltr\">strong collision</bdi>. والدايرة على <bdi dir=\"ltr\">One-way</bdi> في ورقة <bdi dir=\"ltr\">2025</bdi> غلط."
         },
         {
-         "en": "10) <b>(b) 2^(m/2)</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2020</bdi> س<bdi dir=\"ltr\">16</bdi>. الإجابة <bdi dir=\"ltr\"><code>2^(m/2)</code></bdi>."
+         "en": "<b>MCQ 6:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">11</bdi>.",
+         "q": "The Birthday attack on a hash function is done by\ntrying to find ……\n\na) Any pair of messages “x” and “y” such that H(x) =\nH(y)\nb) A message “x” mapping to specific hash value “h”\nc) A hash function with a very large size of the\nhash value\nd) Two different messages “x” and “y” with H(y) =\nH(x)"
         },
         {
-         "en": "11) <b>(b) two</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">14</bdi>. الـ <bdi dir=\"ltr\">HMAC</bdi> فيه <bdi dir=\"ltr\">Hash</bdi> جوه <bdi dir=\"ltr\">Hash</bdi>، يعني الـ <bdi dir=\"ltr\">hash</bdi> بيتطبق مرتين."
+         "en": "Answer: <b>(d) Two different messages “x” and “y” with H(y) = H(x)</b>",
+         "ar": "الهدف رسالتين <b>مختلفتين</b> ليهم نفس الـ <bdi dir=\"ltr\">hash</bdi> (سلايد <bdi dir=\"ltr\">9</bdi>). الدايرة كانت على <bdi dir=\"ltr\">(a)</bdi>، وهي قريبة، بس <bdi dir=\"ltr\">(d)</bdi> أدق لأن <bdi dir=\"ltr\">x</bdi> و <bdi dir=\"ltr\">y</bdi> لازم يبقوا مختلفين."
         },
         {
-         "en": "12) <b>(d) many</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">15</bdi>. الـ <bdi dir=\"ltr\">CMAC</bdi> مبني على <bdi dir=\"ltr\">CBC</bdi>، فبيشفر كل <bdi dir=\"ltr\">block</bdi> في الرسالة، يعني <bdi dir=\"ltr\">many</bdi>."
+         "en": "<b>MCQ 7:</b>",
+         "ar": "السؤال ده جه مرتين: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">15 + 2020</bdi> س<bdi dir=\"ltr\">14</bdi>.",
+         "q": "For any given hash value h, it is computationally\ninfeasible to find a message y such that H(y) = h.\nWhich requirement matches?\n\na) One-way property\nb) Weak collision resistant\nc) Strong collision resistant\nd) Pseudo-randomness"
         },
         {
-         "en": "13) <b>(a) after, separate</b>",
-         "ar": "جه مرتين: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">16 + 2025</bdi> س<bdi dir=\"ltr\">12</bdi>. سلايد <bdi dir=\"ltr\">8: MAC is generally regarded as better done</bdi> <b><bdi dir=\"ltr\">before</bdi></b> <bdi dir=\"ltr\">encryption</bdi>. يعني الـ <bdi dir=\"ltr\">encryption</bdi> <b>بعد</b> الـ <bdi dir=\"ltr\">MAC</bdi>، وبمفاتيح منفصلة. الدايرة في ورقة <bdi dir=\"ltr\">2025</bdi> على <bdi dir=\"ltr\">(b)</bdi> غلط حسب السلايد."
+         "en": "Answer: <b>(a) One-way property</b>",
+         "ar": "معطى <bdi dir=\"ltr\">h</bdi> بس: ده <bdi dir=\"ltr\">one-way (preimage)</bdi>. وفي <bdi dir=\"ltr\">2020</bdi> كانت <bdi dir=\"ltr\">true/false</bdi>، وإجابتها <bdi dir=\"ltr\">true</bdi>."
         },
         {
-         "en": "14) <b>(b) digital signature</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">17</bdi>. تشفير الـ <bdi dir=\"ltr\">hash</bdi> بالـ <bdi dir=\"ltr\">private key</bdi> هو التوقيع."
+         "en": "<b>MCQ 8:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">18</bdi>.",
+         "q": "An attacker tries to find two messages x & y with\nsame hash i.e., H(x) = H(y). This attack is called\n…… and the value …… determines the strength of the\nhash code against this attack.\n\na) Birthday Attack, 2^(m/2)\nb) Birthday Attack, 2^m\nc) Cryptanalytic Attack, 2^(m/2)\nd) Cryptanalytic Attack, 2^m"
         },
         {
-         "en": "15) <b>(d) both (b) and (c)</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">19</bdi>. التوقيع بيدي <bdi dir=\"ltr\">authentication</bdi>، والتشفير بـ <bdi dir=\"ltr\">K</bdi> بيدي <bdi dir=\"ltr\">confidentiality</bdi>."
+         "en": "Answer: <b>(a) Birthday Attack, 2^(m/2)</b>",
+         "ar": "سلايد <bdi dir=\"ltr\">9</bdi>."
         },
         {
-         "en": "16) <b>(b) HMAC</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">23</bdi>. ده تعريف الـ <bdi dir=\"ltr\">MAC</bdi> (سلايد <bdi dir=\"ltr\">11</bdi>)، والـ <bdi dir=\"ltr\">HMAC</bdi> هو الـ <bdi dir=\"ltr\">MAC</bdi> الوحيد في الاختيارات."
+         "en": "<b>MCQ 9:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">24</bdi>.",
+         "q": "To combine a valid digital signature with a\nfabricated message, an attacker has to …… in order\nto pass the signature verification at the receiver\nside.\n\na) factorize a large prime number\nb) find a discrete logarithm of a large number\nc) launch a Birthday Attack\nd) none of the above"
+        },
+        {
+         "en": "Answer: <b>(c) launch a Birthday Attack</b>",
+         "ar": "ده بالظبط سيناريو سلايد <bdi dir=\"ltr\">10</bdi>."
+        },
+        {
+         "en": "<b>MCQ 10:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2020</bdi> س<bdi dir=\"ltr\">16</bdi>.",
+         "q": "For a hash function having an m-bit hash value, the\nBirthday Attack is expected to find two data blocks\nwith the same hash value within …… attempts.\n\na) 2^m\nb) 2^(m/2)\nc) 2^(m-1)\nd) 2^(m+1)"
+        },
+        {
+         "en": "Answer: <b>(b) 2^(m/2)</b>",
+         "ar": "الإجابة <bdi dir=\"ltr\"><code>2^(m/2)</code></bdi>."
+        },
+        {
+         "en": "<b>MCQ 11:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">14</bdi>.",
+         "q": "The MAC function can be implemented using the HMAC\nalgorithm which uses a hash function …… time(s)\n\na) one\nb) two\nc) three\nd) many"
+        },
+        {
+         "en": "Answer: <b>(b) two</b>",
+         "ar": "الـ <bdi dir=\"ltr\">HMAC</bdi> فيه <bdi dir=\"ltr\">Hash</bdi> جوه <bdi dir=\"ltr\">Hash</bdi>، يعني الـ <bdi dir=\"ltr\">hash</bdi> بيتطبق مرتين."
+        },
+        {
+         "en": "<b>MCQ 12:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">15</bdi>.",
+         "q": "The MAC function can be implemented using the CMAC\nalgorithm which uses encryption operation(s) ……\ntime(s)\n\na) one\nb) two\nc) three\nd) many"
+        },
+        {
+         "en": "Answer: <b>(d) many</b>",
+         "ar": "الـ <bdi dir=\"ltr\">CMAC</bdi> مبني على <bdi dir=\"ltr\">CBC</bdi>، فبيشفر كل <bdi dir=\"ltr\">block</bdi> في الرسالة، يعني <bdi dir=\"ltr\">many</bdi>."
+        },
+        {
+         "en": "<b>MCQ 13:</b>",
+         "ar": "السؤال ده جه مرتين: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">16 + 2025</bdi> س<bdi dir=\"ltr\">12</bdi>.",
+         "q": "Using both encryption and MAC provides secrecy and\nauthentication for transmitting messages. It is\nbetter to do the encryption …… doing MAC; and to use\n…… key(s) for encryption and MAC.\n\na) after, separate\nb) before, separate\nc) after, the same\nd) before, the same"
+        },
+        {
+         "en": "Answer: <b>(a) after, separate</b>",
+         "ar": "سلايد <bdi dir=\"ltr\">8: MAC is generally regarded as better done</bdi> <b><bdi dir=\"ltr\">before</bdi></b> <bdi dir=\"ltr\">encryption</bdi>. يعني الـ <bdi dir=\"ltr\">encryption</bdi> <b>بعد</b> الـ <bdi dir=\"ltr\">MAC</bdi>، وبمفاتيح منفصلة. الدايرة في ورقة <bdi dir=\"ltr\">2025</bdi> على <bdi dir=\"ltr\">(b)</bdi> غلط حسب السلايد."
+        },
+        {
+         "en": "<b>MCQ 14:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">17</bdi>.",
+         "q": "Given a message M, and a private key PR used for\nasymmetric encryption. What does E(PR, H(M))\nrepresent?\n\na) message integrity\nb) digital signature\nc) message confidentiality\nd) message authentication code (MAC)"
+        },
+        {
+         "en": "Answer: <b>(b) digital signature</b>",
+         "ar": "تشفير الـ <bdi dir=\"ltr\">hash</bdi> بالـ <bdi dir=\"ltr\">private key</bdi> هو التوقيع."
+        },
+        {
+         "en": "<b>MCQ 15:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">19</bdi>.",
+         "q": "What are the cryptographic services offered by E(K,\n[M || E(PR, H(M))])?\n\na) message integrity\nb) message authentication\nc) message confidentiality\nd) both (b) and (c)"
+        },
+        {
+         "en": "Answer: <b>(d) both (b) and (c)</b>",
+         "ar": "التوقيع بيدي <bdi dir=\"ltr\">authentication</bdi>، والتشفير بـ <bdi dir=\"ltr\">K</bdi> بيدي <bdi dir=\"ltr\">confidentiality</bdi>."
+        },
+        {
+         "en": "<b>MCQ 16:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">23</bdi>.",
+         "q": "…… condenses a variable-length message M using a\nsecret key K to a fixed-sized authenticator.\n\na) SHA-1\nb) HMAC\nc) PRNG\nd) AES"
+        },
+        {
+         "en": "Answer: <b>(b) HMAC</b>",
+         "ar": "ده تعريف الـ <bdi dir=\"ltr\">MAC</bdi> (سلايد <bdi dir=\"ltr\">11</bdi>)، والـ <bdi dir=\"ltr\">HMAC</bdi> هو الـ <bdi dir=\"ltr\">MAC</bdi> الوحيد في الاختيارات."
         }
        ],
        "cnt": "6 أسئلة مقالي و16 سؤال اختيار",
@@ -1695,11 +1914,12 @@ window.SUBJECT={
       {
        "type": "theory",
        "h": "أسئلة النظري والاختيار — التوقيع والمفاتيح",
-       "q": "Q1\n(1) Why is a digital signature needed beyond message\n    authentication? State its properties and\n    requirements.\n(2) What is a direct digital signature? In what\n    order are signing and encryption done?\n(3) Describe DSS and DSA.\n\nQ2\nIn a simple scheme for key sharing, Alice sends to\nBob her public key PUa and identity IDa. Next, Bob\ngenerates a random session key Ks and sends it to\nAlice encrypted by PUa.\n(a) How would Alice extract the session key?\n(b) What is the problem with this simple scheme?\n(c) What is the name of the attack on the given\n    scheme? Describe it.\n(d) Public announcement (e.g. posting to news groups\n    or email list) is another simple way to distribute\n    public keys. Is this method secure? Why, or why not?\n(e) How does a public-key certificate solve the\n    problem?\n\nQ3\n(1) A and B know each other's public keys. Write the\n    four steps that distribute a secret key with\n    confidentiality and authentication.\n(2) What is the importance of N1 and N2?\n(3) List the four ways to distribute public keys\n    with the weakness of each.\n(4) Describe X.509 certificates: fields, versions\n    and revocation.\n\nQ4\n(1) Draw the digital signature model.\n(2) Compare the RSA approach and the DSS approach to\n    digital signatures.\n(3) How is an X.509 certificate created and\n    verified? How can a user obtain one?\n(4) What are X.509 v3 extensions?\n(5) What is a PKI? Name its elements.\n\nMCQ (7)\n\n1) Key distribution through a public-key authority is\n   …… but it …… real-time access to a directory when\n   keys are needed.\n\n   a) safe, does not require\n   b) safe, requires\n   c) vulnerable, requires\n   d) vulnerable, does not require\n\n2) Key distribution through public-key certificates is\n   …… It …… real-time access to a directory when keys\n   are needed.\n\n   a) safe, does not require\n   b) safe, requires\n   c) vulnerable, requires\n   d) vulnerable, does not require\n\n3) To verify Bob’s certificate, Alice must know the ……\n   key of Bob’s CA. It is impossible to know keys for\n   all CAs in the world; therefore, CAs make …… for\n   each other.\n\n   a) private, cross certification\n   b) private, revocation\n   c) public, cross certification\n   d) public, revocation\n\n4) Using public key certificates prevents the …… attack\n   when sending …… keys.\n\n   a) brute force, public\n   b) MitM, public\n   c) brute force, master\n   d) MitM, master\n\n5) All contents of a public key certificate are signed\n   by the …… key of a certificate authority. It can be\n   verified by anyone who knows the …… key of the\n   authority.\n\n   a) public, public\n   b) private, public\n   c) private, public\n   d) private, private\n\n6) …… schemes require both parties to share a common\n   secret key. Often secure system failures are due to\n   a ……\n\n   a) symmetric, weak encryption algorithm\n   b) public-key, weak encryption algorithm\n   c) public-key, break in the key distribution scheme\n   d) symmetric, break in the key distribution scheme\n\n7) To include more data in the public-key certificate,\n   version 2 added ……, and version 3 added ……\n\n   a) more fields, more fields\n   b) extensions, more fields\n   c) more fields, extensions\n   d) extensions, extensions",
+       "q": "",
        "items": [
         {
          "en": "<b>Q1 · (1) Need and requirements:</b>",
-         "ar": "متطلبات التوقيع والـ <bdi dir=\"ltr\">DSS</bdi> — سؤال متوقع من السلايدز (مجاش مكتوب قبل كده). الـ <bdi dir=\"ltr\">MAC</bdi> مابيحلّش عدم الثقة بين الطرفين."
+         "ar": "متطلبات التوقيع والـ <bdi dir=\"ltr\">DSS</bdi> — سؤال متوقع من السلايدز (مجاش مكتوب قبل كده). الـ <bdi dir=\"ltr\">MAC</bdi> مابيحلّش عدم الثقة بين الطرفين.",
+         "q": "(1) Why is a digital signature needed beyond message\n    authentication? State its properties and\n    requirements.\n(2) What is a direct digital signature? In what\n    order are signing and encryption done?\n(3) Describe DSS and DSA."
         },
         {
          "en": "Message authentication does not protect the two parties from each other; a digital signature verifies the author, date and time, authenticates the content and can be verified by third parties to resolve disputes.",
@@ -1727,7 +1947,8 @@ window.SUBJECT={
         },
         {
          "en": "<b>Q2 · (a) Extraction:</b>",
-         "ar": "الـ <bdi dir=\"ltr\">Simple scheme</bdi> — فاينل <bdi dir=\"ltr\">2025-2026</bdi> س<bdi dir=\"ltr\">7 [7]</bdi> — جه <bdi dir=\"ltr\">4</bdi> مرات: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">7</bdi>، و<bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">7</bdi>، و<bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">8</bdi>، و<bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">7</bdi>. لأن <bdi dir=\"ltr\">Alice</bdi> بس معاها <bdi dir=\"ltr\">PRa</bdi>."
+         "ar": "الـ <bdi dir=\"ltr\">Simple scheme</bdi> — فاينل <bdi dir=\"ltr\">2025-2026</bdi> س<bdi dir=\"ltr\">7 [7]</bdi> — جه <bdi dir=\"ltr\">4</bdi> مرات: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">7</bdi>، و<bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">7</bdi>، و<bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">8</bdi>، و<bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">7</bdi>. لأن <bdi dir=\"ltr\">Alice</bdi> بس معاها <bdi dir=\"ltr\">PRa</bdi>.",
+         "q": "In a simple scheme for key sharing, Alice sends to\nBob her public key PUa and identity IDa. Next, Bob\ngenerates a random session key Ks and sends it to\nAlice encrypted by PUa.\n(a) How would Alice extract the session key?\n(b) What is the problem with this simple scheme?\n(c) What is the name of the attack on the given\n    scheme? Describe it.\n(d) Public announcement (e.g. posting to news groups\n    or email list) is another simple way to distribute\n    public keys. Is this method secure? Why, or why not?\n(e) How does a public-key certificate solve the\n    problem?"
         },
         {
          "en": "Alice decrypts with her private key: Ks = D(PRa, E(PUa, Ks)).",
@@ -1775,7 +1996,8 @@ window.SUBJECT={
         },
         {
          "en": "<b>Q3 · (1) The four steps:</b>",
-         "ar": "توزيع مفتاح بسرية وتوثيق، والطرق الأربعة — سؤال متوقع من السلايدز (الخطوات الأربعة جت في الامتحان التجريبي). أهم سؤال متوقع في الجزء ده."
+         "ar": "توزيع مفتاح بسرية وتوثيق، والطرق الأربعة — سؤال متوقع من السلايدز (الخطوات الأربعة جت في الامتحان التجريبي). أهم سؤال متوقع في الجزء ده.",
+         "q": "(1) A and B know each other's public keys. Write the\n    four steps that distribute a secret key with\n    confidentiality and authentication.\n(2) What is the importance of N1 and N2?\n(3) List the four ways to distribute public keys\n    with the weakness of each.\n(4) Describe X.509 certificates: fields, versions\n    and revocation."
         },
         {
          "en": "1) A → B: E(PUb, [N1 || IDA]).",
@@ -1835,7 +2057,8 @@ window.SUBJECT={
         },
         {
          "en": "<b>Q4 · (1) DS model:</b>",
-         "ar": "الـ <bdi dir=\"ltr\">DS model</bdi>، والـ <bdi dir=\"ltr\">DSS</bdi> مقابل الـ <bdi dir=\"ltr\">RSA</bdi>، والـ <bdi dir=\"ltr\">PKI</bdi> — نقطة من السلايدز (مجاتش في امتحان قبل كده). السلايد ده صورة بس، والكلام ده من كتاب <bdi dir=\"ltr\">Stallings</bdi>."
+         "ar": "الـ <bdi dir=\"ltr\">DS model</bdi>، والـ <bdi dir=\"ltr\">DSS</bdi> مقابل الـ <bdi dir=\"ltr\">RSA</bdi>، والـ <bdi dir=\"ltr\">PKI</bdi> — نقطة من السلايدز (مجاتش في امتحان قبل كده). السلايد ده صورة بس، والكلام ده من كتاب <bdi dir=\"ltr\">Stallings</bdi>.",
+         "q": "(1) Draw the digital signature model.\n(2) Compare the RSA approach and the DSS approach to\n    digital signatures.\n(3) How is an X.509 certificate created and\n    verified? How can a user obtain one?\n(4) What are X.509 v3 extensions?\n(5) What is a PKI? Name its elements."
         },
         {
          "en": "Bob: message → hash → sign with Bob's private key → message + signature. Alice: verify the signature with Bob's public key → valid or not valid.",
@@ -1902,36 +2125,67 @@ window.SUBJECT={
          "ar": "الـ <bdi dir=\"ltr\">session key</bdi> للبيانات، والـ <bdi dir=\"ltr\">master key</bdi> لتشفير الـ <bdi dir=\"ltr\">session keys</bdi>."
         },
         {
-         "en": "<b>MCQ:</b>",
-         "ar": "أسئلة الاختيار من الامتحانات اللي فاتت، وجنب كل واحد السنين اللي جه فيها."
+         "en": "<b>MCQ 1:</b>",
+         "ar": "أسئلة الاختيار من الامتحانات اللي فاتت. السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">17</bdi>.",
+         "q": "Key distribution through a public-key authority is\n…… but it …… real-time access to a directory when\nkeys are needed.\n\na) safe, does not require\nb) safe, requires\nc) vulnerable, requires\nd) vulnerable, does not require"
         },
         {
-         "en": "1) <b>(c) vulnerable, requires</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">17</bdi>. سلايد <bdi dir=\"ltr\">13</bdi>: «<bdi dir=\"ltr\">does require real-time access</bdi>» و«<bdi dir=\"ltr\">may be vulnerable to tampering</bdi>»."
+         "en": "Answer: <b>(c) vulnerable, requires</b>",
+         "ar": "سلايد <bdi dir=\"ltr\">13</bdi>: «<bdi dir=\"ltr\">does require real-time access</bdi>» و«<bdi dir=\"ltr\">may be vulnerable to tampering</bdi>»."
         },
         {
-         "en": "2) <b>(a) safe, does not require</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">15</bdi>. سلايد <bdi dir=\"ltr\">14</bdi>: الـ <bdi dir=\"ltr\">certificates</bdi> «<bdi dir=\"ltr\">without real-time access</bdi>». قارنه بسؤال <bdi dir=\"ltr\">2026</bdi>: الـ <bdi dir=\"ltr\">authority</bdi> محتاجة <bdi dir=\"ltr\">real-time</bdi>، والـ <bdi dir=\"ltr\">certificates</bdi> لأ."
+         "en": "<b>MCQ 2:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">15</bdi>.",
+         "q": "Key distribution through public-key certificates is\n…… It …… real-time access to a directory when keys\nare needed.\n\na) safe, does not require\nb) safe, requires\nc) vulnerable, requires\nd) vulnerable, does not require"
         },
         {
-         "en": "3) <b>(c) public, cross certification</b>",
-         "ar": "جه مرتين: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">18 + 2025</bdi> س<bdi dir=\"ltr\">16</bdi>. التحقق بالـ <bdi dir=\"ltr\">public key</bdi> بتاع الـ <bdi dir=\"ltr\">CA</bdi>، والحل هو الـ <bdi dir=\"ltr\">cross certification</bdi>."
+         "en": "Answer: <b>(a) safe, does not require</b>",
+         "ar": "سلايد <bdi dir=\"ltr\">14</bdi>: الـ <bdi dir=\"ltr\">certificates</bdi> «<bdi dir=\"ltr\">without real-time access</bdi>». قارنه بسؤال <bdi dir=\"ltr\">2026</bdi>: الـ <bdi dir=\"ltr\">authority</bdi> محتاجة <bdi dir=\"ltr\">real-time</bdi>، والـ <bdi dir=\"ltr\">certificates</bdi> لأ."
         },
         {
-         "en": "4) <b>(b) MitM, public</b>",
-         "ar": "جه مرتين: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">19 + 2025</bdi> س<bdi dir=\"ltr\">17</bdi>. الـ <bdi dir=\"ltr\">certificate</bdi> بيوثّق الـ <bdi dir=\"ltr\">public key</bdi>، فبيمنع إن حد يبدّله <bdi dir=\"ltr\">(MitM)</bdi>."
+         "en": "<b>MCQ 3:</b>",
+         "ar": "السؤال ده جه مرتين: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">18 + 2025</bdi> س<bdi dir=\"ltr\">16</bdi>.",
+         "q": "To verify Bob’s certificate, Alice must know the ……\nkey of Bob’s CA. It is impossible to know keys for\nall CAs in the world; therefore, CAs make …… for\neach other.\n\na) private, cross certification\nb) private, revocation\nc) public, cross certification\nd) public, revocation"
         },
         {
-         "en": "5) <b>(b) private, public</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">13</bdi>. التوقيع بالـ <bdi dir=\"ltr\">private</bdi>، والتحقق بالـ <bdi dir=\"ltr\">public</bdi>. (الاختيارين <bdi dir=\"ltr\">b</bdi> و<bdi dir=\"ltr\">c</bdi> نفس النص في الورقة.)"
+         "en": "Answer: <b>(c) public, cross certification</b>",
+         "ar": "التحقق بالـ <bdi dir=\"ltr\">public key</bdi> بتاع الـ <bdi dir=\"ltr\">CA</bdi>، والحل هو الـ <bdi dir=\"ltr\">cross certification</bdi>."
         },
         {
-         "en": "6) <b>(d) symmetric, break in the key distribution scheme</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">14</bdi>. سلايد <bdi dir=\"ltr\">2</bdi> بالنص."
+         "en": "<b>MCQ 4:</b>",
+         "ar": "السؤال ده جه مرتين: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">19 + 2025</bdi> س<bdi dir=\"ltr\">17</bdi>.",
+         "q": "Using public key certificates prevents the …… attack\nwhen sending …… keys.\n\na) brute force, public\nb) MitM, public\nc) brute force, master\nd) MitM, master"
         },
         {
-         "en": "7) <b>(c) more fields, extensions</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">25</bdi>. الـ <bdi dir=\"ltr\">v2</bdi> زوّد حقلين <bdi dir=\"ltr\">(unique identifiers)</bdi>، والـ <bdi dir=\"ltr\">v3</bdi> زوّد <bdi dir=\"ltr\">extensions</bdi>."
+         "en": "Answer: <b>(b) MitM, public</b>",
+         "ar": "الـ <bdi dir=\"ltr\">certificate</bdi> بيوثّق الـ <bdi dir=\"ltr\">public key</bdi>، فبيمنع إن حد يبدّله <bdi dir=\"ltr\">(MitM)</bdi>."
+        },
+        {
+         "en": "<b>MCQ 5:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">13</bdi>.",
+         "q": "All contents of a public key certificate are signed\nby the …… key of a certificate authority. It can be\nverified by anyone who knows the …… key of the\nauthority.\n\na) public, public\nb) private, public\nc) private, public\nd) private, private"
+        },
+        {
+         "en": "Answer: <b>(b) private, public</b>",
+         "ar": "التوقيع بالـ <bdi dir=\"ltr\">private</bdi>، والتحقق بالـ <bdi dir=\"ltr\">public</bdi>. (الاختيارين <bdi dir=\"ltr\">b</bdi> و<bdi dir=\"ltr\">c</bdi> نفس النص في الورقة.)"
+        },
+        {
+         "en": "<b>MCQ 6:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">14</bdi>.",
+         "q": "…… schemes require both parties to share a common\nsecret key. Often secure system failures are due to\na ……\n\na) symmetric, weak encryption algorithm\nb) public-key, weak encryption algorithm\nc) public-key, break in the key distribution scheme\nd) symmetric, break in the key distribution scheme"
+        },
+        {
+         "en": "Answer: <b>(d) symmetric, break in the key distribution scheme</b>",
+         "ar": "سلايد <bdi dir=\"ltr\">2</bdi> بالنص."
+        },
+        {
+         "en": "<b>MCQ 7:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">25</bdi>.",
+         "q": "To include more data in the public-key certificate,\nversion 2 added ……, and version 3 added ……\n\na) more fields, more fields\nb) extensions, more fields\nc) more fields, extensions\nd) extensions, extensions"
+        },
+        {
+         "en": "Answer: <b>(c) more fields, extensions</b>",
+         "ar": "الـ <bdi dir=\"ltr\">v2</bdi> زوّد حقلين <bdi dir=\"ltr\">(unique identifiers)</bdi>، والـ <bdi dir=\"ltr\">v3</bdi> زوّد <bdi dir=\"ltr\">extensions</bdi>."
         }
        ],
        "cnt": "4 أسئلة مقالي و7 سؤال اختيار",
@@ -1979,11 +2233,12 @@ window.SUBJECT={
       {
        "type": "theory",
        "h": "أسئلة النظري والاختيار — الـ SSL",
-       "q": "Q1\nBriefly explain the importance of the following\nprotocols and draw a simple diagram to show their\nposition in the 5-layers network model.\n(a) The SSL handshake protocol.\n(b) The SSL record protocol.\n(c) The SSL alert protocol.\n(d) What is the importance of the HELLO messages?\n\nQ2\n(1) Distinguish between an SSL connection and an SSL\n    session.\n(2) What does the Change Cipher Spec protocol do?\n(3) How are the 6 secrets produced? Name them.\n(4) How does TLS differ from SSLv3? How does HTTPS\n    work?\n\nQ3\n(1) What are the threats to the Web?\n(2) Compare the three approaches to Web traffic\n    security and their position in the TCP/IP stack.\n\nMCQ (13)\n\n1) In the SSL …… protocol, a one-time master secret of\n   48 bytes is exchanged between a client and a server.\n   For encryption and MAC, both client and server must\n   generate 6 secrets by …… the one-time master secret.\n\n   a) record, hashing\n   b) record, encrypting\n   c) handshake, hashing\n   d) handshake, encrypting\n\n2) The SSL …… protocol sends a single message that\n   causes pending state to become current hence\n   updating the SSL session.\n\n   a) Record\n   b) Handshake\n   c) Alert\n   d) Change Cipher Spec\n\n3) HTTPS is used for web security by inserting the SSL\n   record protocol between the …… layer and the\n   transport layer. It uses …… protocol to exchange\n   messages between a client and a server.\n\n   a) network, TCP\n   b) network, UDP\n   c) application, TCP\n   d) application, UDP\n\n4) In the SSL protocol a one-time master secret of ……\n   bytes is exchanged. From this master secret both\n   client and server must generate the required ……\n   secrets for encryption and MAC.\n\n   a) 48, 4\n   b) 48, 6\n   c) 96, 4\n   d) 96, 6\n\n5) In the SSL protocol, cryptographic parameters are\n   defined by the …… protocol and the encryptions are\n   done by the …… protocol\n\n   a) Change Cipher Spec, Record\n   b) Handshake, Record\n   c) Handshake, Alert\n   d) Alert, Change Cipher Spec\n\n6) HTTPS is used for web security by inserting the SSL\n   protocol …… the transport layer. It uses the ……\n   protocol to exchange messages.\n\n   a) before, TCP\n   b) before, UDP\n   c) above, TCP\n   d) above, UDP\n\n7) Which of the following conditions represent a fatal\n   alert in the SSL alert protocol?\n\n   a) no certificate\n   b) bad record MAC\n   c) certificate expired\n   d) all the above\n\n8) A one-time 48-byte secret value is generated using\n   secure key exchange. This value is used to generate\n   …… secret keys for encryption and ……\n\n   a) (2, hash)\n   b) (2, MAC)\n   c) (6, hash)\n   d) (6, MAC)\n\n9) …… is the security protocol used in the network\n   layer of the TCP/IP protocol stack.\n\n   a) Kerberos\n   b) S/MIME\n   c) IPSec\n   d) SSL\n\n10) The SSL protocol suite includes …… protocols\n   arranged in …… layer(s).\n\n   a) (2,1)\n   b) (4,1)\n   c) (2,2)\n   d) (4,2)\n\n11) In the SSL protocol suite, the …… protocol defines a\n   set of cryptographic parameters in an SSL ……\n\n   a) record, session\n   b) handshake, session\n   c) record, connection\n   d) handshake, connection\n\n12) In the SSL protocol, establishing security\n   capabilities including session ID, cipher suite,\n   etc. is done in the …… messages of the …… protocol.\n\n   a) finished, record\n   b) finished, handshake\n   c) hello, record\n   d) hello, handshake\n\n13) …… protocol is the combination of …… protocols to\n   secure communications between browser and server.\n\n   a) IPsec, HTTP and SSL/TLS\n   b) HTTPS, HTTP and SSL/TLS\n   c) IPsec, S/MIME and SMTP\n   d) HTTPS, S/MIME and SMTP",
+       "q": "",
        "items": [
         {
          "en": "<b>Q1 · (a) Handshake:</b>",
-         "ar": "أهمية بروتوكولات الـ <bdi dir=\"ltr\">SSL</bdi> — فاينل <bdi dir=\"ltr\">2025-2026</bdi> س<bdi dir=\"ltr\">8 [4]</bdi> — جه <bdi dir=\"ltr\">4</bdi> مرات: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">8</bdi>، و<bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">8</bdi>، و<bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">9</bdi>، و<bdi dir=\"ltr\">2020</bdi> س<bdi dir=\"ltr\">10</bdi>. أهم جزء في <bdi dir=\"ltr\">SSL</bdi>."
+         "ar": "أهمية بروتوكولات الـ <bdi dir=\"ltr\">SSL</bdi> — فاينل <bdi dir=\"ltr\">2025-2026</bdi> س<bdi dir=\"ltr\">8 [4]</bdi> — جه <bdi dir=\"ltr\">4</bdi> مرات: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">8</bdi>، و<bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">8</bdi>، و<bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">9</bdi>، و<bdi dir=\"ltr\">2020</bdi> س<bdi dir=\"ltr\">10</bdi>. أهم جزء في <bdi dir=\"ltr\">SSL</bdi>.",
+         "q": "Briefly explain the importance of the following\nprotocols and draw a simple diagram to show their\nposition in the 5-layers network model.\n(a) The SSL handshake protocol.\n(b) The SSL record protocol.\n(c) The SSL alert protocol.\n(d) What is the importance of the HELLO messages?"
         },
         {
          "en": "It lets the server and client authenticate each other and negotiate the encryption and MAC algorithms and the keys before any data is sent; the session it creates defines the cryptographic parameters.",
@@ -2031,7 +2286,8 @@ window.SUBJECT={
         },
         {
          "en": "<b>Q2 · (1) Connection vs session:</b>",
-         "ar": "الـ <bdi dir=\"ltr\">connection</bdi> والـ <bdi dir=\"ltr\">session</bdi> والـ <bdi dir=\"ltr\">TLS</bdi> والـ <bdi dir=\"ltr\">HTTPS</bdi> — سؤال متوقع من السلايدز (مجاش مكتوب قبل كده). سلايد <bdi dir=\"ltr\">6</bdi>."
+         "ar": "الـ <bdi dir=\"ltr\">connection</bdi> والـ <bdi dir=\"ltr\">session</bdi> والـ <bdi dir=\"ltr\">TLS</bdi> والـ <bdi dir=\"ltr\">HTTPS</bdi> — سؤال متوقع من السلايدز (مجاش مكتوب قبل كده). سلايد <bdi dir=\"ltr\">6</bdi>.",
+         "q": "(1) Distinguish between an SSL connection and an SSL\n    session.\n(2) What does the Change Cipher Spec protocol do?\n(3) How are the 6 secrets produced? Name them.\n(4) How does TLS differ from SSLv3? How does HTTPS\n    work?"
         },
         {
          "en": "Connection: a transient, peer-to-peer link associated with one session. Session: an association between a client and a server, created by the Handshake protocol, defining cryptographic parameters shared by several connections.",
@@ -2067,7 +2323,8 @@ window.SUBJECT={
         },
         {
          "en": "<b>Q3 · (1) Threats:</b>",
-         "ar": "الـ <bdi dir=\"ltr\">Web security</bdi> والطرق التلاتة لحمايته — نقطة من السلايدز (مجاتش في امتحان قبل كده). سلايد <bdi dir=\"ltr\">2</bdi>، والتفاصيل من جدول الكتاب."
+         "ar": "الـ <bdi dir=\"ltr\">Web security</bdi> والطرق التلاتة لحمايته — نقطة من السلايدز (مجاتش في امتحان قبل كده). سلايد <bdi dir=\"ltr\">2</bdi>، والتفاصيل من جدول الكتاب.",
+         "q": "(1) What are the threats to the Web?\n(2) Compare the three approaches to Web traffic\n    security and their position in the TCP/IP stack."
         },
         {
          "en": "Integrity: modification of user data or messages in transit; countermeasure: cryptographic checksums.",
@@ -2102,60 +2359,121 @@ window.SUBJECT={
          "ar": "لكل تطبيق لوحده."
         },
         {
-         "en": "<b>MCQ:</b>",
-         "ar": "أسئلة الاختيار من الامتحانات اللي فاتت، وجنب كل واحد السنين اللي جه فيها."
+         "en": "<b>MCQ 1:</b>",
+         "ar": "أسئلة الاختيار من الامتحانات اللي فاتت. السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">20</bdi>.",
+         "q": "In the SSL …… protocol, a one-time master secret of\n48 bytes is exchanged between a client and a server.\nFor encryption and MAC, both client and server must\ngenerate 6 secrets by …… the one-time master secret.\n\na) record, hashing\nb) record, encrypting\nc) handshake, hashing\nd) handshake, encrypting"
         },
         {
-         "en": "1) <b>(c) handshake, hashing</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">20</bdi>. تبادل الـ <bdi dir=\"ltr\">master secret</bdi> في الـ <bdi dir=\"ltr\">handshake</bdi>، والـ <bdi dir=\"ltr\">6 secrets</bdi> بتتولد بالـ <bdi dir=\"ltr\">hashing</bdi>."
+         "en": "Answer: <b>(c) handshake, hashing</b>",
+         "ar": "تبادل الـ <bdi dir=\"ltr\">master secret</bdi> في الـ <bdi dir=\"ltr\">handshake</bdi>، والـ <bdi dir=\"ltr\">6 secrets</bdi> بتتولد بالـ <bdi dir=\"ltr\">hashing</bdi>."
         },
         {
-         "en": "2) <b>(d) Change Cipher Spec</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">21</bdi>. سلايد <bdi dir=\"ltr\">9</bdi>."
+         "en": "<b>MCQ 2:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">21</bdi>.",
+         "q": "The SSL …… protocol sends a single message that\ncauses pending state to become current hence\nupdating the SSL session.\n\na) Record\nb) Handshake\nc) Alert\nd) Change Cipher Spec"
         },
         {
-         "en": "3) <b>(c) application, TCP</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">22</bdi>. الـ <bdi dir=\"ltr\">SSL</bdi> بين الـ <bdi dir=\"ltr\">application</bdi> والـ <bdi dir=\"ltr\">transport</bdi>، وبيستخدم <bdi dir=\"ltr\">TCP</bdi>."
+         "en": "Answer: <b>(d) Change Cipher Spec</b>",
+         "ar": "سلايد <bdi dir=\"ltr\">9</bdi>."
         },
         {
-         "en": "4) <b>(b) 48, 6</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">18</bdi>. الإجابة <bdi dir=\"ltr\">48</bdi> و<bdi dir=\"ltr\">6</bdi>."
+         "en": "<b>MCQ 3:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">22</bdi>.",
+         "q": "HTTPS is used for web security by inserting the SSL\nrecord protocol between the …… layer and the\ntransport layer. It uses …… protocol to exchange\nmessages between a client and a server.\n\na) network, TCP\nb) network, UDP\nc) application, TCP\nd) application, UDP"
         },
         {
-         "en": "5) <b>(b) Handshake, Record</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">19</bdi>. الـ <bdi dir=\"ltr\">Handshake</bdi> والـ <bdi dir=\"ltr\">Record</bdi>."
+         "en": "Answer: <b>(c) application, TCP</b>",
+         "ar": "الـ <bdi dir=\"ltr\">SSL</bdi> بين الـ <bdi dir=\"ltr\">application</bdi> والـ <bdi dir=\"ltr\">transport</bdi>، وبيستخدم <bdi dir=\"ltr\">TCP</bdi>."
         },
         {
-         "en": "6) <b>(c) above, TCP</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">20</bdi>. الـ <bdi dir=\"ltr\">SSL</bdi> فوق <bdi dir=\"ltr\">TCP</bdi>."
+         "en": "<b>MCQ 4:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">18</bdi>.",
+         "q": "In the SSL protocol a one-time master secret of ……\nbytes is exchanged. From this master secret both\nclient and server must generate the required ……\nsecrets for encryption and MAC.\n\na) 48, 4\nb) 48, 6\nc) 96, 4\nd) 96, 6"
         },
         {
-         "en": "7) <b>(b) bad record MAC</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">9</bdi>. الـ <bdi dir=\"ltr\">bad record MAC fatal</bdi>، والباقي <bdi dir=\"ltr\">warnings</bdi>."
+         "en": "Answer: <b>(b) 48, 6</b>",
+         "ar": "الإجابة <bdi dir=\"ltr\">48</bdi> و<bdi dir=\"ltr\">6</bdi>."
         },
         {
-         "en": "8) <b>(d) (6, MAC)</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">10</bdi>. الـ <bdi dir=\"ltr\">6 secrets</bdi> بتاعة الـ <bdi dir=\"ltr\">encryption</bdi> والـ <bdi dir=\"ltr\">MAC</bdi>."
+         "en": "<b>MCQ 5:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">19</bdi>.",
+         "q": "In the SSL protocol, cryptographic parameters are\ndefined by the …… protocol and the encryptions are\ndone by the …… protocol\n\na) Change Cipher Spec, Record\nb) Handshake, Record\nc) Handshake, Alert\nd) Alert, Change Cipher Spec"
         },
         {
-         "en": "9) <b>(c) IPSec</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">11</bdi>. الـ <bdi dir=\"ltr\">IPSec</bdi> في الـ <bdi dir=\"ltr\">network layer</bdi>، والـ <bdi dir=\"ltr\">SSL</bdi> في الـ <bdi dir=\"ltr\">transport</bdi>."
+         "en": "Answer: <b>(b) Handshake, Record</b>",
+         "ar": "الـ <bdi dir=\"ltr\">Handshake</bdi> والـ <bdi dir=\"ltr\">Record</bdi>."
         },
         {
-         "en": "10) <b>(d) (4,2)</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">12. 4</bdi> بروتوكولات في طبقتين."
+         "en": "<b>MCQ 6:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">20</bdi>.",
+         "q": "HTTPS is used for web security by inserting the SSL\nprotocol …… the transport layer. It uses the ……\nprotocol to exchange messages.\n\na) before, TCP\nb) before, UDP\nc) above, TCP\nd) above, UDP"
         },
         {
-         "en": "11) <b>(b) handshake, session</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">13</bdi>. سلايد <bdi dir=\"ltr\">6</bdi>: الـ <bdi dir=\"ltr\">session</bdi> بيعملها الـ <bdi dir=\"ltr\">Handshake</bdi>، وبتحدد الـ <bdi dir=\"ltr\">parameters</bdi>."
+         "en": "Answer: <b>(c) above, TCP</b>",
+         "ar": "الـ <bdi dir=\"ltr\">SSL</bdi> فوق <bdi dir=\"ltr\">TCP</bdi>."
         },
         {
-         "en": "12) <b>(d) hello, handshake</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">26</bdi>. رسايل الـ <bdi dir=\"ltr\">hello</bdi> في المرحلة الأولى من الـ <bdi dir=\"ltr\">handshake</bdi>."
+         "en": "<b>MCQ 7:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">9</bdi>.",
+         "q": "Which of the following conditions represent a fatal\nalert in the SSL alert protocol?\n\na) no certificate\nb) bad record MAC\nc) certificate expired\nd) all the above"
         },
         {
-         "en": "13) <b>(b) HTTPS, HTTP and SSL/TLS</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">27</bdi>. الـ <bdi dir=\"ltr\">HTTPS</bdi> هو <bdi dir=\"ltr\">HTTP + SSL/TLS</bdi>."
+         "en": "Answer: <b>(b) bad record MAC</b>",
+         "ar": "الـ <bdi dir=\"ltr\">bad record MAC fatal</bdi>، والباقي <bdi dir=\"ltr\">warnings</bdi>."
+        },
+        {
+         "en": "<b>MCQ 8:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">10</bdi>.",
+         "q": "A one-time 48-byte secret value is generated using\nsecure key exchange. This value is used to generate\n…… secret keys for encryption and ……\n\na) (2, hash)\nb) (2, MAC)\nc) (6, hash)\nd) (6, MAC)"
+        },
+        {
+         "en": "Answer: <b>(d) (6, MAC)</b>",
+         "ar": "الـ <bdi dir=\"ltr\">6 secrets</bdi> بتاعة الـ <bdi dir=\"ltr\">encryption</bdi> والـ <bdi dir=\"ltr\">MAC</bdi>."
+        },
+        {
+         "en": "<b>MCQ 9:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">11</bdi>.",
+         "q": "…… is the security protocol used in the network\nlayer of the TCP/IP protocol stack.\n\na) Kerberos\nb) S/MIME\nc) IPSec\nd) SSL"
+        },
+        {
+         "en": "Answer: <b>(c) IPSec</b>",
+         "ar": "الـ <bdi dir=\"ltr\">IPSec</bdi> في الـ <bdi dir=\"ltr\">network layer</bdi>، والـ <bdi dir=\"ltr\">SSL</bdi> في الـ <bdi dir=\"ltr\">transport</bdi>."
+        },
+        {
+         "en": "<b>MCQ 10:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">12</bdi>.",
+         "q": "The SSL protocol suite includes …… protocols\narranged in …… layer(s).\n\na) (2,1)\nb) (4,1)\nc) (2,2)\nd) (4,2)"
+        },
+        {
+         "en": "Answer: <b>(d) (4,2)</b>",
+         "ar": "<bdi dir=\"ltr\">4</bdi> بروتوكولات في طبقتين."
+        },
+        {
+         "en": "<b>MCQ 11:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">13</bdi>.",
+         "q": "In the SSL protocol suite, the …… protocol defines a\nset of cryptographic parameters in an SSL ……\n\na) record, session\nb) handshake, session\nc) record, connection\nd) handshake, connection"
+        },
+        {
+         "en": "Answer: <b>(b) handshake, session</b>",
+         "ar": "سلايد <bdi dir=\"ltr\">6</bdi>: الـ <bdi dir=\"ltr\">session</bdi> بيعملها الـ <bdi dir=\"ltr\">Handshake</bdi>، وبتحدد الـ <bdi dir=\"ltr\">parameters</bdi>."
+        },
+        {
+         "en": "<b>MCQ 12:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">26</bdi>.",
+         "q": "In the SSL protocol, establishing security\ncapabilities including session ID, cipher suite,\netc. is done in the …… messages of the …… protocol.\n\na) finished, record\nb) finished, handshake\nc) hello, record\nd) hello, handshake"
+        },
+        {
+         "en": "Answer: <b>(d) hello, handshake</b>",
+         "ar": "رسايل الـ <bdi dir=\"ltr\">hello</bdi> في المرحلة الأولى من الـ <bdi dir=\"ltr\">handshake</bdi>."
+        },
+        {
+         "en": "<b>MCQ 13:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">27</bdi>.",
+         "q": "…… protocol is the combination of …… protocols to\nsecure communications between browser and server.\n\na) IPsec, HTTP and SSL/TLS\nb) HTTPS, HTTP and SSL/TLS\nc) IPsec, S/MIME and SMTP\nd) HTTPS, S/MIME and SMTP"
+        },
+        {
+         "en": "Answer: <b>(b) HTTPS, HTTP and SSL/TLS</b>",
+         "ar": "الـ <bdi dir=\"ltr\">HTTPS</bdi> هو <bdi dir=\"ltr\">HTTP + SSL/TLS</bdi>."
         }
        ],
        "cnt": "3 أسئلة مقالي و13 سؤال اختيار",
@@ -2396,11 +2714,12 @@ window.SUBJECT={
       {
        "type": "theory",
        "h": "أسئلة النظري والاختيار — الـ Firewalls",
-       "q": "Q1\n(1) Describe the four types of firewalls.\n(2) What is the difference between an\n    application-level gateway and a circuit-level\n    gateway?\n(3) What is a bastion host? What are host-based and\n    personal firewalls?\n\nQ2\n(1) What is a VPN? Which protocol is commonly used?\n(2) Describe the distributed firewall configuration.\n(3) List the firewall topologies.\n\nQ3\n(1) Why are firewalls needed? State their\n    capabilities and limitations.\n(2) State the strengths and weaknesses of packet\n    filters. How are their rules applied?\n(3) Give three attacks on packet filters with the\n    countermeasure of each.\n(4) What does the connection state table of a\n    stateful firewall hold? What is a personal firewall?\n\nMCQ (13)\n\n1) The …… firewall must implement the code for every\n   specific supported higher-level protocol\n   (application).\n\n   a) packet filter\n   b) stateful inspection\n   c) circuit-level proxy\n   d) application proxy\n\n2) A virtual private network (VPN) allows secure\n   connection through the Internet by providing both ……\n   and …… encryption at the higher protocol layers.\n\n   a) authentication, symmetric\n   b) data integrity, symmetric\n   c) authentication, public key\n   d) data integrity, public key\n\n3) A VPN allows secure connection through the Internet\n   by providing both authentication and …… encryption\n   at the …… protocol layers.\n\n   a) symmetric, lower\n   b) symmetric, higher\n   c) public-key, lower\n   d) public-key, higher\n\n4) The …… firewall keeps a direct transport layer\n   connection through the firewall between a client in\n   the protected network and a server in the external\n   network.\n\n   a) packet filter\n   b) application proxy\n   c) circuit-level proxy\n   d) all of the above\n\n5) The …… firewall keeps a direct transport layer\n   connection through the firewall between a client in\n   the protected network and a server in the external\n   network.\n\n   a) packet filter\n   b) stateful inspection\n   c) circuit-level proxy\n   d) both a and b\n\n6) The …… firewall keeps a direct transport layer\n   connection through the firewall …\n\n   a) application proxy\n   b) circuit proxy\n   c) packet filter\n   d) all the above\n\n7) The …… firewall does not break the transport\n   connection between an internal client and an\n   external server into two separate transport\n   connections.\n\n   a) packet filter\n   b) application-level proxy\n   c) circuit-level proxy\n   d) both (b) and (c)\n\n8) In a dual-homed bastion host firewall configuration\n   the packet filtering router forwards each incoming\n   packet to the …… host. If the packet filtering\n   router is compromised, an intruder …… easily access\n   the internal private network hosts.\n\n   a) bastion, can\n   b) bastion, cannot\n   c) destination, can\n   d) destination, cannot\n\n9) A VPN uses encryption and …… to provide a secure\n   connection through the Internet. The most common\n   protocol mechanism used for this purpose is ……\n\n   a) authentication, IPSec\n   b) data integrity, IPSec\n   c) authentication, SSL\n   d) data integrity, SSL\n\n10) In the …… firewall, separate agents are needed to be\n   able to communicate with the Web, Email, and FTP\n   servers.\n\n   a) packet filter\n   b) application-level proxy\n   c) circuit-level proxy\n   d) both (b) and (c)\n\n11) A DMZ network in a firewall configuration contains\n   ……\n\n   a) Web servers\n   b) database servers\n   c) application servers\n   d) both (a) and (b)\n\n12) The single-homed bastion host configuration contains\n   two firewalls, a packet-filter in the ……, and a\n   proxy server in the ……\n\n   a) information server, bastion host\n   b) information server, edge router\n   c) edge router, bastion host\n   d) bastion host, edge router\n\n13) In the ……-homed bastion host firewall configuration,\n   if an intruder compromises the ……, he can by-pass\n   the bastion host.\n\n   a) double, packet-filtering router\n   b) double, information server\n   c) single, packet-filtering router\n   d) single, information server",
+       "q": "",
        "items": [
         {
          "en": "<b>Q1 · (1) Types:</b>",
-         "ar": "الأنواع الأربعة والـ <bdi dir=\"ltr\">bastion</bdi> والـ <bdi dir=\"ltr\">host-based</bdi> — سؤال متوقع، والأنواع بتتسأل على الرسمة في فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">9</bdi> و<bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">9</bdi>. الجملة: الأول بيفحص الـ <bdi dir=\"ltr\">packet</bdi>، والتاني بيفتكر الـ <bdi dir=\"ltr\">connection</bdi>، والتالت بيفهم التطبيق، والرابع بيقسم الـ <bdi dir=\"ltr\">connection</bdi>."
+         "ar": "الأنواع الأربعة والـ <bdi dir=\"ltr\">bastion</bdi> والـ <bdi dir=\"ltr\">host-based</bdi> — سؤال متوقع، والأنواع بتتسأل على الرسمة في فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">9</bdi> و<bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">9</bdi>. الجملة: الأول بيفحص الـ <bdi dir=\"ltr\">packet</bdi>، والتاني بيفتكر الـ <bdi dir=\"ltr\">connection</bdi>، والتالت بيفهم التطبيق، والرابع بيقسم الـ <bdi dir=\"ltr\">connection</bdi>.",
+         "q": "(1) Describe the four types of firewalls.\n(2) What is the difference between an\n    application-level gateway and a circuit-level\n    gateway?\n(3) What is a bastion host? What are host-based and\n    personal firewalls?"
         },
         {
          "en": "Packet filter: applies rules to each incoming and outgoing IP packet (source and destination IP, ports, IP protocol field) and forwards or discards it; it keeps the TCP connection direct.",
@@ -2440,7 +2759,8 @@ window.SUBJECT={
         },
         {
          "en": "<b>Q2 · (1) VPN:</b>",
-         "ar": "الـ <bdi dir=\"ltr\">VPN</bdi> والـ <bdi dir=\"ltr\">distributed firewall</bdi> والـ <bdi dir=\"ltr\">topologies</bdi> — سؤال متوقع من السلايدز (مجاش مكتوب قبل كده). السلايد بيقول <bdi dir=\"ltr\">lower layers</bdi>."
+         "ar": "الـ <bdi dir=\"ltr\">VPN</bdi> والـ <bdi dir=\"ltr\">distributed firewall</bdi> والـ <bdi dir=\"ltr\">topologies</bdi> — سؤال متوقع من السلايدز (مجاش مكتوب قبل كده). السلايد بيقول <bdi dir=\"ltr\">lower layers</bdi>.",
+         "q": "(1) What is a VPN? Which protocol is commonly used?\n(2) Describe the distributed firewall configuration.\n(3) List the firewall topologies."
         },
         {
          "en": "A VPN uses encryption and authentication in the lower protocol layers to provide a secure connection through the Internet; it is cheaper than private lines; the common mechanism is IPsec at the IP level.",
@@ -2464,7 +2784,8 @@ window.SUBJECT={
         },
         {
          "en": "<b>Q3 · (1) Need and limits:</b>",
-         "ar": "الحاجة للـ <bdi dir=\"ltr\">Firewall</bdi> وحدوده، والـ <bdi dir=\"ltr\">packet filter</bdi> وهجماته — نقطة من السلايدز (مجاتش في امتحان قبل كده). السلايد ده صورة بس، والكلام ده من كتاب <bdi dir=\"ltr\">Stallings</bdi>."
+         "ar": "الحاجة للـ <bdi dir=\"ltr\">Firewall</bdi> وحدوده، والـ <bdi dir=\"ltr\">packet filter</bdi> وهجماته — نقطة من السلايدز (مجاتش في امتحان قبل كده). السلايد ده صورة بس، والكلام ده من كتاب <bdi dir=\"ltr\">Stallings</bdi>.",
+         "q": "(1) Why are firewalls needed? State their\n    capabilities and limitations.\n(2) State the strengths and weaknesses of packet\n    filters. How are their rules applied?\n(3) Give three attacks on packet filters with the\n    countermeasure of each.\n(4) What does the connection state table of a\n    stateful firewall hold? What is a personal firewall?"
         },
         {
          "en": "Internet access is essential but exposes the network, so a firewall is placed between the premises network and the Internet as a perimeter defence and a single choke point for security and audit.",
@@ -2519,60 +2840,121 @@ window.SUBJECT={
          "ar": "زي <bdi dir=\"ltr\">Windows Firewall</bdi>."
         },
         {
-         "en": "<b>MCQ:</b>",
-         "ar": "أسئلة الاختيار من الامتحانات اللي فاتت، وجنب كل واحد السنين اللي جه فيها."
+         "en": "<b>MCQ 1:</b>",
+         "ar": "أسئلة الاختيار من الامتحانات اللي فاتت. السؤال ده جه مرتين: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">23 + 2025</bdi> س<bdi dir=\"ltr\">21</bdi>.",
+         "q": "The …… firewall must implement the code for every\nspecific supported higher-level protocol\n(application).\n\na) packet filter\nb) stateful inspection\nc) circuit-level proxy\nd) application proxy"
         },
         {
-         "en": "1) <b>(d) application proxy</b>",
-         "ar": "جه مرتين: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">23 + 2025</bdi> س<bdi dir=\"ltr\">21</bdi>. سلايد <bdi dir=\"ltr\">13</bdi>: لو مفيش <bdi dir=\"ltr\">proxy code</bdi> لتطبيق، الخدمة مش مدعومة."
+         "en": "Answer: <b>(d) application proxy</b>",
+         "ar": "سلايد <bdi dir=\"ltr\">13</bdi>: لو مفيش <bdi dir=\"ltr\">proxy code</bdi> لتطبيق، الخدمة مش مدعومة."
         },
         {
-         "en": "2) <b>(a) authentication, symmetric</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">24</bdi>. سلايد <bdi dir=\"ltr\">32: encryption</bdi> و<bdi dir=\"ltr\">authentication</bdi>. والتشفير الكبير بيبقى <bdi dir=\"ltr\">symmetric</bdi> عشان السرعة."
+         "en": "<b>MCQ 2:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">24</bdi>.",
+         "q": "A virtual private network (VPN) allows secure\nconnection through the Internet by providing both ……\nand …… encryption at the higher protocol layers.\n\na) authentication, symmetric\nb) data integrity, symmetric\nc) authentication, public key\nd) data integrity, public key"
         },
         {
-         "en": "3) <b>(a) symmetric, lower</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">23</bdi>. سلايد <bdi dir=\"ltr\">32</bdi> بيقول «<bdi dir=\"ltr\">in the lower protocol layers</bdi>» <bdi dir=\"ltr\">(IPsec)</bdi>. والدايرة على <bdi dir=\"ltr\">(b)</bdi> غلط حسب السلايد."
+         "en": "Answer: <b>(a) authentication, symmetric</b>",
+         "ar": "سلايد <bdi dir=\"ltr\">32: encryption</bdi> و<bdi dir=\"ltr\">authentication</bdi>. والتشفير الكبير بيبقى <bdi dir=\"ltr\">symmetric</bdi> عشان السرعة."
         },
         {
-         "en": "4) <b>(a) packet filter</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">25</bdi>. سلايد <bdi dir=\"ltr\">8</bdi>: الـ <bdi dir=\"ltr\">packet filter</bdi> بيعدّي الـ <bdi dir=\"ltr\">TCP connection</bdi> من غير ما يكسرها. والـ <bdi dir=\"ltr\">proxies</bdi> بتكسرها لاتنين."
+         "en": "<b>MCQ 3:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">23</bdi>.",
+         "q": "A VPN allows secure connection through the Internet\nby providing both authentication and …… encryption\nat the …… protocol layers.\n\na) symmetric, lower\nb) symmetric, higher\nc) public-key, lower\nd) public-key, higher"
         },
         {
-         "en": "5) <b>(d) both a and b</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">24</bdi>. الـ <bdi dir=\"ltr\">stateful</bdi> هو <bdi dir=\"ltr\">packet filter</bdi> بجدول <bdi dir=\"ltr\">states</bdi>، والاتنين مش بيكسروا الـ <bdi dir=\"ltr\">connection</bdi>. والدايرة على <bdi dir=\"ltr\">(c)</bdi> غلط."
+         "en": "Answer: <b>(a) symmetric, lower</b>",
+         "ar": "سلايد <bdi dir=\"ltr\">32</bdi> بيقول «<bdi dir=\"ltr\">in the lower protocol layers</bdi>» <bdi dir=\"ltr\">(IPsec)</bdi>. والدايرة على <bdi dir=\"ltr\">(b)</bdi> غلط حسب السلايد."
         },
         {
-         "en": "6) <b>(c) packet filter</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">15</bdi>. الإجابة <bdi dir=\"ltr\">packet filter</bdi>."
+         "en": "<b>MCQ 4:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">25</bdi>.",
+         "q": "The …… firewall keeps a direct transport layer\nconnection through the firewall between a client in\nthe protected network and a server in the external\nnetwork.\n\na) packet filter\nb) application proxy\nc) circuit-level proxy\nd) all of the above"
         },
         {
-         "en": "7) <b>(a) packet filter</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">32</bdi>. نفس الفكرة بصيغة تانية."
+         "en": "Answer: <b>(a) packet filter</b>",
+         "ar": "سلايد <bdi dir=\"ltr\">8</bdi>: الـ <bdi dir=\"ltr\">packet filter</bdi> بيعدّي الـ <bdi dir=\"ltr\">TCP connection</bdi> من غير ما يكسرها. والـ <bdi dir=\"ltr\">proxies</bdi> بتكسرها لاتنين."
         },
         {
-         "en": "8) <b>(b) bastion, cannot</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">22</bdi>. في <bdi dir=\"ltr\">DHBH</bdi>، لازم يخترق الـ <bdi dir=\"ltr\">bastion</bdi> كمان."
+         "en": "<b>MCQ 5:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">24</bdi>.",
+         "q": "The …… firewall keeps a direct transport layer\nconnection through the firewall between a client in\nthe protected network and a server in the external\nnetwork.\n\na) packet filter\nb) stateful inspection\nc) circuit-level proxy\nd) both a and b"
         },
         {
-         "en": "9) <b>(a) authentication, IPSec</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">14</bdi>. سلايد <bdi dir=\"ltr\">32</bdi>."
+         "en": "Answer: <b>(d) both a and b</b>",
+         "ar": "الـ <bdi dir=\"ltr\">stateful</bdi> هو <bdi dir=\"ltr\">packet filter</bdi> بجدول <bdi dir=\"ltr\">states</bdi>، والاتنين مش بيكسروا الـ <bdi dir=\"ltr\">connection</bdi>. والدايرة على <bdi dir=\"ltr\">(c)</bdi> غلط."
         },
         {
-         "en": "10) <b>(b) application-level proxy</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">28</bdi>. كل تطبيق محتاج <bdi dir=\"ltr\">proxy code</bdi> خاص بيه."
+         "en": "<b>MCQ 6:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">15</bdi>.",
+         "q": "The …… firewall keeps a direct transport layer\nconnection through the firewall …\n\na) application proxy\nb) circuit proxy\nc) packet filter\nd) all the above"
         },
         {
-         "en": "11) <b>(a) Web servers</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">29</bdi>. الـ <bdi dir=\"ltr\">DMZ</bdi> فيها الأجهزة اللي محتاجة وصول خارجي <bdi dir=\"ltr\">(web</bdi>، و<bdi dir=\"ltr\">email</bdi>، و<bdi dir=\"ltr\">DNS</bdi>). أما الـ <bdi dir=\"ltr\">database</bdi> فجوه."
+         "en": "Answer: <b>(c) packet filter</b>",
+         "ar": "الإجابة <bdi dir=\"ltr\">packet filter</bdi>."
         },
         {
-         "en": "12) <b>(c) edge router, bastion host</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">30</bdi>. الـ <bdi dir=\"ltr\">packet filter</bdi> في الـ <bdi dir=\"ltr\">router</bdi>، والـ <bdi dir=\"ltr\">proxy</bdi> في الـ <bdi dir=\"ltr\">bastion</bdi>."
+         "en": "<b>MCQ 7:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">32</bdi>.",
+         "q": "The …… firewall does not break the transport\nconnection between an internal client and an\nexternal server into two separate transport\nconnections.\n\na) packet filter\nb) application-level proxy\nc) circuit-level proxy\nd) both (b) and (c)"
         },
         {
-         "en": "13) <b>(c) single, packet-filtering router</b>",
-         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">31</bdi>. سلايد <bdi dir=\"ltr\">21</bdi>."
+         "en": "Answer: <b>(a) packet filter</b>",
+         "ar": "نفس الفكرة بصيغة تانية."
+        },
+        {
+         "en": "<b>MCQ 8:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">22</bdi>.",
+         "q": "In a dual-homed bastion host firewall configuration\nthe packet filtering router forwards each incoming\npacket to the …… host. If the packet filtering\nrouter is compromised, an intruder …… easily access\nthe internal private network hosts.\n\na) bastion, can\nb) bastion, cannot\nc) destination, can\nd) destination, cannot"
+        },
+        {
+         "en": "Answer: <b>(b) bastion, cannot</b>",
+         "ar": "في <bdi dir=\"ltr\">DHBH</bdi>، لازم يخترق الـ <bdi dir=\"ltr\">bastion</bdi> كمان."
+        },
+        {
+         "en": "<b>MCQ 9:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">14</bdi>.",
+         "q": "A VPN uses encryption and …… to provide a secure\nconnection through the Internet. The most common\nprotocol mechanism used for this purpose is ……\n\na) authentication, IPSec\nb) data integrity, IPSec\nc) authentication, SSL\nd) data integrity, SSL"
+        },
+        {
+         "en": "Answer: <b>(a) authentication, IPSec</b>",
+         "ar": "سلايد <bdi dir=\"ltr\">32</bdi>."
+        },
+        {
+         "en": "<b>MCQ 10:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">28</bdi>.",
+         "q": "In the …… firewall, separate agents are needed to be\nable to communicate with the Web, Email, and FTP\nservers.\n\na) packet filter\nb) application-level proxy\nc) circuit-level proxy\nd) both (b) and (c)"
+        },
+        {
+         "en": "Answer: <b>(b) application-level proxy</b>",
+         "ar": "كل تطبيق محتاج <bdi dir=\"ltr\">proxy code</bdi> خاص بيه."
+        },
+        {
+         "en": "<b>MCQ 11:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">29</bdi>.",
+         "q": "A DMZ network in a firewall configuration contains\n……\n\na) Web servers\nb) database servers\nc) application servers\nd) both (a) and (b)"
+        },
+        {
+         "en": "Answer: <b>(a) Web servers</b>",
+         "ar": "الـ <bdi dir=\"ltr\">DMZ</bdi> فيها الأجهزة اللي محتاجة وصول خارجي <bdi dir=\"ltr\">(web</bdi>، و<bdi dir=\"ltr\">email</bdi>، و<bdi dir=\"ltr\">DNS</bdi>). أما الـ <bdi dir=\"ltr\">database</bdi> فجوه."
+        },
+        {
+         "en": "<b>MCQ 12:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">30</bdi>.",
+         "q": "The single-homed bastion host configuration contains\ntwo firewalls, a packet-filter in the ……, and a\nproxy server in the ……\n\na) information server, bastion host\nb) information server, edge router\nc) edge router, bastion host\nd) bastion host, edge router"
+        },
+        {
+         "en": "Answer: <b>(c) edge router, bastion host</b>",
+         "ar": "الـ <bdi dir=\"ltr\">packet filter</bdi> في الـ <bdi dir=\"ltr\">router</bdi>، والـ <bdi dir=\"ltr\">proxy</bdi> في الـ <bdi dir=\"ltr\">bastion</bdi>."
+        },
+        {
+         "en": "<b>MCQ 13:</b>",
+         "ar": "السؤال ده جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">31</bdi>.",
+         "q": "In the ……-homed bastion host firewall configuration,\nif an intruder compromises the ……, he can by-pass\nthe bastion host.\n\na) double, packet-filtering router\nb) double, information server\nc) single, packet-filtering router\nd) single, information server"
+        },
+        {
+         "en": "Answer: <b>(c) single, packet-filtering router</b>",
+         "ar": "سلايد <bdi dir=\"ltr\">21</bdi>."
         }
        ],
        "cnt": "3 أسئلة مقالي و13 سؤال اختيار",

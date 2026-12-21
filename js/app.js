@@ -181,7 +181,7 @@
         const m = it.en.match(HEAD);
         let html = it.en;
         if (m) {
-          g = { title: m[2].trim(), intro: null, rows: [] };
+          g = { title: m[2].trim(), intro: null, q: it.q || null, rows: [] };
           groups.push(g);
           html = (m[1] || "") + it.en.slice(m[0].length);
           if (isBlank(html)) { g.intro = it.ar; return; }
@@ -243,6 +243,7 @@
       if (!M.table) M.groups.forEach((g) => {
         h += '<div class="block grp-b' + (q.kind === "prob" ? " prob" : " en-b") + '">';
         if (g.title) h += '<div class="gt">' + esc(g.title) + "</div>";
+        if (g.q) h += '<pre class="qpre gq">' + qHtml(g.q) + "</pre>";
         g.rows.forEach((r) => {
           if (r.prob) {
             h += '<div class="row' + (r.tag === "final" ? " final" : "") + '" data-i="' + r.i + '"><div class="body"><div class="rh"><span class="rn">' + r.n + '</span><span class="rt">' +

@@ -403,3 +403,4 @@ pre .sy{color:#8a4fd6}
 .qn{display:inline-block;background:var(--hlB);color:var(--acc);border-radius:6px;padding:0 5px;font-weight:700;line-height:1.35}
 pre strong,.row.li strong{font-weight:700}
 .qpre strong{color:var(--ink)}
+.block pre.gq{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:0 0 8px}
