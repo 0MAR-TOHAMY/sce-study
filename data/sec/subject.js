@@ -12,213 +12,6 @@ window.SUBJECT={
    "src": "SCE 422 CH 6.1 وCH 7، وفاينلات 2020 لـ 2026. الإجابات والشرح مولّدين ومتراجعين على السلايدز.",
    "stages": [
     {
-     "n": "نظري: الـ Double-DES والـ Triple-DES",
-     "b": [
-      {
-       "k": "ex",
-       "h": "قبل السؤال",
-       "list": [
-        "الـ <b><bdi dir=\"ltr\">Multiple encryption</bdi></b>: بدل ما نسيب <bdi dir=\"ltr\">DES</bdi>، بنشفّر بيه أكتر من مرة بمفاتيح مختلفة.",
-        "الـ <bdi dir=\"ltr\">MitM</bdi> هنا معناه <b><bdi dir=\"ltr\">Meet-in-the-Middle</bdi></b>: المهاجم بيقابل الطرفين في القيمة اللي في النص <bdi dir=\"ltr\">X</bdi>، ومش هو الـ <bdi dir=\"ltr\">Man-in-the-Middle</bdi> بتاع الشبكة."
-       ]
-      },
-      {
-       "k": "law",
-       "h": "المعادلات",
-       "tex": [
-        "C=E(K_2,\\ E(K_1,P))\\qquad X=E(K_1,P)=D(K_2,C)",
-        "C=E(K_1,\\ D(K_2,\\ E(K_1,P)))\\qquad P=D(K_1,\\ E(K_2,\\ D(K_1,C)))",
-        "C=E(K_3,\\ D(K_2,\\ E(K_1,P)))",
-        "\\text{2DES brute force: } 2^{112}",
-        "\\text{2DES MitM: } \\approx 2^{56}"
-       ]
-      },
-      {
-       "type": "theory",
-       "h": "الـ 2DES وهجوم MitM والـ 3DES",
-       "q": "(1) Why does double DES not give 112-bit security?\n    Describe the meet-in-the-middle attack.\n(2) Draw the encryption and decryption of triple DES\n    with two keys. Why is the middle stage a decryption?\n(3) Draw M = D(k3, E(k2, D(k1, C))).",
-       "items": [
-        {
-         "en": "<b>(1) Double DES and MitM:</b>",
-         "ar": "المجهود المتوقع <bdi dir=\"ltr\">2^112</bdi>، بس الهجوم بيخليه حوالي <bdi dir=\"ltr\">2^56</bdi>."
-        },
-        {
-         "en": "Double DES is C = E(K2, E(K1, P)). With two 56-bit keys a brute force attack needs 2^112 trials.",
-         "ar": "ده الحساب النظري لو جرّبت كل توافيق المفتاحين."
-        },
-        {
-         "en": "The attacker takes a known pair (P, C) and uses X = E(K1, P) = D(K2, C).",
-         "ar": "الـ <bdi dir=\"ltr\">X</bdi> هي القيمة اللي في النص بين التشفيرتين."
-        },
-        {
-         "en": "Encrypt P with all 2^56 values of K1 and store the results X in a table.",
-         "ar": "جدول فيه <bdi dir=\"ltr\">2^56</bdi> قيمة."
-        },
-        {
-         "en": "Decrypt C with all 2^56 values of K2 and look for a match in the table; a match gives K1 and K2.",
-         "ar": "أول تطابق بيدي المفتاحين المرشحين."
-        },
-        {
-         "en": "Test the two keys on a second (P, C) pair. Effort ≈ 2^56 + 2^56 = 2^57, about the same as breaking single DES. This holds for any symmetric cipher.",
-         "ar": "عشان كده الـ <bdi dir=\"ltr\">2DES</bdi> مش بيضيف أمان حقيقي، والحل التلات مراحل."
-        },
-        {
-         "en": "<b>(2) Triple DES with two keys:</b>",
-         "ar": "الشكل اللي <bdi dir=\"ltr\">ANSI X9.17</bdi> و<bdi dir=\"ltr\">ISO 8732</bdi> اعتمدوه."
-        },
-        {
-         "en": "Encryption: C = E(K1, D(K2, E(K1, P))). Decryption: P = D(K1, E(K2, D(K1, C))).",
-         "ar": "فك التشفير هو نفس السلسلة بالعكس، وكل <bdi dir=\"ltr\">E</bdi> بتبقى <bdi dir=\"ltr\">D</bdi>."
-        },
-        {
-         "en": "The middle stage is a decryption (E-D-E) only for compatibility: with K1 = K2 it works as single DES.",
-         "ar": "مش عشان الأمان، لأن <bdi dir=\"ltr\">E</bdi> و<bdi dir=\"ltr\">D</bdi> أمانهم واحد."
-        },
-        {
-         "en": "A MitM attack on two-key 3DES needs about 2^(2N); 3DES is about three times slower than DES. Three-key 3DES, C = E(K3, D(K2, E(K1, P))), is used by PGP and S/MIME.",
-         "ar": "دي النقط اللي بتيجي <bdi dir=\"ltr\">MCQ</bdi>."
-        },
-        {
-         "en": "<b>(3) Decryption with three keys:</b>",
-         "ar": "ارسمها بالترتيب اللي في السؤال بالظبط."
-        },
-        {
-         "en": "C → D(k1) → E(k2) → D(k3) → M.",
-         "ar": "فاينل <bdi dir=\"ltr\">2020</bdi> كتب المفاتيح بالترتيب ده، فمتغيّرهوش."
-        }
-       ],
-       "cnt": "جه مرتين: فاينل 2023-2024 س3 (جزء 3DES) وفاينل 2020 س5",
-       "lvl": 3
-      },
-      {
-       "k": "ex",
-       "h": "رسمة 3DES بمفتاحين (فوق التشفير وتحت فك التشفير)",
-       "html": "<svg viewBox=\"0 0 580 170\" width=\"100%\" style=\"max-width:580px;display:block;margin:auto;direction:ltr;font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--ink)\" role=\"img\"><defs><marker id=\"sar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0L10,5L0,10z\" fill=\"currentColor\"/></marker></defs><rect x=\"13\" y=\"25\" width=\"44\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"35\" y=\"40.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">P</text><rect x=\"110\" y=\"25\" width=\"80\" height=\"30\" rx=\"6\" fill=\"rgba(124,58,237,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"150\" y=\"40.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">E (K1)</text><rect x=\"250\" y=\"25\" width=\"80\" height=\"30\" rx=\"6\" fill=\"rgba(124,58,237,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"290\" y=\"40.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">D (K2)</text><rect x=\"390\" y=\"25\" width=\"80\" height=\"30\" rx=\"6\" fill=\"rgba(124,58,237,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"430\" y=\"40.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">E (K1)</text><rect x=\"523\" y=\"25\" width=\"44\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"545\" y=\"40.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">C</text><rect x=\"13\" y=\"115\" width=\"44\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"35\" y=\"130.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">C</text><rect x=\"110\" y=\"115\" width=\"80\" height=\"30\" rx=\"6\" fill=\"rgba(124,58,237,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"150\" y=\"130.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">D (K1)</text><rect x=\"250\" y=\"115\" width=\"80\" height=\"30\" rx=\"6\" fill=\"rgba(124,58,237,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"290\" y=\"130.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">E (K2)</text><rect x=\"390\" y=\"115\" width=\"80\" height=\"30\" rx=\"6\" fill=\"rgba(124,58,237,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"430\" y=\"130.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">D (K1)</text><rect x=\"523\" y=\"115\" width=\"44\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"545\" y=\"130.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">P</text><polyline points=\"58.0,40.0 109.0,40.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"191.0,40.0 249.0,40.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"331.0,40.0 389.0,40.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"471.0,40.0 522.0,40.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"58.0,130.0 109.0,130.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"191.0,130.0 249.0,130.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"331.0,130.0 389.0,130.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"471.0,130.0 522.0,130.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"290\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" opacity=\".7\">Encryption (top) — Decryption (bottom)</text></svg>"
-      },
-      {
-       "k": "fix",
-       "h": "خد بالك",
-       "list": [
-        "مجهود الـ <bdi dir=\"ltr\">MitM</bdi> على <bdi dir=\"ltr\">2DES</bdi> هو <bdi dir=\"ltr\">2^56</bdi> مش <bdi dir=\"ltr\">2^112</bdi>. والسؤال الـ <bdi dir=\"ltr\">MCQ</bdi> بيحط الاتنين في الاختيارات.",
-        "الـ <bdi dir=\"ltr\">D</bdi> اللي في النص سببها الـ <bdi dir=\"ltr\">compatibility</bdi> مع <bdi dir=\"ltr\">single DES</bdi>، مش زيادة الأمان."
-       ]
-      }
-     ]
-    },
-    {
-     "n": "نظري: الـ Modes ورسمها",
-     "b": [
-      {
-       "k": "law",
-       "h": "معادلات الـ Modes",
-       "tex": [
-        "\\text{ECB: } C_i=E(K,P_i)",
-        "\\text{CBC: } C_i=E(K,\\ P_i\\oplus C_{i-1}),\\quad C_0=IV",
-        "\\text{OFB: } O_i=E(K,O_{i-1}),\\ O_0=IV,\\quad C_i=P_i\\oplus O_i",
-        "\\text{CTR: } C_i=P_i\\oplus E(K,\\ \\text{Counter}_i)"
-       ]
-      },
-      {
-       "type": "theory",
-       "h": "صورة الـ ECB والـ nonce ورسمة الـ OFB",
-       "q": "An image encrypted with AES still shows its outline.\nAlice sends Bob a two-block message (128-bit blocks)\nwith AES-256 in OFB mode.\n(1) Which mode was used for the image? Why is it bad\n    for images? Draw its first two blocks.\n(2) Name three modes that give a better encrypted\n    image.\n(3) What is a nonce? How many bits does it need\n    here? How can Alice send it to Bob securely?\n(4) Draw OFB encryption and decryption and write the\n    number of bits on every element.\n(5) Compare CBC, OFB and CTR.",
-       "items": [
-        {
-         "en": "<b>(1) The image mode:</b>",
-         "ar": "الـ <bdi dir=\"ltr\">ECB</bdi> هو الـ <bdi dir=\"ltr\">mode</bdi> اللي مالوش أي ربط بين البلوكات."
-        },
-        {
-         "en": "ECB: every block is encrypted independently with the same key, so identical plaintext blocks give identical ciphertext blocks and the image outline stays visible.",
-         "ar": "الكلمة المهمة: <bdi dir=\"ltr\">same plaintext gives same ciphertext</bdi>."
-        },
-        {
-         "en": "ECB is suitable only for a few blocks, e.g. sending a session key.",
-         "ar": "عشان كده بيتقال إنه للبيانات القصيرة بس."
-        },
-        {
-         "en": "<b>(2) Better modes:</b>",
-         "ar": "أي <bdi dir=\"ltr\">mode</bdi> فيه <bdi dir=\"ltr\">IV</bdi> أو <bdi dir=\"ltr\">counter</bdi>."
-        },
-        {
-         "en": "CBC, OFB and CTR (CFB as well).",
-         "ar": "نفس الـ <bdi dir=\"ltr\">plaintext</bdi> بيدي <bdi dir=\"ltr\">ciphertext</bdi> مختلف."
-        },
-        {
-         "en": "<b>(3) The nonce:</b>",
-         "ar": "الفخ إنك تكتب <bdi dir=\"ltr\">256</bdi>."
-        },
-        {
-         "en": "A nonce (IV) is a number used only once. It must equal the block size: 128 bits (256 is the key size).",
-         "ar": "الـ <bdi dir=\"ltr\">IV</bdi> بيدخل الـ <bdi dir=\"ltr\">Encrypt</bdi> مكان البلوك، فطوله طول البلوك."
-        },
-        {
-         "en": "It is sent encrypted with ECB before the message, or it is a fixed value agreed by both sides.",
-         "ar": "لو اتبعت مكشوف، المهاجم يقدر يعدّل أول بلوك."
-        },
-        {
-         "en": "<b>(4) OFB:</b>",
-         "ar": "مفيش <bdi dir=\"ltr\">Decrypt</bdi> خالص في <bdi dir=\"ltr\">OFB</bdi>."
-        },
-        {
-         "en": "O1 = E(K, IV), O2 = E(K, O1); C1 = P1 ⊕ O1, C2 = P2 ⊕ O2 (IV, O, P, C: 128 bits; K: 256 bits).",
-         "ar": "اكتب الـ <bdi dir=\"ltr\">128</bdi> على كل بلوك والـ <bdi dir=\"ltr\">256</bdi> على المفتاح بس."
-        },
-        {
-         "en": "Bob builds the same O1, O2 from the IV with the encryption function and computes P1 = C1 ⊕ O1, P2 = C2 ⊕ O2.",
-         "ar": "الـ <bdi dir=\"ltr\">O</bdi> بيتحسب مقدمًا لأنه مش معتمد على الرسالة."
-        },
-        {
-         "en": "<b>(5) Comparison:</b>",
-         "ar": "النقط دي بتيجي <bdi dir=\"ltr\">MCQ</bdi> كل سنة."
-        },
-        {
-         "en": "CBC: each block is XORed with the previous ciphertext; used for bulk data and authentication; a block mode, not a stream mode.",
-         "ar": "الـ <bdi dir=\"ltr\">CBC</bdi> مش بيحوّل لـ <bdi dir=\"ltr\">stream</bdi>."
-        },
-        {
-         "en": "OFB: a stream mode; the feedback is independent of the message, bit errors do not propagate, the IV must be unique; good for noisy channels.",
-         "ar": "لو الـ <bdi dir=\"ltr\">IV</bdi> اتكرر بتنكشف الـ <bdi dir=\"ltr\">outputs</bdi>."
-        },
-        {
-         "en": "CTR: a stream mode; parallel encryption, random access, preprocessing and provable security; good for bursty high-speed links; key and counter must never repeat.",
-         "ar": "الـ <bdi dir=\"ltr\">CTR</bdi> والـ <bdi dir=\"ltr\">OFB</bdi> بيستخدموا <bdi dir=\"ltr\">Encrypt</bdi> بس في الاتجاهين."
-        }
-       ],
-       "cnt": "جه مرتين: فاينل 2023-2024 س2 وس3، وفاينل 2020 س4",
-       "lvl": 3
-      },
-      {
-       "k": "ex",
-       "h": "الـ ECB: أول بلوكين",
-       "html": "<svg viewBox=\"0 0 460 175\" width=\"100%\" style=\"max-width:460px;display:block;margin:auto;direction:ltr;font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--ink)\" role=\"img\"><defs><marker id=\"sar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0L10,5L0,10z\" fill=\"currentColor\"/></marker></defs><rect x=\"75\" y=\"10\" width=\"70\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"110\" y=\"25.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">P1</text><rect x=\"10\" y=\"73\" width=\"40\" height=\"30\" rx=\"6\" fill=\"rgba(217,119,6,.14)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"30\" y=\"88.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">K</text><rect x=\"70\" y=\"73\" width=\"80\" height=\"30\" rx=\"6\" fill=\"rgba(124,58,237,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"110\" y=\"88.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">Encrypt</text><rect x=\"75\" y=\"135\" width=\"70\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"110\" y=\"150.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">C1</text><rect x=\"305\" y=\"10\" width=\"70\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"340\" y=\"25.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">P2</text><rect x=\"240\" y=\"73\" width=\"40\" height=\"30\" rx=\"6\" fill=\"rgba(217,119,6,.14)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"260\" y=\"88.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">K</text><rect x=\"300\" y=\"73\" width=\"80\" height=\"30\" rx=\"6\" fill=\"rgba(124,58,237,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"340\" y=\"88.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">Encrypt</text><rect x=\"305\" y=\"135\" width=\"70\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"340\" y=\"150.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">C2</text><polyline points=\"110.0,41.0 110.0,72.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"51.0,88.0 69.0,88.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"110.0,104.0 110.0,134.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"340.0,41.0 340.0,72.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"281.0,88.0 299.0,88.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"340.0,104.0 340.0,134.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/></svg>"
-      },
-      {
-       "k": "ex",
-       "h": "الـ CBC: أول بلوكين",
-       "html": "<svg viewBox=\"0 0 470 200\" width=\"100%\" style=\"max-width:470px;display:block;margin:auto;direction:ltr;font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--ink)\" role=\"img\"><defs><marker id=\"sar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0L10,5L0,10z\" fill=\"currentColor\"/></marker></defs><rect x=\"85\" y=\"7\" width=\"70\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"120\" y=\"22.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">P1</text><rect x=\"12\" y=\"51\" width=\"46\" height=\"30\" rx=\"6\" fill=\"rgba(217,119,6,.14)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"35\" y=\"66.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">IV</text><circle cx=\"120\" cy=\"66\" r=\"13\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"120\" y=\"66.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">⊕</text><rect x=\"20\" y=\"103\" width=\"40\" height=\"30\" rx=\"6\" fill=\"rgba(217,119,6,.14)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"40\" y=\"118.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">K</text><rect x=\"80\" y=\"103\" width=\"80\" height=\"30\" rx=\"6\" fill=\"rgba(124,58,237,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"120\" y=\"118.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">Encrypt</text><rect x=\"85\" y=\"160\" width=\"70\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"120\" y=\"175.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">C1</text><rect x=\"325\" y=\"7\" width=\"70\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"360\" y=\"22.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">P2</text><circle cx=\"360\" cy=\"66\" r=\"13\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"360\" y=\"66.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">⊕</text><rect x=\"260\" y=\"103\" width=\"40\" height=\"30\" rx=\"6\" fill=\"rgba(217,119,6,.14)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"280\" y=\"118.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">K</text><rect x=\"320\" y=\"103\" width=\"80\" height=\"30\" rx=\"6\" fill=\"rgba(124,58,237,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"360\" y=\"118.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">Encrypt</text><rect x=\"325\" y=\"160\" width=\"70\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"360\" y=\"175.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">C2</text><polyline points=\"120.0,38.0 120.0,52.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"59.0,66.0 106.0,66.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"120.0,80.0 120.0,102.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"61.0,118.0 79.0,118.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"120.0,134.0 120.0,159.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"360.0,38.0 360.0,52.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"360.0,80.0 360.0,102.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"301.0,118.0 319.0,118.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"360.0,134.0 360.0,159.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"156.0,175.0 215.0,175.0 215.0,66.0 346.0,66.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"237\" y=\"111.5\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">C1</text></svg>"
-      },
-      {
-       "k": "ex",
-       "h": "الـ OFB: أول بلوكين",
-       "html": "<svg viewBox=\"0 0 470 205\" width=\"100%\" style=\"max-width:470px;display:block;margin:auto;direction:ltr;font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--ink)\" role=\"img\"><defs><marker id=\"sar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0L10,5L0,10z\" fill=\"currentColor\"/></marker></defs><rect x=\"72\" y=\"7\" width=\"96\" height=\"30\" rx=\"6\" fill=\"rgba(217,119,6,.14)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"120\" y=\"22.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">IV (Nonce)</text><rect x=\"15\" y=\"60\" width=\"40\" height=\"30\" rx=\"6\" fill=\"rgba(217,119,6,.14)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"35\" y=\"75.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">K</text><rect x=\"80\" y=\"60\" width=\"80\" height=\"30\" rx=\"6\" fill=\"rgba(124,58,237,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"120\" y=\"75.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">Encrypt</text><rect x=\"12\" y=\"113\" width=\"46\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"35\" y=\"128.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">P1</text><circle cx=\"120\" cy=\"128\" r=\"13\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"120\" y=\"128.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">⊕</text><rect x=\"85\" y=\"167\" width=\"70\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"120\" y=\"182.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">C1</text><rect x=\"340\" y=\"7\" width=\"40\" height=\"30\" rx=\"6\" fill=\"rgba(217,119,6,.14)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"360\" y=\"22.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">K</text><rect x=\"320\" y=\"60\" width=\"80\" height=\"30\" rx=\"6\" fill=\"rgba(124,58,237,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"360\" y=\"75.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">Encrypt</text><rect x=\"252\" y=\"113\" width=\"46\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"275\" y=\"128.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">P2</text><circle cx=\"360\" cy=\"128\" r=\"13\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"360\" y=\"128.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">⊕</text><rect x=\"325\" y=\"167\" width=\"70\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"360\" y=\"182.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">C2</text><polyline points=\"120.0,38.0 120.0,59.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"56.0,75.0 79.0,75.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"120.0,91.0 120.0,114.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"136\" y=\"102.5\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">O1</text><polyline points=\"59.0,128.0 106.0,128.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"120.0,142.0 120.0,166.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"161.0,75.0 319.0,75.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"240\" y=\"66.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">O1 (feedback)</text><polyline points=\"360.0,38.0 360.0,59.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"360.0,91.0 360.0,114.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"376\" y=\"102.5\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">O2</text><polyline points=\"299.0,128.0 346.0,128.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"360.0,142.0 360.0,166.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/></svg>"
-      },
-      {
-       "k": "ex",
-       "h": "الـ CTR: أول بلوكين",
-       "html": "<svg viewBox=\"0 0 470 205\" width=\"100%\" style=\"max-width:470px;display:block;margin:auto;direction:ltr;font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--ink)\" role=\"img\"><defs><marker id=\"sar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0L10,5L0,10z\" fill=\"currentColor\"/></marker></defs><rect x=\"80\" y=\"7\" width=\"80\" height=\"30\" rx=\"6\" fill=\"rgba(217,119,6,.14)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"120\" y=\"22.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">Counter</text><rect x=\"15\" y=\"60\" width=\"40\" height=\"30\" rx=\"6\" fill=\"rgba(217,119,6,.14)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"35\" y=\"75.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">K</text><rect x=\"80\" y=\"60\" width=\"80\" height=\"30\" rx=\"6\" fill=\"rgba(124,58,237,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"120\" y=\"75.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">Encrypt</text><rect x=\"12\" y=\"113\" width=\"46\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"35\" y=\"128.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">P1</text><circle cx=\"120\" cy=\"128\" r=\"13\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"120\" y=\"128.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">⊕</text><rect x=\"85\" y=\"167\" width=\"70\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"120\" y=\"182.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">C1</text><rect x=\"310\" y=\"7\" width=\"100\" height=\"30\" rx=\"6\" fill=\"rgba(217,119,6,.14)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"360\" y=\"22.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">Counter + 1</text><rect x=\"255\" y=\"60\" width=\"40\" height=\"30\" rx=\"6\" fill=\"rgba(217,119,6,.14)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"275\" y=\"75.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">K</text><rect x=\"320\" y=\"60\" width=\"80\" height=\"30\" rx=\"6\" fill=\"rgba(124,58,237,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"360\" y=\"75.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">Encrypt</text><rect x=\"252\" y=\"113\" width=\"46\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"275\" y=\"128.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">P2</text><circle cx=\"360\" cy=\"128\" r=\"13\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"360\" y=\"128.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">⊕</text><rect x=\"325\" y=\"167\" width=\"70\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"360\" y=\"182.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">C2</text><polyline points=\"120.0,38.0 120.0,59.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"56.0,75.0 79.0,75.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"120.0,91.0 120.0,114.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"136\" y=\"102.5\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">O1</text><polyline points=\"59.0,128.0 106.0,128.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"120.0,142.0 120.0,166.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"360.0,38.0 360.0,59.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"296.0,75.0 319.0,75.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"360.0,91.0 360.0,114.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"376\" y=\"102.5\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">O2</text><polyline points=\"299.0,128.0 346.0,128.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"360.0,142.0 360.0,166.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/></svg>"
-      },
-      {
-       "k": "fix",
-       "h": "خد بالك",
-       "list": [
-        "طول الـ <bdi dir=\"ltr\">IV =</bdi> طول البلوك <bdi dir=\"ltr\">(128</bdi> في <bdi dir=\"ltr\">AES</bdi>)، مهما كان طول المفتاح.",
-        "الـ <bdi dir=\"ltr\">stream modes</bdi> هي <bdi dir=\"ltr\">CFB</bdi> و<bdi dir=\"ltr\">OFB</bdi> و<bdi dir=\"ltr\">CTR</bdi> بس. الـ <bdi dir=\"ltr\">ECB</bdi> والـ <bdi dir=\"ltr\">CBC</bdi> عمرهم ما يبقوا إجابة «<bdi dir=\"ltr\">converts a block cipher into a stream cipher</bdi>».",
-        "الـ <bdi dir=\"ltr\">parallel</bdi> والـ <bdi dir=\"ltr\">random access</bdi> للـ <bdi dir=\"ltr\">CTR</bdi> بس. الـ <bdi dir=\"ltr\">OFB</bdi> تسلسلي."
-       ]
-      }
-     ]
-    },
-    {
      "n": "عملي: معادلة فك تشفير الـ CTR",
      "b": [
       {
@@ -248,8 +41,54 @@ window.SUBJECT={
      ]
     },
     {
-     "n": "نظري: الأرقام العشوائية والـ Stream ciphers",
+     "n": "أسئلة النظري والاختيار",
      "b": [
+      {
+       "k": "ex",
+       "h": "قبل السؤال",
+       "list": [
+        "الـ <b><bdi dir=\"ltr\">Multiple encryption</bdi></b>: بدل ما نسيب <bdi dir=\"ltr\">DES</bdi>، بنشفّر بيه أكتر من مرة بمفاتيح مختلفة.",
+        "الـ <bdi dir=\"ltr\">MitM</bdi> هنا معناه <b><bdi dir=\"ltr\">Meet-in-the-Middle</bdi></b>: المهاجم بيقابل الطرفين في القيمة اللي في النص <bdi dir=\"ltr\">X</bdi>، ومش هو الـ <bdi dir=\"ltr\">Man-in-the-Middle</bdi> بتاع الشبكة."
+       ]
+      },
+      {
+       "k": "law",
+       "h": "المعادلات",
+       "tex": [
+        "C=E(K_2,\\ E(K_1,P))\\qquad X=E(K_1,P)=D(K_2,C)",
+        "C=E(K_1,\\ D(K_2,\\ E(K_1,P)))\\qquad P=D(K_1,\\ E(K_2,\\ D(K_1,C)))",
+        "C=E(K_3,\\ D(K_2,\\ E(K_1,P)))",
+        "\\text{2DES brute force: } 2^{112}",
+        "\\text{2DES MitM: } \\approx 2^{56}"
+       ]
+      },
+      {
+       "k": "fix",
+       "h": "خد بالك",
+       "list": [
+        "مجهود الـ <bdi dir=\"ltr\">MitM</bdi> على <bdi dir=\"ltr\">2DES</bdi> هو <bdi dir=\"ltr\">2^56</bdi> مش <bdi dir=\"ltr\">2^112</bdi>. والسؤال الـ <bdi dir=\"ltr\">MCQ</bdi> بيحط الاتنين في الاختيارات.",
+        "الـ <bdi dir=\"ltr\">D</bdi> اللي في النص سببها الـ <bdi dir=\"ltr\">compatibility</bdi> مع <bdi dir=\"ltr\">single DES</bdi>، مش زيادة الأمان."
+       ]
+      },
+      {
+       "k": "law",
+       "h": "معادلات الـ Modes",
+       "tex": [
+        "\\text{ECB: } C_i=E(K,P_i)",
+        "\\text{CBC: } C_i=E(K,\\ P_i\\oplus C_{i-1}),\\quad C_0=IV",
+        "\\text{OFB: } O_i=E(K,O_{i-1}),\\ O_0=IV,\\quad C_i=P_i\\oplus O_i",
+        "\\text{CTR: } C_i=P_i\\oplus E(K,\\ \\text{Counter}_i)"
+       ]
+      },
+      {
+       "k": "fix",
+       "h": "خد بالك",
+       "list": [
+        "طول الـ <bdi dir=\"ltr\">IV =</bdi> طول البلوك <bdi dir=\"ltr\">(128</bdi> في <bdi dir=\"ltr\">AES</bdi>)، مهما كان طول المفتاح.",
+        "الـ <bdi dir=\"ltr\">stream modes</bdi> هي <bdi dir=\"ltr\">CFB</bdi> و<bdi dir=\"ltr\">OFB</bdi> و<bdi dir=\"ltr\">CTR</bdi> بس. الـ <bdi dir=\"ltr\">ECB</bdi> والـ <bdi dir=\"ltr\">CBC</bdi> عمرهم ما يبقوا إجابة «<bdi dir=\"ltr\">converts a block cipher into a stream cipher</bdi>».",
+        "الـ <bdi dir=\"ltr\">parallel</bdi> والـ <bdi dir=\"ltr\">random access</bdi> للـ <bdi dir=\"ltr\">CTR</bdi> بس. الـ <bdi dir=\"ltr\">OFB</bdi> تسلسلي."
+       ]
+      },
       {
        "k": "law",
        "h": "معادلات الـ PRNG",
@@ -261,12 +100,120 @@ window.SUBJECT={
       },
       {
        "type": "theory",
-       "h": "الـ PRNG والـ Stream cipher",
-       "q": "(1) List the uses of random numbers in cryptography\n    and their two requirements.\n(2) What is a PRNG? State its requirements.\n(3) How can a block cipher be used as a PRNG?\n(4) State the design considerations of a stream\n    cipher. What is RC4?",
+       "h": "أسئلة النظري والاختيار — الـ Modes والـ PRNG",
+       "q": "Q1\n(1) Why does double DES not give 112-bit security?\n    Describe the meet-in-the-middle attack.\n(2) Draw the encryption and decryption of triple DES\n    with two keys. Why is the middle stage a decryption?\n(3) Draw M = D(k3, E(k2, D(k1, C))).\n\nQ2\nAn image encrypted with AES still shows its outline.\nAlice sends Bob a two-block message (128-bit blocks)\nwith AES-256 in OFB mode.\n(1) Which mode was used for the image? Why is it bad\n    for images? Draw its first two blocks.\n(2) Name three modes that give a better encrypted\n    image.\n(3) What is a nonce? How many bits does it need\n    here? How can Alice send it to Bob securely?\n(4) Draw OFB encryption and decryption and write the\n    number of bits on every element.\n(5) Compare CBC, OFB and CTR.\n\nQ3\n(1) List the uses of random numbers in cryptography\n    and their two requirements.\n(2) What is a PRNG? State its requirements.\n(3) How can a block cipher be used as a PRNG?\n(4) State the design considerations of a stream\n    cipher. What is RC4?\n\nMCQ (18)\n\n1) To break the two keys of a double DES encryption\n   system, a brute force attack takes O(2^x) steps and\n   the MitM attack takes O(2^y) steps. {DES key size is\n   56 bits}\n\n   a) x=56, y=112\n   b) x=112, y=112\n   c) x=112, y=56\n   d) x=56, y=56\n\n2) In the …… encryption mode, each block is encoded\n   independently of the other blocks. This mode is ……\n   to send an image securely.\n\n   a) CTR, good\n   b) ECB, good\n   c) CTR, bad\n   d) ECB, bad\n\n3) What is the name of the encryption mode shown in the\n   diagram? (IV ⊕ P1 → Encrypt → C1, and C1 feeds the\n   next ⊕)\n\n   a) ECB\n   b) CBC\n   c) CTR\n   d) OFB\n\n4) The …… encryption mode converts a block cipher into\n   a stream cipher.\n\n   a) ECB\n   b) CBC\n   c) CTR\n   d) All of the above\n\n5) The …… encryption mode converts a block cipher into\n   a stream cipher.\n\n   a) CBC\n   b) OFB\n   c) ECB\n   d) all of the above\n\n6) Which encryption mode(s) needs an IV (nonce) that\n   must be unique for each use?\n\n   a) ECB\n   b) CBC\n   c) CTR\n   d) both b and c\n\n7) Encryption is done by XORing plaintext blocks with\n   random bits in the …… mode(s).\n\n   a) ECB\n   b) CBC\n   c) CTR\n   d) both b and c\n\n8) Which encryption mode can do parallel encryptions\n   and is good for bursty high speed links?\n\n   a) ECB\n   b) CBC\n   c) CTR\n   d) OFB\n\n9) A message is encrypted using the triple-DES\n   arrangement with …… keys each having N bits. To do\n   an MitM attack on this message, an attacker needs a\n   computing effort in the order of …… to break the\n   encryption.\n\n   a) two, 2^N\n   b) two, 2^(2N)\n   c) three, 2^N\n   d) three, 2^(2N)\n\n10) The attack on …… DES is possible with almost the\n   same computing effort as breaking a single DES. This\n   is a characteristic for ……\n\n   a) double, DES only\n   b) double, any symmetric encryption\n   c) triple, DES only\n   d) triple, any symmetric encryption\n\n11) The …… mode allows random access to encrypted data\n   blocks.\n\n   a) ECB\n   b) CBC\n   c) CTR\n   d) OFB\n\n12) The …… encryption mode provides high speed by\n   allowing to do parallel processing using high\n   performance parallel computers.\n\n   a) OFB\n   b) CTR\n   c) CBC\n   d) both (a) and (b)\n\n13) What is the name of the encryption mode shown in the\n   diagram? (Nonce → Encrypt → output feeds the next\n   Encrypt, and output ⊕ P gives C)\n\n   a) ECB\n   b) CBC\n   c) CTR\n   d) OFB\n\n14) Block encryption and decryption in the …… mode,\n   requires only the use of the block encryption\n   algorithm, and the block decryption algorithm is not\n   needed any more.\n\n   a) CBC\n   b) OFB\n   c) CTR\n   d) both a and b\n\n15) Pseudorandom numbers are created by Pseudorandom\n   Number Generators (PRNGs) that use …… algorithmic\n   techniques. They are not truly random, but they must\n   pass many …… of randomness.\n\n   a) random, tests\n   b) deterministic, tests\n   c) random, ways\n   d) deterministic, ways\n\n16) For creating session keys from master key in\n   cryptographic applications, a block cipher can be\n   used to generate random numbers using the …… mode.\n\n   a) CTR\n   b) OFB\n   c) CBC\n   d) both a and b\n\n17) …… number generators often use …… algorithmic\n   techniques to create “random numbers”. They can pass\n   many tests of randomness.\n\n   a) pseudorandom, deterministic\n   b) true, deterministic\n   c) pseudorandom, probabilistic\n   d) true, probabilistic\n\n18) The equation {Xi = EK[Xi-1]} describes a\n   pseudorandom number generator PRNG that uses the ……\n   encryption mode.\n\n   a) ECB\n   b) CBC\n   c) CTR\n   d) OFB",
        "items": [
         {
-         "en": "<b>(1) Uses and requirements:</b>",
-         "ar": "أول سلايدات <bdi dir=\"ltr\">CH 7</bdi>."
+         "en": "<b>Q1 · (1) Double DES and MitM:</b>",
+         "ar": "الـ <bdi dir=\"ltr\">2DES</bdi> وهجوم <bdi dir=\"ltr\">MitM</bdi> والـ <bdi dir=\"ltr\">3DES</bdi> — جه مرتين: فاينل <bdi dir=\"ltr\">2023-2024</bdi> س<bdi dir=\"ltr\">3</bdi> (جزء <bdi dir=\"ltr\">3DES</bdi>) وفاينل <bdi dir=\"ltr\">2020</bdi> س<bdi dir=\"ltr\">5</bdi>. المجهود المتوقع <bdi dir=\"ltr\">2^112</bdi>، بس الهجوم بيخليه حوالي <bdi dir=\"ltr\">2^56</bdi>."
+        },
+        {
+         "en": "Double DES is C = E(K2, E(K1, P)). With two 56-bit keys a brute force attack needs 2^112 trials.",
+         "ar": "ده الحساب النظري لو جرّبت كل توافيق المفتاحين."
+        },
+        {
+         "en": "The attacker takes a known pair (P, C) and uses X = E(K1, P) = D(K2, C).",
+         "ar": "الـ <bdi dir=\"ltr\">X</bdi> هي القيمة اللي في النص بين التشفيرتين."
+        },
+        {
+         "en": "Encrypt P with all 2^56 values of K1 and store the results X in a table.",
+         "ar": "جدول فيه <bdi dir=\"ltr\">2^56</bdi> قيمة."
+        },
+        {
+         "en": "Decrypt C with all 2^56 values of K2 and look for a match in the table; a match gives K1 and K2.",
+         "ar": "أول تطابق بيدي المفتاحين المرشحين."
+        },
+        {
+         "en": "Test the two keys on a second (P, C) pair. Effort ≈ 2^56 + 2^56 = 2^57, about the same as breaking single DES. This holds for any symmetric cipher.",
+         "ar": "عشان كده الـ <bdi dir=\"ltr\">2DES</bdi> مش بيضيف أمان حقيقي، والحل التلات مراحل."
+        },
+        {
+         "en": "<b>Q1 (2) Triple DES with two keys:</b>",
+         "ar": "الشكل اللي <bdi dir=\"ltr\">ANSI X9.17</bdi> و<bdi dir=\"ltr\">ISO 8732</bdi> اعتمدوه."
+        },
+        {
+         "en": "Encryption: C = E(K1, D(K2, E(K1, P))). Decryption: P = D(K1, E(K2, D(K1, C))).",
+         "ar": "فك التشفير هو نفس السلسلة بالعكس، وكل <bdi dir=\"ltr\">E</bdi> بتبقى <bdi dir=\"ltr\">D</bdi>."
+        },
+        {
+         "en": "The middle stage is a decryption (E-D-E) only for compatibility: with K1 = K2 it works as single DES.",
+         "ar": "مش عشان الأمان، لأن <bdi dir=\"ltr\">E</bdi> و<bdi dir=\"ltr\">D</bdi> أمانهم واحد."
+        },
+        {
+         "en": "A MitM attack on two-key 3DES needs about 2^(2N); 3DES is about three times slower than DES. Three-key 3DES, C = E(K3, D(K2, E(K1, P))), is used by PGP and S/MIME.",
+         "ar": "دي النقط اللي بتيجي <bdi dir=\"ltr\">MCQ</bdi>."
+        },
+        {
+         "en": "<b>Q1 (3) Decryption with three keys:</b>",
+         "ar": "ارسمها بالترتيب اللي في السؤال بالظبط."
+        },
+        {
+         "en": "C → D(k1) → E(k2) → D(k3) → M.",
+         "ar": "فاينل <bdi dir=\"ltr\">2020</bdi> كتب المفاتيح بالترتيب ده، فمتغيّرهوش."
+        },
+        {
+         "en": "<b>Q2 · (1) The image mode:</b>",
+         "ar": "صورة الـ <bdi dir=\"ltr\">ECB</bdi> والـ <bdi dir=\"ltr\">nonce</bdi> ورسمة الـ <bdi dir=\"ltr\">OFB</bdi> — جه مرتين: فاينل <bdi dir=\"ltr\">2023-2024</bdi> س<bdi dir=\"ltr\">2</bdi> وس<bdi dir=\"ltr\">3</bdi>، وفاينل <bdi dir=\"ltr\">2020</bdi> س<bdi dir=\"ltr\">4</bdi>. الـ <bdi dir=\"ltr\">ECB</bdi> هو الـ <bdi dir=\"ltr\">mode</bdi> اللي مالوش أي ربط بين البلوكات."
+        },
+        {
+         "en": "ECB: every block is encrypted independently with the same key, so identical plaintext blocks give identical ciphertext blocks and the image outline stays visible.",
+         "ar": "الكلمة المهمة: <bdi dir=\"ltr\">same plaintext gives same ciphertext</bdi>."
+        },
+        {
+         "en": "ECB is suitable only for a few blocks, e.g. sending a session key.",
+         "ar": "عشان كده بيتقال إنه للبيانات القصيرة بس."
+        },
+        {
+         "en": "<b>Q2 (2) Better modes:</b>",
+         "ar": "أي <bdi dir=\"ltr\">mode</bdi> فيه <bdi dir=\"ltr\">IV</bdi> أو <bdi dir=\"ltr\">counter</bdi>."
+        },
+        {
+         "en": "CBC, OFB and CTR (CFB as well).",
+         "ar": "نفس الـ <bdi dir=\"ltr\">plaintext</bdi> بيدي <bdi dir=\"ltr\">ciphertext</bdi> مختلف."
+        },
+        {
+         "en": "<b>Q2 (3) The nonce:</b>",
+         "ar": "الفخ إنك تكتب <bdi dir=\"ltr\">256</bdi>."
+        },
+        {
+         "en": "A nonce (IV) is a number used only once. It must equal the block size: 128 bits (256 is the key size).",
+         "ar": "الـ <bdi dir=\"ltr\">IV</bdi> بيدخل الـ <bdi dir=\"ltr\">Encrypt</bdi> مكان البلوك، فطوله طول البلوك."
+        },
+        {
+         "en": "It is sent encrypted with ECB before the message, or it is a fixed value agreed by both sides.",
+         "ar": "لو اتبعت مكشوف، المهاجم يقدر يعدّل أول بلوك."
+        },
+        {
+         "en": "<b>Q2 (4) OFB:</b>",
+         "ar": "مفيش <bdi dir=\"ltr\">Decrypt</bdi> خالص في <bdi dir=\"ltr\">OFB</bdi>."
+        },
+        {
+         "en": "O1 = E(K, IV), O2 = E(K, O1); C1 = P1 ⊕ O1, C2 = P2 ⊕ O2 (IV, O, P, C: 128 bits; K: 256 bits).",
+         "ar": "اكتب الـ <bdi dir=\"ltr\">128</bdi> على كل بلوك والـ <bdi dir=\"ltr\">256</bdi> على المفتاح بس."
+        },
+        {
+         "en": "Bob builds the same O1, O2 from the IV with the encryption function and computes P1 = C1 ⊕ O1, P2 = C2 ⊕ O2.",
+         "ar": "الـ <bdi dir=\"ltr\">O</bdi> بيتحسب مقدمًا لأنه مش معتمد على الرسالة."
+        },
+        {
+         "en": "<b>Q2 (5) Comparison:</b>",
+         "ar": "النقط دي بتيجي <bdi dir=\"ltr\">MCQ</bdi> كل سنة."
+        },
+        {
+         "en": "CBC: each block is XORed with the previous ciphertext; used for bulk data and authentication; a block mode, not a stream mode.",
+         "ar": "الـ <bdi dir=\"ltr\">CBC</bdi> مش بيحوّل لـ <bdi dir=\"ltr\">stream</bdi>."
+        },
+        {
+         "en": "OFB: a stream mode; the feedback is independent of the message, bit errors do not propagate, the IV must be unique; good for noisy channels.",
+         "ar": "لو الـ <bdi dir=\"ltr\">IV</bdi> اتكرر بتنكشف الـ <bdi dir=\"ltr\">outputs</bdi>."
+        },
+        {
+         "en": "CTR: a stream mode; parallel encryption, random access, preprocessing and provable security; good for bursty high-speed links; key and counter must never repeat.",
+         "ar": "الـ <bdi dir=\"ltr\">CTR</bdi> والـ <bdi dir=\"ltr\">OFB</bdi> بيستخدموا <bdi dir=\"ltr\">Encrypt</bdi> بس في الاتجاهين."
+        },
+        {
+         "en": "<b>Q3 · (1) Uses and requirements:</b>",
+         "ar": "الـ <bdi dir=\"ltr\">PRNG</bdi> والـ <bdi dir=\"ltr\">Stream cipher</bdi> — سؤال متوقع من السلايدز (مجاش مكتوب قبل كده). أول سلايدات <bdi dir=\"ltr\">CH 7</bdi>."
         },
         {
          "en": "Uses: nonces in authentication protocols (to prevent replay), session keys, public-key generation and the keystream of a one-time pad.",
@@ -277,7 +224,7 @@ window.SUBJECT={
          "ar": "يعني ماتقدرش تتوقع اللي جاي من اللي فات."
         },
         {
-         "en": "<b>(2) PRNG:</b>",
+         "en": "<b>Q3 (2) PRNG:</b>",
          "ar": "الكلمة المهمة: <bdi dir=\"ltr\">deterministic</bdi>."
         },
         {
@@ -289,7 +236,7 @@ window.SUBJECT={
          "ar": "لو المهاجم عرف الـ <bdi dir=\"ltr\">seed</bdi> هيعرف الـ <bdi dir=\"ltr\">output</bdi> كله."
         },
         {
-         "en": "<b>(3) Block cipher as a PRNG:</b>",
+         "en": "<b>Q3 (3) Block cipher as a PRNG:</b>",
          "ar": "غالبًا عشان نعمل <bdi dir=\"ltr\">session keys</bdi> من <bdi dir=\"ltr\">master key</bdi>."
         },
         {
@@ -301,7 +248,7 @@ window.SUBJECT={
          "ar": "تغيير <bdi dir=\"ltr\">bit</bdi> واحد بيغيّر الـ <bdi dir=\"ltr\">output</bdi> كتير."
         },
         {
-         "en": "<b>(4) Stream cipher:</b>",
+         "en": "<b>Q3 (4) Stream cipher:</b>",
          "ar": "بيشتغل <bdi dir=\"ltr\">bit by bit</bdi>."
         },
         {
@@ -315,249 +262,111 @@ window.SUBJECT={
         {
          "en": "RC4: designed by Ron Rivest (RSA DSI); variable key size, byte-oriented, used in SSL/TLS.",
          "ar": "بتيجي معلومة <bdi dir=\"ltr\">MCQ</bdi>."
-        }
-       ],
-       "cnt": "سؤال متوقع من السلايدز (مجاش مكتوب قبل كده)",
-       "lvl": 3
-      }
-     ]
-    },
-    {
-     "n": "أسئلة الاختيار: الـ Modes والـ PRNG",
-     "b": [
-      {
-       "type": "theory",
-       "h": "اختيار 1 — الـ Modes",
-       "q": "To break the two keys of a double DES encryption\nsystem, a brute force attack takes O(2^x) steps and\nthe MitM attack takes O(2^y) steps. {DES key size is\n56 bits}\n\na) x=56, y=112\nb) x=112, y=112\nc) x=112, y=56\nd) x=56, y=56",
-       "items": [
+        },
         {
-         "en": "Answer: <b>(c) x=112, y=56</b>",
-         "ar": "الـ <bdi dir=\"ltr\">brute force</bdi> على مفتاحين بياخد <bdi dir=\"ltr\"><code>2^112</code></bdi>، والـ <bdi dir=\"ltr\">MitM</bdi> بياخد <bdi dir=\"ltr\"><code>2^56</code></bdi> (سلايد <bdi dir=\"ltr\">5</bdi>)."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2026 س1",
-       "lvl": 2
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 2 — الـ Modes",
-       "q": "In the …… encryption mode, each block is encoded\nindependently of the other blocks. This mode is ……\nto send an image securely.\n\na) CTR, good\nb) ECB, good\nc) CTR, bad\nd) ECB, bad",
-       "items": [
+         "en": "<b>MCQ:</b>",
+         "ar": "أسئلة الاختيار من الامتحانات اللي فاتت، وجنب كل واحد السنين اللي جه فيها."
+        },
         {
-         "en": "Answer: <b>(d) ECB, bad</b>",
-         "ar": "الـ <bdi dir=\"ltr\">ECB</bdi> بيشفر كل بلوك لوحده، فنفس الـ <bdi dir=\"ltr\">plaintext</bdi> بيدي نفس الـ <bdi dir=\"ltr\">ciphertext</bdi>، والصورة بتبان."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2026 س2",
-       "lvl": 2
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 3 — الـ Modes",
-       "q": "What is the name of the encryption mode shown in the\ndiagram? (IV ⊕ P1 → Encrypt → C1, and C1 feeds the\nnext ⊕)\n\na) ECB\nb) CBC\nc) CTR\nd) OFB",
-       "items": [
+         "en": "1) <b>(c) x=112, y=56</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">1</bdi>. الـ <bdi dir=\"ltr\">brute force</bdi> على مفتاحين بياخد <bdi dir=\"ltr\"><code>2^112</code></bdi>، والـ <bdi dir=\"ltr\">MitM</bdi> بياخد <bdi dir=\"ltr\"><code>2^56</code></bdi> (سلايد <bdi dir=\"ltr\">5</bdi>)."
+        },
         {
-         "en": "Answer: <b>(b) CBC</b>",
-         "ar": "الـ <bdi dir=\"ltr\">IV</bdi> بيدخل <bdi dir=\"ltr\">XOR</bdi> مع <bdi dir=\"ltr\">P1</bdi> قبل الـ <bdi dir=\"ltr\">Encrypt</bdi>، والـ <bdi dir=\"ltr\">C1</bdi> بيتوصل لـ <bdi dir=\"ltr\">XOR</bdi> البلوك اللي بعده: ده <bdi dir=\"ltr\">CBC</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2026 س3",
-       "lvl": 2
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 4 — الـ Modes",
-       "q": "The …… encryption mode converts a block cipher into\na stream cipher.\n\na) ECB\nb) CBC\nc) CTR\nd) All of the above",
-       "items": [
+         "en": "2) <b>(d) ECB, bad</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">2</bdi>. الـ <bdi dir=\"ltr\">ECB</bdi> بيشفر كل بلوك لوحده، فنفس الـ <bdi dir=\"ltr\">plaintext</bdi> بيدي نفس الـ <bdi dir=\"ltr\">ciphertext</bdi>، والصورة بتبان."
+        },
         {
-         "en": "Answer: <b>(c) CTR</b>",
-         "ar": "الـ <bdi dir=\"ltr\">stream modes</bdi> هي <bdi dir=\"ltr\">CFB</bdi> و<bdi dir=\"ltr\">OFB</bdi> و<bdi dir=\"ltr\">CTR</bdi>. وفي ورقة <bdi dir=\"ltr\">2025</bdi> الدايرة كانت على <bdi dir=\"ltr\">(d)</bdi> غلط، لأن <bdi dir=\"ltr\">ECB</bdi> و<bdi dir=\"ltr\">CBC block modes</bdi>."
+         "en": "3) <b>(b) CBC</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">3</bdi>. الـ <bdi dir=\"ltr\">IV</bdi> بيدخل <bdi dir=\"ltr\">XOR</bdi> مع <bdi dir=\"ltr\">P1</bdi> قبل الـ <bdi dir=\"ltr\">Encrypt</bdi>، والـ <bdi dir=\"ltr\">C1</bdi> بيتوصل لـ <bdi dir=\"ltr\">XOR</bdi> البلوك اللي بعده: ده <bdi dir=\"ltr\">CBC</bdi>."
+        },
+        {
+         "en": "4) <b>(c) CTR</b>",
+         "ar": "جه مرتين: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">5 + 2025</bdi> س<bdi dir=\"ltr\">3</bdi>. الـ <bdi dir=\"ltr\">stream modes</bdi> هي <bdi dir=\"ltr\">CFB</bdi> و<bdi dir=\"ltr\">OFB</bdi> و<bdi dir=\"ltr\">CTR</bdi>. وفي ورقة <bdi dir=\"ltr\">2025</bdi> الدايرة كانت على <bdi dir=\"ltr\">(d)</bdi> غلط، لأن <bdi dir=\"ltr\">ECB</bdi> و<bdi dir=\"ltr\">CBC block modes</bdi>."
+        },
+        {
+         "en": "5) <b>(b) OFB</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2020</bdi> س<bdi dir=\"ltr\">10</bdi>. هنا الاختيار الـ <bdi dir=\"ltr\">stream</bdi> الوحيد هو <bdi dir=\"ltr\">OFB</bdi>."
+        },
+        {
+         "en": "6) <b>(d) both b and c</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">1</bdi>. الـ <bdi dir=\"ltr\">CBC</bdi> محتاج <bdi dir=\"ltr\">IV</bdi>، والـ <bdi dir=\"ltr\">CTR</bdi> محتاج <bdi dir=\"ltr\">counter</bdi> ماينفعش يتكرر. والـ <bdi dir=\"ltr\">ECB</bdi> مالوش <bdi dir=\"ltr\">IV</bdi>."
+        },
+        {
+         "en": "7) <b>(c) CTR</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">2</bdi>. في <bdi dir=\"ltr\">CTR</bdi> الـ <bdi dir=\"ltr\">plaintext</bdi> بيتعمله <bdi dir=\"ltr\">XOR</bdi> مع <bdi dir=\"ltr\">output</bdi> الـ <bdi dir=\"ltr\">cipher</bdi>، اللي شغال كـ <bdi dir=\"ltr\">PRNG</bdi> (سلايد <bdi dir=\"ltr\">21</bdi>). أما في <bdi dir=\"ltr\">CBC</bdi> فالـ <bdi dir=\"ltr\">XOR</bdi> بيبقى مع الـ <bdi dir=\"ltr\">ciphertext</bdi> اللي قبله، فده مش <bdi dir=\"ltr\">random bits</bdi>."
+        },
+        {
+         "en": "8) <b>(c) CTR</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">3</bdi>. دي مميزات <bdi dir=\"ltr\">CTR</bdi> بالنص (سلايد <bdi dir=\"ltr\">27</bdi>)."
+        },
+        {
+         "en": "9) <b>(b) two, 2^(2N)</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">4</bdi>. سلايد <bdi dir=\"ltr\">8</bdi>: الـ <bdi dir=\"ltr\">3DES</bdi> بمفتاحين، والـ <bdi dir=\"ltr\">MitM</bdi> عليه بياخد <bdi dir=\"ltr\"><code>2^(N+N)</code></bdi>."
+        },
+        {
+         "en": "10) <b>(b) double, any symmetric encryption</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">4</bdi>. سلايد <bdi dir=\"ltr\">4</bdi>: الـ <bdi dir=\"ltr\">MitM</bdi> على <bdi dir=\"ltr\">double encryption</bdi> بيحصل مع أي <bdi dir=\"ltr\">symmetric cipher</bdi>، زي <bdi dir=\"ltr\">DES</bdi> أو <bdi dir=\"ltr\">AES</bdi>."
+        },
+        {
+         "en": "11) <b>(c) CTR</b>",
+         "ar": "جه مرتين: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">7 + 2020</bdi> س<bdi dir=\"ltr\">9</bdi>. الـ <bdi dir=\"ltr\">CTR</bdi> بيقدر يحسب <bdi dir=\"ltr\"><code>E(k, counter_i)</code></bdi> لأي بلوك على طول. (في <bdi dir=\"ltr\">2020</bdi> الاختيار <bdi dir=\"ltr\">(d)</bdi> كان «<bdi dir=\"ltr\">both b and c</bdi>»، والإجابة برضه <bdi dir=\"ltr\">CTR</bdi> لوحده.)"
+        },
+        {
+         "en": "12) <b>(b) CTR</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">8</bdi>. الـ <bdi dir=\"ltr\">OFB</bdi> تسلسلي، لأن كل <bdi dir=\"ltr\">O</bdi> معتمد على اللي قبله. الـ <bdi dir=\"ltr\">parallel</bdi> ده للـ <bdi dir=\"ltr\">CTR</bdi> بس."
+        },
+        {
+         "en": "13) <b>(d) OFB</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">10</bdi>. الـ <bdi dir=\"ltr\">output</bdi> بيرجع يدخل الـ <bdi dir=\"ltr\">Encrypt</bdi> اللي بعده <bdi dir=\"ltr\">(feedback)</bdi> وما بيعتمدش على الـ <bdi dir=\"ltr\">P</bdi>: ده <bdi dir=\"ltr\">OFB</bdi>."
+        },
+        {
+         "en": "14) <b>(b) OFB</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2020</bdi> س<bdi dir=\"ltr\">11</bdi>. الإجابة العلمية: <bdi dir=\"ltr\">OFB</bdi> و<bdi dir=\"ltr\">CTR</bdi> الاتنين. السؤال فيه عيب: <bdi dir=\"ltr\">(d)</bdi> معناها <bdi dir=\"ltr\">CBC</bdi> و<bdi dir=\"ltr\">OFB</bdi>، و<bdi dir=\"ltr\">CBC</bdi> محتاجة <bdi dir=\"ltr\">Decrypt</bdi>. لو لازم تختار حرف واحد، اكتب <bdi dir=\"ltr\">OFB</bdi> وقول إن <bdi dir=\"ltr\">CTR</bdi> كمان صح."
+        },
+        {
+         "en": "15) <b>(b) deterministic, tests</b>",
+         "ar": "جه مرتين: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">6 + 2025</bdi> س<bdi dir=\"ltr\">1</bdi>. سلايد <bdi dir=\"ltr\">3</bdi> بالنص: <bdi dir=\"ltr\">deterministic algorithmic techniques</bdi>، وبيعدّي <bdi dir=\"ltr\">tests</bdi> كتير."
+        },
+        {
+         "en": "16) <b>(d) both a and b</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">2</bdi>. سلايد <bdi dir=\"ltr\">6</bdi>: الطريقتين <bdi dir=\"ltr\">CTR</bdi> و<bdi dir=\"ltr\">OFB</bdi>."
+        },
+        {
+         "en": "17) <b>(a) pseudorandom, deterministic</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">5</bdi>. الـ <bdi dir=\"ltr\">PRNG</bdi> هو اللي <bdi dir=\"ltr\">deterministic</bdi>."
+        },
+        {
+         "en": "18) <b>(d) OFB</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">6</bdi>. الـ <bdi dir=\"ltr\">output</bdi> بيرجع يدخل الـ <bdi dir=\"ltr\">Encrypt (feedback)</bdi>، فده <bdi dir=\"ltr\">OFB</bdi>."
         }
        ],
-       "cnt": "جه مرتين: فاينل 2026 س5 + 2025 س3",
+       "cnt": "3 أسئلة مقالي و18 سؤال اختيار",
        "lvl": 1
       },
       {
-       "type": "theory",
-       "h": "اختيار 5 — الـ Modes",
-       "q": "The …… encryption mode converts a block cipher into\na stream cipher.\n\na) CBC\nb) OFB\nc) ECB\nd) all of the above",
-       "items": [
-        {
-         "en": "Answer: <b>(b) OFB</b>",
-         "ar": "هنا الاختيار الـ <bdi dir=\"ltr\">stream</bdi> الوحيد هو <bdi dir=\"ltr\">OFB</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2020 س10",
-       "lvl": 3
+       "k": "ex",
+       "h": "رسمة 3DES بمفتاحين (فوق التشفير وتحت فك التشفير)",
+       "html": "<svg viewBox=\"0 0 580 170\" width=\"100%\" style=\"max-width:580px;display:block;margin:auto;direction:ltr;font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--ink)\" role=\"img\"><defs><marker id=\"sar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0L10,5L0,10z\" fill=\"currentColor\"/></marker></defs><rect x=\"13\" y=\"25\" width=\"44\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"35\" y=\"40.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">P</text><rect x=\"110\" y=\"25\" width=\"80\" height=\"30\" rx=\"6\" fill=\"rgba(124,58,237,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"150\" y=\"40.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">E (K1)</text><rect x=\"250\" y=\"25\" width=\"80\" height=\"30\" rx=\"6\" fill=\"rgba(124,58,237,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"290\" y=\"40.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">D (K2)</text><rect x=\"390\" y=\"25\" width=\"80\" height=\"30\" rx=\"6\" fill=\"rgba(124,58,237,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"430\" y=\"40.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">E (K1)</text><rect x=\"523\" y=\"25\" width=\"44\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"545\" y=\"40.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">C</text><rect x=\"13\" y=\"115\" width=\"44\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"35\" y=\"130.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">C</text><rect x=\"110\" y=\"115\" width=\"80\" height=\"30\" rx=\"6\" fill=\"rgba(124,58,237,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"150\" y=\"130.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">D (K1)</text><rect x=\"250\" y=\"115\" width=\"80\" height=\"30\" rx=\"6\" fill=\"rgba(124,58,237,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"290\" y=\"130.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">E (K2)</text><rect x=\"390\" y=\"115\" width=\"80\" height=\"30\" rx=\"6\" fill=\"rgba(124,58,237,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"430\" y=\"130.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">D (K1)</text><rect x=\"523\" y=\"115\" width=\"44\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"545\" y=\"130.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">P</text><polyline points=\"58.0,40.0 109.0,40.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"191.0,40.0 249.0,40.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"331.0,40.0 389.0,40.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"471.0,40.0 522.0,40.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"58.0,130.0 109.0,130.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"191.0,130.0 249.0,130.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"331.0,130.0 389.0,130.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"471.0,130.0 522.0,130.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"290\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" opacity=\".7\">Encryption (top) — Decryption (bottom)</text></svg>"
       },
       {
-       "type": "theory",
-       "h": "اختيار 6 — الـ Modes",
-       "q": "Which encryption mode(s) needs an IV (nonce) that\nmust be unique for each use?\n\na) ECB\nb) CBC\nc) CTR\nd) both b and c",
-       "items": [
-        {
-         "en": "Answer: <b>(d) both b and c</b>",
-         "ar": "الـ <bdi dir=\"ltr\">CBC</bdi> محتاج <bdi dir=\"ltr\">IV</bdi>، والـ <bdi dir=\"ltr\">CTR</bdi> محتاج <bdi dir=\"ltr\">counter</bdi> ماينفعش يتكرر. والـ <bdi dir=\"ltr\">ECB</bdi> مالوش <bdi dir=\"ltr\">IV</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2024 س1",
-       "lvl": 3
+       "k": "ex",
+       "h": "الـ ECB: أول بلوكين",
+       "html": "<svg viewBox=\"0 0 460 175\" width=\"100%\" style=\"max-width:460px;display:block;margin:auto;direction:ltr;font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--ink)\" role=\"img\"><defs><marker id=\"sar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0L10,5L0,10z\" fill=\"currentColor\"/></marker></defs><rect x=\"75\" y=\"10\" width=\"70\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"110\" y=\"25.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">P1</text><rect x=\"10\" y=\"73\" width=\"40\" height=\"30\" rx=\"6\" fill=\"rgba(217,119,6,.14)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"30\" y=\"88.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">K</text><rect x=\"70\" y=\"73\" width=\"80\" height=\"30\" rx=\"6\" fill=\"rgba(124,58,237,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"110\" y=\"88.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">Encrypt</text><rect x=\"75\" y=\"135\" width=\"70\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"110\" y=\"150.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">C1</text><rect x=\"305\" y=\"10\" width=\"70\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"340\" y=\"25.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">P2</text><rect x=\"240\" y=\"73\" width=\"40\" height=\"30\" rx=\"6\" fill=\"rgba(217,119,6,.14)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"260\" y=\"88.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">K</text><rect x=\"300\" y=\"73\" width=\"80\" height=\"30\" rx=\"6\" fill=\"rgba(124,58,237,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"340\" y=\"88.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">Encrypt</text><rect x=\"305\" y=\"135\" width=\"70\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"340\" y=\"150.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">C2</text><polyline points=\"110.0,41.0 110.0,72.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"51.0,88.0 69.0,88.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"110.0,104.0 110.0,134.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"340.0,41.0 340.0,72.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"281.0,88.0 299.0,88.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"340.0,104.0 340.0,134.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/></svg>"
       },
       {
-       "type": "theory",
-       "h": "اختيار 7 — الـ Modes",
-       "q": "Encryption is done by XORing plaintext blocks with\nrandom bits in the …… mode(s).\n\na) ECB\nb) CBC\nc) CTR\nd) both b and c",
-       "items": [
-        {
-         "en": "Answer: <b>(c) CTR</b>",
-         "ar": "في <bdi dir=\"ltr\">CTR</bdi> الـ <bdi dir=\"ltr\">plaintext</bdi> بيتعمله <bdi dir=\"ltr\">XOR</bdi> مع <bdi dir=\"ltr\">output</bdi> الـ <bdi dir=\"ltr\">cipher</bdi>، اللي شغال كـ <bdi dir=\"ltr\">PRNG</bdi> (سلايد <bdi dir=\"ltr\">21</bdi>). أما في <bdi dir=\"ltr\">CBC</bdi> فالـ <bdi dir=\"ltr\">XOR</bdi> بيبقى مع الـ <bdi dir=\"ltr\">ciphertext</bdi> اللي قبله، فده مش <bdi dir=\"ltr\">random bits</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2024 س2",
-       "lvl": 3
+       "k": "ex",
+       "h": "الـ CBC: أول بلوكين",
+       "html": "<svg viewBox=\"0 0 470 200\" width=\"100%\" style=\"max-width:470px;display:block;margin:auto;direction:ltr;font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--ink)\" role=\"img\"><defs><marker id=\"sar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0L10,5L0,10z\" fill=\"currentColor\"/></marker></defs><rect x=\"85\" y=\"7\" width=\"70\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"120\" y=\"22.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">P1</text><rect x=\"12\" y=\"51\" width=\"46\" height=\"30\" rx=\"6\" fill=\"rgba(217,119,6,.14)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"35\" y=\"66.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">IV</text><circle cx=\"120\" cy=\"66\" r=\"13\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"120\" y=\"66.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">⊕</text><rect x=\"20\" y=\"103\" width=\"40\" height=\"30\" rx=\"6\" fill=\"rgba(217,119,6,.14)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"40\" y=\"118.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">K</text><rect x=\"80\" y=\"103\" width=\"80\" height=\"30\" rx=\"6\" fill=\"rgba(124,58,237,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"120\" y=\"118.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">Encrypt</text><rect x=\"85\" y=\"160\" width=\"70\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"120\" y=\"175.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">C1</text><rect x=\"325\" y=\"7\" width=\"70\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"360\" y=\"22.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">P2</text><circle cx=\"360\" cy=\"66\" r=\"13\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"360\" y=\"66.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">⊕</text><rect x=\"260\" y=\"103\" width=\"40\" height=\"30\" rx=\"6\" fill=\"rgba(217,119,6,.14)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"280\" y=\"118.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">K</text><rect x=\"320\" y=\"103\" width=\"80\" height=\"30\" rx=\"6\" fill=\"rgba(124,58,237,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"360\" y=\"118.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">Encrypt</text><rect x=\"325\" y=\"160\" width=\"70\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"360\" y=\"175.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">C2</text><polyline points=\"120.0,38.0 120.0,52.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"59.0,66.0 106.0,66.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"120.0,80.0 120.0,102.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"61.0,118.0 79.0,118.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"120.0,134.0 120.0,159.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"360.0,38.0 360.0,52.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"360.0,80.0 360.0,102.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"301.0,118.0 319.0,118.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"360.0,134.0 360.0,159.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"156.0,175.0 215.0,175.0 215.0,66.0 346.0,66.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"237\" y=\"111.5\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">C1</text></svg>"
       },
       {
-       "type": "theory",
-       "h": "اختيار 8 — الـ Modes",
-       "q": "Which encryption mode can do parallel encryptions\nand is good for bursty high speed links?\n\na) ECB\nb) CBC\nc) CTR\nd) OFB",
-       "items": [
-        {
-         "en": "Answer: <b>(c) CTR</b>",
-         "ar": "دي مميزات <bdi dir=\"ltr\">CTR</bdi> بالنص (سلايد <bdi dir=\"ltr\">27</bdi>)."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2024 س3",
-       "lvl": 3
+       "k": "ex",
+       "h": "الـ OFB: أول بلوكين",
+       "html": "<svg viewBox=\"0 0 470 205\" width=\"100%\" style=\"max-width:470px;display:block;margin:auto;direction:ltr;font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--ink)\" role=\"img\"><defs><marker id=\"sar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0L10,5L0,10z\" fill=\"currentColor\"/></marker></defs><rect x=\"72\" y=\"7\" width=\"96\" height=\"30\" rx=\"6\" fill=\"rgba(217,119,6,.14)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"120\" y=\"22.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">IV (Nonce)</text><rect x=\"15\" y=\"60\" width=\"40\" height=\"30\" rx=\"6\" fill=\"rgba(217,119,6,.14)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"35\" y=\"75.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">K</text><rect x=\"80\" y=\"60\" width=\"80\" height=\"30\" rx=\"6\" fill=\"rgba(124,58,237,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"120\" y=\"75.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">Encrypt</text><rect x=\"12\" y=\"113\" width=\"46\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"35\" y=\"128.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">P1</text><circle cx=\"120\" cy=\"128\" r=\"13\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"120\" y=\"128.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">⊕</text><rect x=\"85\" y=\"167\" width=\"70\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"120\" y=\"182.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">C1</text><rect x=\"340\" y=\"7\" width=\"40\" height=\"30\" rx=\"6\" fill=\"rgba(217,119,6,.14)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"360\" y=\"22.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">K</text><rect x=\"320\" y=\"60\" width=\"80\" height=\"30\" rx=\"6\" fill=\"rgba(124,58,237,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"360\" y=\"75.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">Encrypt</text><rect x=\"252\" y=\"113\" width=\"46\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"275\" y=\"128.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">P2</text><circle cx=\"360\" cy=\"128\" r=\"13\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"360\" y=\"128.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">⊕</text><rect x=\"325\" y=\"167\" width=\"70\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"360\" y=\"182.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">C2</text><polyline points=\"120.0,38.0 120.0,59.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"56.0,75.0 79.0,75.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"120.0,91.0 120.0,114.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"136\" y=\"102.5\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">O1</text><polyline points=\"59.0,128.0 106.0,128.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"120.0,142.0 120.0,166.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"161.0,75.0 319.0,75.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"240\" y=\"66.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">O1 (feedback)</text><polyline points=\"360.0,38.0 360.0,59.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"360.0,91.0 360.0,114.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"376\" y=\"102.5\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">O2</text><polyline points=\"299.0,128.0 346.0,128.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"360.0,142.0 360.0,166.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/></svg>"
       },
       {
-       "type": "theory",
-       "h": "اختيار 9 — الـ Modes",
-       "q": "A message is encrypted using the triple-DES\narrangement with …… keys each having N bits. To do\nan MitM attack on this message, an attacker needs a\ncomputing effort in the order of …… to break the\nencryption.\n\na) two, 2^N\nb) two, 2^(2N)\nc) three, 2^N\nd) three, 2^(2N)",
-       "items": [
-        {
-         "en": "Answer: <b>(b) two, 2^(2N)</b>",
-         "ar": "سلايد <bdi dir=\"ltr\">8</bdi>: الـ <bdi dir=\"ltr\">3DES</bdi> بمفتاحين، والـ <bdi dir=\"ltr\">MitM</bdi> عليه بياخد <bdi dir=\"ltr\"><code>2^(N+N)</code></bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2024 س4",
-       "lvl": 3
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 10 — الـ Modes",
-       "q": "The attack on …… DES is possible with almost the\nsame computing effort as breaking a single DES. This\nis a characteristic for ……\n\na) double, DES only\nb) double, any symmetric encryption\nc) triple, DES only\nd) triple, any symmetric encryption",
-       "items": [
-        {
-         "en": "Answer: <b>(b) double, any symmetric encryption</b>",
-         "ar": "سلايد <bdi dir=\"ltr\">4</bdi>: الـ <bdi dir=\"ltr\">MitM</bdi> على <bdi dir=\"ltr\">double encryption</bdi> بيحصل مع أي <bdi dir=\"ltr\">symmetric cipher</bdi>، زي <bdi dir=\"ltr\">DES</bdi> أو <bdi dir=\"ltr\">AES</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2022 س4",
-       "lvl": 3
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 11 — الـ Modes",
-       "q": "The …… mode allows random access to encrypted data\nblocks.\n\na) ECB\nb) CBC\nc) CTR\nd) OFB",
-       "items": [
-        {
-         "en": "Answer: <b>(c) CTR</b>",
-         "ar": "الـ <bdi dir=\"ltr\">CTR</bdi> بيقدر يحسب <bdi dir=\"ltr\"><code>E(k, counter_i)</code></bdi> لأي بلوك على طول. (في <bdi dir=\"ltr\">2020</bdi> الاختيار <bdi dir=\"ltr\">(d)</bdi> كان «<bdi dir=\"ltr\">both b and c</bdi>»، والإجابة برضه <bdi dir=\"ltr\">CTR</bdi> لوحده.)"
-        }
-       ],
-       "cnt": "جه مرتين: فاينل 2022 س7 + 2020 س9",
-       "lvl": 3
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 12 — الـ Modes",
-       "q": "The …… encryption mode provides high speed by\nallowing to do parallel processing using high\nperformance parallel computers.\n\na) OFB\nb) CTR\nc) CBC\nd) both (a) and (b)",
-       "items": [
-        {
-         "en": "Answer: <b>(b) CTR</b>",
-         "ar": "الـ <bdi dir=\"ltr\">OFB</bdi> تسلسلي، لأن كل <bdi dir=\"ltr\">O</bdi> معتمد على اللي قبله. الـ <bdi dir=\"ltr\">parallel</bdi> ده للـ <bdi dir=\"ltr\">CTR</bdi> بس."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2022 س8",
-       "lvl": 3
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 13 — الـ Modes",
-       "q": "What is the name of the encryption mode shown in the\ndiagram? (Nonce → Encrypt → output feeds the next\nEncrypt, and output ⊕ P gives C)\n\na) ECB\nb) CBC\nc) CTR\nd) OFB",
-       "items": [
-        {
-         "en": "Answer: <b>(d) OFB</b>",
-         "ar": "الـ <bdi dir=\"ltr\">output</bdi> بيرجع يدخل الـ <bdi dir=\"ltr\">Encrypt</bdi> اللي بعده <bdi dir=\"ltr\">(feedback)</bdi> وما بيعتمدش على الـ <bdi dir=\"ltr\">P</bdi>: ده <bdi dir=\"ltr\">OFB</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2022 س10",
-       "lvl": 3
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 14 — الـ Modes",
-       "q": "Block encryption and decryption in the …… mode,\nrequires only the use of the block encryption\nalgorithm, and the block decryption algorithm is not\nneeded any more.\n\na) CBC\nb) OFB\nc) CTR\nd) both a and b",
-       "items": [
-        {
-         "en": "Answer: <b>(b) OFB</b>",
-         "ar": "الإجابة العلمية: <bdi dir=\"ltr\">OFB</bdi> و<bdi dir=\"ltr\">CTR</bdi> الاتنين. السؤال فيه عيب: <bdi dir=\"ltr\">(d)</bdi> معناها <bdi dir=\"ltr\">CBC</bdi> و<bdi dir=\"ltr\">OFB</bdi>، و<bdi dir=\"ltr\">CBC</bdi> محتاجة <bdi dir=\"ltr\">Decrypt</bdi>. لو لازم تختار حرف واحد، اكتب <bdi dir=\"ltr\">OFB</bdi> وقول إن <bdi dir=\"ltr\">CTR</bdi> كمان صح."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2020 س11",
-       "lvl": 3
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 1 — الـ PRNG",
-       "q": "Pseudorandom numbers are created by Pseudorandom\nNumber Generators (PRNGs) that use …… algorithmic\ntechniques. They are not truly random, but they must\npass many …… of randomness.\n\na) random, tests\nb) deterministic, tests\nc) random, ways\nd) deterministic, ways",
-       "items": [
-        {
-         "en": "Answer: <b>(b) deterministic, tests</b>",
-         "ar": "سلايد <bdi dir=\"ltr\">3</bdi> بالنص: <bdi dir=\"ltr\">deterministic algorithmic techniques</bdi>، وبيعدّي <bdi dir=\"ltr\">tests</bdi> كتير."
-        }
-       ],
-       "cnt": "جه مرتين: فاينل 2026 س6 + 2025 س1",
-       "lvl": 1
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 2 — الـ PRNG",
-       "q": "For creating session keys from master key in\ncryptographic applications, a block cipher can be\nused to generate random numbers using the …… mode.\n\na) CTR\nb) OFB\nc) CBC\nd) both a and b",
-       "items": [
-        {
-         "en": "Answer: <b>(d) both a and b</b>",
-         "ar": "سلايد <bdi dir=\"ltr\">6</bdi>: الطريقتين <bdi dir=\"ltr\">CTR</bdi> و<bdi dir=\"ltr\">OFB</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2025 س2",
-       "lvl": 2
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 3 — الـ PRNG",
-       "q": "…… number generators often use …… algorithmic\ntechniques to create “random numbers”. They can pass\nmany tests of randomness.\n\na) pseudorandom, deterministic\nb) true, deterministic\nc) pseudorandom, probabilistic\nd) true, probabilistic",
-       "items": [
-        {
-         "en": "Answer: <b>(a) pseudorandom, deterministic</b>",
-         "ar": "الـ <bdi dir=\"ltr\">PRNG</bdi> هو اللي <bdi dir=\"ltr\">deterministic</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2024 س5",
-       "lvl": 3
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 4 — الـ PRNG",
-       "q": "The equation {Xi = EK[Xi-1]} describes a\npseudorandom number generator PRNG that uses the ……\nencryption mode.\n\na) ECB\nb) CBC\nc) CTR\nd) OFB",
-       "items": [
-        {
-         "en": "Answer: <b>(d) OFB</b>",
-         "ar": "الـ <bdi dir=\"ltr\">output</bdi> بيرجع يدخل الـ <bdi dir=\"ltr\">Encrypt (feedback)</bdi>، فده <bdi dir=\"ltr\">OFB</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2024 س6",
-       "lvl": 3
+       "k": "ex",
+       "h": "الـ CTR: أول بلوكين",
+       "html": "<svg viewBox=\"0 0 470 205\" width=\"100%\" style=\"max-width:470px;display:block;margin:auto;direction:ltr;font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--ink)\" role=\"img\"><defs><marker id=\"sar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0L10,5L0,10z\" fill=\"currentColor\"/></marker></defs><rect x=\"80\" y=\"7\" width=\"80\" height=\"30\" rx=\"6\" fill=\"rgba(217,119,6,.14)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"120\" y=\"22.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">Counter</text><rect x=\"15\" y=\"60\" width=\"40\" height=\"30\" rx=\"6\" fill=\"rgba(217,119,6,.14)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"35\" y=\"75.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">K</text><rect x=\"80\" y=\"60\" width=\"80\" height=\"30\" rx=\"6\" fill=\"rgba(124,58,237,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"120\" y=\"75.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">Encrypt</text><rect x=\"12\" y=\"113\" width=\"46\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"35\" y=\"128.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">P1</text><circle cx=\"120\" cy=\"128\" r=\"13\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"120\" y=\"128.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">⊕</text><rect x=\"85\" y=\"167\" width=\"70\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"120\" y=\"182.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">C1</text><rect x=\"310\" y=\"7\" width=\"100\" height=\"30\" rx=\"6\" fill=\"rgba(217,119,6,.14)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"360\" y=\"22.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">Counter + 1</text><rect x=\"255\" y=\"60\" width=\"40\" height=\"30\" rx=\"6\" fill=\"rgba(217,119,6,.14)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"275\" y=\"75.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">K</text><rect x=\"320\" y=\"60\" width=\"80\" height=\"30\" rx=\"6\" fill=\"rgba(124,58,237,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"360\" y=\"75.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">Encrypt</text><rect x=\"252\" y=\"113\" width=\"46\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"275\" y=\"128.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">P2</text><circle cx=\"360\" cy=\"128\" r=\"13\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"360\" y=\"128.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">⊕</text><rect x=\"325\" y=\"167\" width=\"70\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"360\" y=\"182.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">C2</text><polyline points=\"120.0,38.0 120.0,59.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"56.0,75.0 79.0,75.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"120.0,91.0 120.0,114.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"136\" y=\"102.5\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">O1</text><polyline points=\"59.0,128.0 106.0,128.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"120.0,142.0 120.0,166.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"360.0,38.0 360.0,59.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"296.0,75.0 319.0,75.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"360.0,91.0 360.0,114.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"376\" y=\"102.5\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">O2</text><polyline points=\"299.0,128.0 346.0,128.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"360.0,142.0 360.0,166.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/></svg>"
       }
      ]
     }
@@ -783,7 +592,7 @@ window.SUBJECT={
      ]
     },
     {
-     "n": "نظري: الـ Public key والـ RSA",
+     "n": "أسئلة النظري والاختيار",
      "b": [
       {
        "k": "law",
@@ -794,12 +603,12 @@ window.SUBJECT={
       },
       {
        "type": "theory",
-       "h": "الـ Public-key والـ RSA والهجمات",
-       "q": "(1) Why was public-key cryptography developed? State\n    its three applications and its requirements.\n(2) Why is public-key encryption not used for long\n    messages?\n(3) On what is the security of RSA based? Why must p\n    and q be large?\n(4) List the attacks on RSA and the defence of each.",
+       "h": "أسئلة النظري والاختيار — الـ RSA",
+       "q": "Q1\n(1) Why was public-key cryptography developed? State\n    its three applications and its requirements.\n(2) Why is public-key encryption not used for long\n    messages?\n(3) On what is the security of RSA based? Why must p\n    and q be large?\n(4) List the attacks on RSA and the defence of each.\n\nMCQ (5)\n\n1) The security of the RSA algorithm is based on the\n   difficulty to ……\n\n   a) Solve a discrete-log equation for large numbers\n   b) Factorize large numbers\n   c) Prevent the Man-in-the-Middle attack\n   d) All of the above\n\n2) Compared to traditional symmetric key encryption\n   schemes, public-key encryption is very …… because it\n   uses very …… numbers.\n\n   a) slow, small\n   b) fast, large\n   c) fast, small\n   d) slow, large\n\n3) The following keys are needed to send a secure\n   message from Alice to Bob using RSA encryption.\n\n   a) Bob’s public and private keys\n   b) Alice’s public and private keys\n   c) one shared session key\n   d) both (a) and (b)\n\n4) It is difficult for an attacker to break the private\n   key of the RSA encryption algorithm because of the\n   difficulty to ……\n\n   a) factorize a large prime number\n   b) find a discrete logarithm of a large number\n   c) launch a Birthday Attack\n   d) none of the above\n\n5) (12) It is not practical to use public-key\n        cryptography for encrypting very long messages. (13)\n        Public key cryptography evolved to address the\n        problem of …… associated with symmetric encryption.\n        (15) The difficulty of attacking RSA is based on\n        finding the prime factors of a composite number.\n\n   a) 12 true, 13 Key distribution, 15 true\n   b) 12 false, 13 Encryption and decryption, 15 true\n   c) 12 true, 13 Message authentication, 15 false\n   d) all false",
        "items": [
         {
-         "en": "<b>(1) Public key:</b>",
-         "ar": "اخترعوه <bdi dir=\"ltr\">Diffie</bdi> و<bdi dir=\"ltr\">Hellman</bdi> سنة <bdi dir=\"ltr\">1976</bdi>، والـ <bdi dir=\"ltr\">RSA</bdi> سنة <bdi dir=\"ltr\">1977</bdi> في <bdi dir=\"ltr\">MIT</bdi>."
+         "en": "<b>Q1 · (1) Public key:</b>",
+         "ar": "الـ <bdi dir=\"ltr\">Public-key</bdi> والـ <bdi dir=\"ltr\">RSA</bdi> والهجمات — سؤال متوقع من السلايدز (مجاش مكتوب قبل كده). اخترعوه <bdi dir=\"ltr\">Diffie</bdi> و<bdi dir=\"ltr\">Hellman</bdi> سنة <bdi dir=\"ltr\">1976</bdi>، والـ <bdi dir=\"ltr\">RSA</bdi> سنة <bdi dir=\"ltr\">1977</bdi> في <bdi dir=\"ltr\">MIT</bdi>."
         },
         {
          "en": "It was developed to solve key distribution and digital signatures; it complements, not replaces, private-key cryptography.",
@@ -814,7 +623,7 @@ window.SUBJECT={
          "ar": "الضرب سهل والتحليل صعب."
         },
         {
-         "en": "<b>(2) Long messages:</b>",
+         "en": "<b>Q1 (2) Long messages:</b>",
          "ar": "بييجي <bdi dir=\"ltr\">MCQ</bdi> «<bdi dir=\"ltr\">slow, large</bdi>»."
         },
         {
@@ -822,7 +631,7 @@ window.SUBJECT={
          "ar": "عشان كده بنشفّر الرسالة بـ <bdi dir=\"ltr\">AES</bdi> والمفتاح بـ <bdi dir=\"ltr\">RSA</bdi>."
         },
         {
-         "en": "<b>(3) Security of RSA:</b>",
+         "en": "<b>Q1 (3) Security of RSA:</b>",
          "ar": "الـ <bdi dir=\"ltr\">factorization</bdi> مش الـ <bdi dir=\"ltr\">discrete log</bdi>."
         },
         {
@@ -834,7 +643,7 @@ window.SUBJECT={
          "ar": "الرسالة الطويلة بتتقسم بلوكات."
         },
         {
-         "en": "<b>(4) Attacks:</b>",
+         "en": "<b>Q1 (4) Attacks:</b>",
          "ar": "أربع هجمات."
         },
         {
@@ -844,85 +653,39 @@ window.SUBJECT={
         {
          "en": "Defences: large keys against factoring; constant time, random delays or blinding against timing; random padding (OAEP) against chosen ciphertext.",
          "ar": "أكبر رقم اتحلل لحد <bdi dir=\"ltr\">2005</bdi> كان <bdi dir=\"ltr\">663 bit</bdi>."
+        },
+        {
+         "en": "<b>MCQ:</b>",
+         "ar": "أسئلة الاختيار من الامتحانات اللي فاتت، وجنب كل واحد السنين اللي جه فيها."
+        },
+        {
+         "en": "1) <b>(b) Factorize large numbers</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">8</bdi>. الـ <bdi dir=\"ltr\">RSA</bdi> أمانه من الـ <bdi dir=\"ltr\">factorization</bdi>. أما الـ <bdi dir=\"ltr\">discrete log</bdi> فده <bdi dir=\"ltr\">DH</bdi> و<bdi dir=\"ltr\">ElGamal</bdi>."
+        },
+        {
+         "en": "2) <b>(d) slow, large</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">4</bdi>. سلايد <bdi dir=\"ltr\">12</bdi>: بيستخدم أرقام كبيرة جدًا، فبيبقى بطيء."
+        },
+        {
+         "en": "3) <b>(a) Bob’s public and private keys</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">11</bdi>. هنا <bdi dir=\"ltr\">Alice</bdi> بتشفر بالـ <bdi dir=\"ltr\">PUb</bdi>، و<bdi dir=\"ltr\">Bob</bdi> بيفك بالـ <bdi dir=\"ltr\">PRb</bdi>."
+        },
+        {
+         "en": "4) <b>(a) factorize a large prime number</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">21</bdi>. المقصود <bdi dir=\"ltr\">factorization</bdi>. (الصح علميًا «<bdi dir=\"ltr\">large composite number</bdi>»، لأن العدد الأولي مابيتحللش، بس ده الاختيار المقصود.)"
+        },
+        {
+         "en": "5) <b>(a) 12 true, 13 Key distribution, 15 true</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2020</bdi> س<bdi dir=\"ltr\">12 + 13 + 15</bdi>. الـ <bdi dir=\"ltr\">PK</bdi> بطيء، فمش عملي للرسايل الطويلة. واتعمل عشان <bdi dir=\"ltr\">key distribution</bdi> (والـ <bdi dir=\"ltr\">digital signatures</bdi>). والـ <bdi dir=\"ltr\">RSA</bdi> أمانه من الـ <bdi dir=\"ltr\">factorization</bdi>."
         }
        ],
-       "cnt": "سؤال متوقع من السلايدز (مجاش مكتوب قبل كده)",
-       "lvl": 3
+       "cnt": "1 أسئلة مقالي و5 سؤال اختيار",
+       "lvl": 2
       },
       {
        "k": "ex",
        "h": "سرية وتوثيق: Z = E(PUb, E(PRa, X))",
        "html": "<svg viewBox=\"0 0 600 150\" width=\"100%\" style=\"max-width:600px;display:block;margin:auto;direction:ltr;font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--ink)\" role=\"img\"><defs><marker id=\"sar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0L10,5L0,10z\" fill=\"currentColor\"/></marker></defs><rect x=\"18\" y=\"60\" width=\"44\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"40\" y=\"75.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">X</text><rect x=\"108\" y=\"60\" width=\"84\" height=\"30\" rx=\"6\" fill=\"rgba(124,58,237,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"150\" y=\"75.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">E (PRa)</text><rect x=\"228\" y=\"60\" width=\"84\" height=\"30\" rx=\"6\" fill=\"rgba(124,58,237,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"270\" y=\"75.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">E (PUb)</text><rect x=\"358\" y=\"60\" width=\"84\" height=\"30\" rx=\"6\" fill=\"rgba(124,58,237,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"400\" y=\"75.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">D (PRb)</text><rect x=\"473\" y=\"60\" width=\"84\" height=\"30\" rx=\"6\" fill=\"rgba(124,58,237,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"515\" y=\"75.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">D (PUa)</text><rect x=\"493\" y=\"115\" width=\"44\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"515\" y=\"130.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">X</text><polyline points=\"63.0,75.0 107.0,75.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"193.0,75.0 227.0,75.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"210\" y=\"66.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">Y</text><polyline points=\"313.0,75.0 357.0,75.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"335\" y=\"66.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">Z</text><polyline points=\"443.0,75.0 472.0,75.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"457.5\" y=\"66.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">Y</text><polyline points=\"515.0,91.0 515.0,114.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"150\" y=\"25\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" opacity=\".7\">Alice (source)</text><text x=\"460\" y=\"25\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" opacity=\".7\">Bob (destination)</text></svg>"
-      }
-     ]
-    },
-    {
-     "n": "أسئلة الاختيار: الـ RSA",
-     "b": [
-      {
-       "type": "theory",
-       "h": "اختيار 1 — الـ RSA",
-       "q": "The security of the RSA algorithm is based on the\ndifficulty to ……\n\na) Solve a discrete-log equation for large numbers\nb) Factorize large numbers\nc) Prevent the Man-in-the-Middle attack\nd) All of the above",
-       "items": [
-        {
-         "en": "Answer: <b>(b) Factorize large numbers</b>",
-         "ar": "الـ <bdi dir=\"ltr\">RSA</bdi> أمانه من الـ <bdi dir=\"ltr\">factorization</bdi>. أما الـ <bdi dir=\"ltr\">discrete log</bdi> فده <bdi dir=\"ltr\">DH</bdi> و<bdi dir=\"ltr\">ElGamal</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2026 س8",
-       "lvl": 2
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 2 — الـ RSA",
-       "q": "Compared to traditional symmetric key encryption\nschemes, public-key encryption is very …… because it\nuses very …… numbers.\n\na) slow, small\nb) fast, large\nc) fast, small\nd) slow, large",
-       "items": [
-        {
-         "en": "Answer: <b>(d) slow, large</b>",
-         "ar": "سلايد <bdi dir=\"ltr\">12</bdi>: بيستخدم أرقام كبيرة جدًا، فبيبقى بطيء."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2025 س4",
-       "lvl": 2
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 3 — الـ RSA",
-       "q": "The following keys are needed to send a secure\nmessage from Alice to Bob using RSA encryption.\n\na) Bob’s public and private keys\nb) Alice’s public and private keys\nc) one shared session key\nd) both (a) and (b)",
-       "items": [
-        {
-         "en": "Answer: <b>(a) Bob’s public and private keys</b>",
-         "ar": "هنا <bdi dir=\"ltr\">Alice</bdi> بتشفر بالـ <bdi dir=\"ltr\">PUb</bdi>، و<bdi dir=\"ltr\">Bob</bdi> بيفك بالـ <bdi dir=\"ltr\">PRb</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2022 س11",
-       "lvl": 3
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 4 — الـ RSA",
-       "q": "It is difficult for an attacker to break the private\nkey of the RSA encryption algorithm because of the\ndifficulty to ……\n\na) factorize a large prime number\nb) find a discrete logarithm of a large number\nc) launch a Birthday Attack\nd) none of the above",
-       "items": [
-        {
-         "en": "Answer: <b>(a) factorize a large prime number</b>",
-         "ar": "المقصود <bdi dir=\"ltr\">factorization</bdi>. (الصح علميًا «<bdi dir=\"ltr\">large composite number</bdi>»، لأن العدد الأولي مابيتحللش، بس ده الاختيار المقصود.)"
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2022 س21",
-       "lvl": 3
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 5 — الـ RSA",
-       "q": "(12) It is not practical to use public-key\n     cryptography for encrypting very long messages. (13)\n     Public key cryptography evolved to address the\n     problem of …… associated with symmetric encryption.\n     (15) The difficulty of attacking RSA is based on\n     finding the prime factors of a composite number.\n\na) 12 true, 13 Key distribution, 15 true\nb) 12 false, 13 Encryption and decryption, 15 true\nc) 12 true, 13 Message authentication, 15 false\nd) all false",
-       "items": [
-        {
-         "en": "Answer: <b>(a) 12 true, 13 Key distribution, 15 true</b>",
-         "ar": "الـ <bdi dir=\"ltr\">PK</bdi> بطيء، فمش عملي للرسايل الطويلة. واتعمل عشان <bdi dir=\"ltr\">key distribution</bdi> (والـ <bdi dir=\"ltr\">digital signatures</bdi>). والـ <bdi dir=\"ltr\">RSA</bdi> أمانه من الـ <bdi dir=\"ltr\">factorization</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2020 س12 + 13 + 15",
-       "lvl": 3
       }
      ]
     }
@@ -934,119 +697,6 @@ window.SUBJECT={
    "st": "done",
    "src": "SCE 422 CH 10، وفاينلات 2022 لـ 2026. الأرقام اتراجعت بالكود.",
    "stages": [
-    {
-     "n": "نظري: الـ DH وهجوم MitM (سؤال ثابت)",
-     "b": [
-      {
-       "k": "ex",
-       "h": "قبل السؤال",
-       "list": [
-        "الـ <bdi dir=\"ltr\">DH</bdi> مش بيبعت رسايل. هو بيخلّي طرفين يطلّعوا نفس المفتاح السري من غير ما يبعتوه.",
-        "الـ <b><bdi dir=\"ltr\">primitive root</bdi></b>: الـ α اللي قواه <bdi dir=\"ltr\">mod q</bdi> بتطلّع كل الأرقام من <bdi dir=\"ltr\">1</bdi> لـ <bdi dir=\"ltr\">q − 1</bdi>."
-       ]
-      },
-      {
-       "k": "law",
-       "h": "المعادلات",
-       "tex": [
-        "Y_A=\\alpha^{X_A} \\bmod q,\\qquad X_A<q",
-        "K=Y_B^{X_A} \\bmod q=Y_A^{X_B} \\bmod q=\\alpha^{X_A X_B} \\bmod q",
-        "X_A=\\log_{\\alpha} Y_A \\pmod q"
-       ]
-      },
-      {
-       "type": "theory",
-       "h": "الـ DH وهجوم MitM — فاينل 2025-2026 س3 [8]",
-       "q": "The Diffie-Hellman (DH) algorithm computes a public\nkey Y = α^X (mod q), using two parameters q and α\nand a private key X. Let XA and YA be the private\nand public keys for Alice, and XB and YB be the keys\nfor Bob.\n(a) What is the relation between the two parameters\n    q and α?\n(b) Why would Alice and Bob use the DH algorithm?\n(c) Briefly mention how Alice and Bob would use the\n    DH algorithm to do the purpose mentioned in part\n    (b).\n(d) Briefly describe the MitM attack on the DH\n    algorithm. Use a diagram to show the exchanged\n    messages during the attack.\n(e) Briefly state how to prevent the MitM attack.\n(f) Briefly explain why it is difficult to break the\n    DH algorithm analytically. Mention the equation that\n    the attacker must solve to break the algorithm.",
-       "items": [
-        {
-         "en": "<b>(a) Relation:</b>",
-         "ar": "لو اتسأل ليه: عشان كل <bdi dir=\"ltr\">private key</bdi> يبقى ليه <bdi dir=\"ltr\">public key</bdi> مختلف."
-        },
-        {
-         "en": "q is a large prime number and α is a primitive root of q: the powers α^1 … α^(q−1) mod q give all the values 1 … q−1.",
-         "ar": "يعني كل <bdi dir=\"ltr\">X</bdi> ليه <bdi dir=\"ltr\">Y</bdi> مختلف."
-        },
-        {
-         "en": "<b>(b) Purpose:</b>",
-         "ar": "الكلمة المهمة: <bdi dir=\"ltr\">key exchange</bdi>."
-        },
-        {
-         "en": "To exchange a secret (session) key securely over an open network, to be used later in symmetric encryption. DH cannot send ordinary messages.",
-         "ar": "هو بيعمل مفتاح مشترك بس."
-        },
-        {
-         "en": "<b>(c) How:</b>",
-         "ar": "ارسم عمودين <bdi dir=\"ltr\">Alice</bdi> و<bdi dir=\"ltr\">Bob</bdi> والسهمين <bdi dir=\"ltr\">YA</bdi> و<bdi dir=\"ltr\">YB</bdi>."
-        },
-        {
-         "en": "Alice selects XA < q and sends YA = α^XA mod q; Bob selects XB < q and sends YB = α^XB mod q.",
-         "ar": "الـ <bdi dir=\"ltr\">X</bdi> بيفضل سر عند صاحبه، والـ <bdi dir=\"ltr\">Y</bdi> بيتبعت."
-        },
-        {
-         "en": "Alice computes K = YB^XA mod q and Bob computes K = YA^XB mod q; both equal α^(XA·XB) mod q.",
-         "ar": "الاتنين بيوصلوا لنفس الرقم من غير ما يتبعت."
-        },
-        {
-         "en": "<b>(d) MitM attack:</b>",
-         "ar": "الرسمة: تلات أعمدة وأربع أسهم ومفتاحين."
-        },
-        {
-         "en": "Darth prepares two key pairs (XD1, YD1) and (XD2, YD2).",
-         "ar": "زوج لكل طرف."
-        },
-        {
-         "en": "He intercepts YA and sends YD1 to Bob; Bob computes K1 = YD1^XB mod q, thinking it is shared with Alice.",
-         "ar": "والمهاجم بيحسب نفس <bdi dir=\"ltr\">K1 = YB^XD1</bdi>."
-        },
-        {
-         "en": "He intercepts YB and sends YD2 to Alice; Alice computes K2 = YD2^XA mod q, thinking it is shared with Bob.",
-         "ar": "والمهاجم بيحسب نفس <bdi dir=\"ltr\">K2 = YA^XD2</bdi>."
-        },
-        {
-         "en": "Darth now decrypts, reads or alters and re-encrypts every message between them, and neither side notices.",
-         "ar": "ده بيحصل لأن مفيش <bdi dir=\"ltr\">authentication</bdi> للـ <bdi dir=\"ltr\">public keys</bdi>."
-        },
-        {
-         "en": "<b>(e) Prevention:</b>",
-         "ar": "إخفاء الـ <bdi dir=\"ltr\">public key</bdi> مش حل."
-        },
-        {
-         "en": "Authenticate the public keys, using digital signatures or public-key certificates from a CA.",
-         "ar": "كده <bdi dir=\"ltr\">Darth</bdi> مايقدرش يبدّل المفتاح من غير ما يتكشف."
-        },
-        {
-         "en": "<b>(f) Analytic difficulty:</b>",
-         "ar": "ده نفس سؤال <bdi dir=\"ltr\">2024</bdi> «<bdi dir=\"ltr\">why it is difficult to break the private key</bdi>»."
-        },
-        {
-         "en": "To get XA from YA the attacker must solve the discrete logarithm XA = log_α YA (mod q), which is computationally infeasible for large q, while exponentiation is easy.",
-         "ar": "الـ <bdi dir=\"ltr\">DH</bdi> والـ <bdi dir=\"ltr\">ElGamal</bdi> أمانهم من الـ <bdi dir=\"ltr\">discrete log</bdi>، والـ <bdi dir=\"ltr\">RSA</bdi> من الـ <bdi dir=\"ltr\">factoring</bdi>."
-        }
-       ],
-       "cnt": "جه 4 مرات: فاينل 2026 س3، و2025 س3، و2024 س6، و2022 س6",
-       "lvl": 1
-      },
-      {
-       "k": "ex",
-       "h": "رسمة تبادل المفتاح",
-       "html": "<svg viewBox=\"0 0 560 235\" width=\"100%\" style=\"max-width:560px;display:block;margin:auto;direction:ltr;font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--ink)\" role=\"img\"><defs><marker id=\"sar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0L10,5L0,10z\" fill=\"currentColor\"/></marker></defs><rect x=\"10\" y=\"4\" width=\"200\" height=\"228\" rx=\"10\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"5 4\"/><text x=\"18\" y=\"15.0\" text-anchor=\"start\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">Alice</text><rect x=\"350\" y=\"4\" width=\"200\" height=\"228\" rx=\"10\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"5 4\"/><text x=\"358\" y=\"15.0\" text-anchor=\"start\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">Bob</text><rect x=\"220\" y=\"13\" width=\"120\" height=\"30\" rx=\"14\" fill=\"rgba(47,111,219,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"280\" y=\"28.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">public: q , α</text><rect x=\"35\" y=\"60\" width=\"150\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"110\" y=\"75.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">choose XA &lt; q</text><rect x=\"30\" y=\"110\" width=\"160\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"110\" y=\"125.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">YA = α^XA mod q</text><rect x=\"375\" y=\"60\" width=\"150\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"450\" y=\"75.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">choose XB &lt; q</text><rect x=\"370\" y=\"110\" width=\"160\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"450\" y=\"125.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">YB = α^XB mod q</text><rect x=\"30\" y=\"185\" width=\"160\" height=\"30\" rx=\"6\" fill=\"rgba(22,163,74,.13)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"110\" y=\"200.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">K = YB^XA mod q</text><rect x=\"370\" y=\"185\" width=\"160\" height=\"30\" rx=\"6\" fill=\"rgba(22,163,74,.13)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"450\" y=\"200.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">K = YA^XB mod q</text><polyline points=\"110.0,91.0 110.0,109.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"450.0,91.0 450.0,109.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"191.0,136.9 280.0,150.0 395.6,184.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"337.8\" y=\"153.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">YA</text><polyline points=\"395.6,141.0 280.0,175.0 191.0,188.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"235.5\" y=\"197.5\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">YB</text></svg>"
-      },
-      {
-       "k": "ex",
-       "h": "رسمة هجوم MitM",
-       "html": "<svg viewBox=\"0 0 620 250\" width=\"100%\" style=\"max-width:620px;display:block;margin:auto;direction:ltr;font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--ink)\" role=\"img\"><defs><marker id=\"sar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0L10,5L0,10z\" fill=\"currentColor\"/></marker></defs><rect x=\"10\" y=\"5\" width=\"180\" height=\"240\" rx=\"10\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"5 4\"/><text x=\"18\" y=\"16.0\" text-anchor=\"start\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">Alice</text><rect x=\"220\" y=\"5\" width=\"180\" height=\"240\" rx=\"10\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"5 4\"/><text x=\"228\" y=\"16.0\" text-anchor=\"start\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">Darth (attacker)</text><rect x=\"430\" y=\"5\" width=\"180\" height=\"240\" rx=\"10\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"5 4\"/><text x=\"438\" y=\"16.0\" text-anchor=\"start\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">Bob</text><rect x=\"35\" y=\"40\" width=\"130\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"100\" y=\"55.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">sends YA</text><rect x=\"245\" y=\"35\" width=\"130\" height=\"40\" rx=\"6\" fill=\"rgba(239,68,68,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"310\" y=\"47.2\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">keeps YA</text><text x=\"310\" y=\"62.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">sends YD1</text><rect x=\"440\" y=\"40\" width=\"160\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"520\" y=\"55.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">gets YD1 (thinks YA)</text><rect x=\"455\" y=\"115\" width=\"130\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"520\" y=\"130.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">sends YB</text><rect x=\"245\" y=\"110\" width=\"130\" height=\"40\" rx=\"6\" fill=\"rgba(239,68,68,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"310\" y=\"122.2\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">keeps YB</text><text x=\"310\" y=\"137.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">sends YD2</text><rect x=\"20\" y=\"115\" width=\"160\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"100\" y=\"130.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">gets YD2 (thinks YB)</text><rect x=\"20\" y=\"190\" width=\"160\" height=\"30\" rx=\"6\" fill=\"rgba(22,163,74,.13)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"100\" y=\"205.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">K2 = YD2^XA mod q</text><rect x=\"240\" y=\"185\" width=\"140\" height=\"40\" rx=\"6\" fill=\"rgba(239,68,68,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"310\" y=\"197.2\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">K2 = YA^XD2</text><text x=\"310\" y=\"212.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">K1 = YB^XD1</text><rect x=\"440\" y=\"190\" width=\"160\" height=\"30\" rx=\"6\" fill=\"rgba(22,163,74,.13)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"520\" y=\"205.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">K1 = YD1^XB mod q</text><polyline points=\"166.0,55.0 244.0,55.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"205\" y=\"45.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">YA</text><polyline points=\"376.0,55.0 439.0,55.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"407.5\" y=\"45.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">YD1</text><polyline points=\"454.0,130.0 376.0,130.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"415\" y=\"120.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">YB</text><polyline points=\"244.0,130.0 181.0,130.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"212.5\" y=\"120.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">YD2</text></svg>"
-      },
-      {
-       "k": "fix",
-       "h": "خد بالك",
-       "list": [
-        "الحماية من الـ <bdi dir=\"ltr\">MitM</bdi> هي <bdi dir=\"ltr\">authenticate the public keys</bdi>، مش «<bdi dir=\"ltr\">keep the public keys secret</bdi>» ولا «<bdi dir=\"ltr\">send by email</bdi>».",
-        "المعادلة اللي المهاجم بيحلها <bdi dir=\"ltr\">X = log_α Y (mod q)</bdi>، مش <bdi dir=\"ltr\">factorization</bdi>."
-       ]
-      }
-     ]
-    },
     {
      "n": "عملي: حساب مفاتيح الـ DH",
      "b": [
@@ -1087,16 +737,105 @@ window.SUBJECT={
      ]
     },
     {
-     "n": "نظري: الـ ElGamal والـ ECC",
+     "n": "أسئلة النظري والاختيار",
      "b": [
       {
+       "k": "ex",
+       "h": "قبل السؤال",
+       "list": [
+        "الـ <bdi dir=\"ltr\">DH</bdi> مش بيبعت رسايل. هو بيخلّي طرفين يطلّعوا نفس المفتاح السري من غير ما يبعتوه.",
+        "الـ <b><bdi dir=\"ltr\">primitive root</bdi></b>: الـ α اللي قواه <bdi dir=\"ltr\">mod q</bdi> بتطلّع كل الأرقام من <bdi dir=\"ltr\">1</bdi> لـ <bdi dir=\"ltr\">q − 1</bdi>."
+       ]
+      },
+      {
+       "k": "law",
+       "h": "المعادلات",
+       "tex": [
+        "Y_A=\\alpha^{X_A} \\bmod q,\\qquad X_A<q",
+        "K=Y_B^{X_A} \\bmod q=Y_A^{X_B} \\bmod q=\\alpha^{X_A X_B} \\bmod q",
+        "X_A=\\log_{\\alpha} Y_A \\pmod q"
+       ]
+      },
+      {
+       "k": "fix",
+       "h": "خد بالك",
+       "list": [
+        "الحماية من الـ <bdi dir=\"ltr\">MitM</bdi> هي <bdi dir=\"ltr\">authenticate the public keys</bdi>، مش «<bdi dir=\"ltr\">keep the public keys secret</bdi>» ولا «<bdi dir=\"ltr\">send by email</bdi>».",
+        "المعادلة اللي المهاجم بيحلها <bdi dir=\"ltr\">X = log_α Y (mod q)</bdi>، مش <bdi dir=\"ltr\">factorization</bdi>."
+       ]
+      },
+      {
        "type": "theory",
-       "h": "الـ ElGamal والـ ECC والمفاتيح المتكافئة",
-       "q": "(1) Compare ElGamal and ECC with RSA.\n(2) On what is the security of each algorithm based?\n(3) Give the equivalent key sizes of symmetric, ECC\n    and RSA.",
+       "h": "أسئلة النظري والاختيار — الـ DH",
+       "q": "Q1\nThe Diffie-Hellman (DH) algorithm computes a public\nkey Y = α^X (mod q), using two parameters q and α\nand a private key X. Let XA and YA be the private\nand public keys for Alice, and XB and YB be the keys\nfor Bob.\n(a) What is the relation between the two parameters\n    q and α?\n(b) Why would Alice and Bob use the DH algorithm?\n(c) Briefly mention how Alice and Bob would use the\n    DH algorithm to do the purpose mentioned in part\n    (b).\n(d) Briefly describe the MitM attack on the DH\n    algorithm. Use a diagram to show the exchanged\n    messages during the attack.\n(e) Briefly state how to prevent the MitM attack.\n(f) Briefly explain why it is difficult to break the\n    DH algorithm analytically. Mention the equation that\n    the attacker must solve to break the algorithm.\n\nQ2\n(1) Compare ElGamal and ECC with RSA.\n(2) On what is the security of each algorithm based?\n(3) Give the equivalent key sizes of symmetric, ECC\n    and RSA.\n\nMCQ (5)\n\n1) The …… algorithms are secure because it is extremely\n   difficult to solve a discrete-log equation for large\n   numbers.\n\n   a) RSA and ECC\n   b) ECC and ElGamal\n   c) ElGamal and DH\n   d) DH and RSA\n\n2) To prevent the MitM attack on Diffie-Hellman\n   algorithm, it is necessary to ……\n\n   a) send public keys by secure email\n   b) keep the private keys secret\n   c) keep the public keys secret\n   d) authenticate the public keys\n\n3) The security of the Diffie-Hellman algorithm is\n   based on the difficulty to ……\n\n   a) Solve a discrete-log equation for large numbers\n   b) Factorize large numbers\n   c) Prevent the Man-in-the-Middle attack\n   d) All of the above\n\n4) The security in the …… algorithm lies in the fact\n   that it is very difficult to calculate discrete\n   logarithms.\n\n   a) Diffie-Hellman\n   b) ElGamal\n   c) RSA\n   d) both a and b\n\n5) Which scheme can be used securely to exchange a\n   secret key between Alice and Bob?\n\n   a) Diffie-Hellman\n   b) RSA\n   c) DES\n   d) both a and b",
        "items": [
         {
-         "en": "<b>(1) ElGamal and ECC:</b>",
-         "ar": "باقي الشابتر، بييجي <bdi dir=\"ltr\">MCQ</bdi>."
+         "en": "<b>Q1 · (a) Relation:</b>",
+         "ar": "الـ <bdi dir=\"ltr\">DH</bdi> وهجوم <bdi dir=\"ltr\">MitM</bdi> — فاينل <bdi dir=\"ltr\">2025-2026</bdi> س<bdi dir=\"ltr\">3 [8]</bdi> — جه <bdi dir=\"ltr\">4</bdi> مرات: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">3</bdi>، و<bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">3</bdi>، و<bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">6</bdi>، و<bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">6</bdi>. لو اتسأل ليه: عشان كل <bdi dir=\"ltr\">private key</bdi> يبقى ليه <bdi dir=\"ltr\">public key</bdi> مختلف."
+        },
+        {
+         "en": "q is a large prime number and α is a primitive root of q: the powers α^1 … α^(q−1) mod q give all the values 1 … q−1.",
+         "ar": "يعني كل <bdi dir=\"ltr\">X</bdi> ليه <bdi dir=\"ltr\">Y</bdi> مختلف."
+        },
+        {
+         "en": "<b>Q1 (b) Purpose:</b>",
+         "ar": "الكلمة المهمة: <bdi dir=\"ltr\">key exchange</bdi>."
+        },
+        {
+         "en": "To exchange a secret (session) key securely over an open network, to be used later in symmetric encryption. DH cannot send ordinary messages.",
+         "ar": "هو بيعمل مفتاح مشترك بس."
+        },
+        {
+         "en": "<b>Q1 (c) How:</b>",
+         "ar": "ارسم عمودين <bdi dir=\"ltr\">Alice</bdi> و<bdi dir=\"ltr\">Bob</bdi> والسهمين <bdi dir=\"ltr\">YA</bdi> و<bdi dir=\"ltr\">YB</bdi>."
+        },
+        {
+         "en": "Alice selects XA < q and sends YA = α^XA mod q; Bob selects XB < q and sends YB = α^XB mod q.",
+         "ar": "الـ <bdi dir=\"ltr\">X</bdi> بيفضل سر عند صاحبه، والـ <bdi dir=\"ltr\">Y</bdi> بيتبعت."
+        },
+        {
+         "en": "Alice computes K = YB^XA mod q and Bob computes K = YA^XB mod q; both equal α^(XA·XB) mod q.",
+         "ar": "الاتنين بيوصلوا لنفس الرقم من غير ما يتبعت."
+        },
+        {
+         "en": "<b>Q1 (d) MitM attack:</b>",
+         "ar": "الرسمة: تلات أعمدة وأربع أسهم ومفتاحين."
+        },
+        {
+         "en": "Darth prepares two key pairs (XD1, YD1) and (XD2, YD2).",
+         "ar": "زوج لكل طرف."
+        },
+        {
+         "en": "He intercepts YA and sends YD1 to Bob; Bob computes K1 = YD1^XB mod q, thinking it is shared with Alice.",
+         "ar": "والمهاجم بيحسب نفس <bdi dir=\"ltr\">K1 = YB^XD1</bdi>."
+        },
+        {
+         "en": "He intercepts YB and sends YD2 to Alice; Alice computes K2 = YD2^XA mod q, thinking it is shared with Bob.",
+         "ar": "والمهاجم بيحسب نفس <bdi dir=\"ltr\">K2 = YA^XD2</bdi>."
+        },
+        {
+         "en": "Darth now decrypts, reads or alters and re-encrypts every message between them, and neither side notices.",
+         "ar": "ده بيحصل لأن مفيش <bdi dir=\"ltr\">authentication</bdi> للـ <bdi dir=\"ltr\">public keys</bdi>."
+        },
+        {
+         "en": "<b>Q1 (e) Prevention:</b>",
+         "ar": "إخفاء الـ <bdi dir=\"ltr\">public key</bdi> مش حل."
+        },
+        {
+         "en": "Authenticate the public keys, using digital signatures or public-key certificates from a CA.",
+         "ar": "كده <bdi dir=\"ltr\">Darth</bdi> مايقدرش يبدّل المفتاح من غير ما يتكشف."
+        },
+        {
+         "en": "<b>Q1 (f) Analytic difficulty:</b>",
+         "ar": "ده نفس سؤال <bdi dir=\"ltr\">2024</bdi> «<bdi dir=\"ltr\">why it is difficult to break the private key</bdi>»."
+        },
+        {
+         "en": "To get XA from YA the attacker must solve the discrete logarithm XA = log_α YA (mod q), which is computationally infeasible for large q, while exponentiation is easy.",
+         "ar": "الـ <bdi dir=\"ltr\">DH</bdi> والـ <bdi dir=\"ltr\">ElGamal</bdi> أمانهم من الـ <bdi dir=\"ltr\">discrete log</bdi>، والـ <bdi dir=\"ltr\">RSA</bdi> من الـ <bdi dir=\"ltr\">factoring</bdi>."
+        },
+        {
+         "en": "<b>Q2 · (1) ElGamal and ECC:</b>",
+         "ar": "الـ <bdi dir=\"ltr\">ElGamal</bdi> والـ <bdi dir=\"ltr\">ECC</bdi> والمفاتيح المتكافئة — سؤال متوقع من السلايدز (مجاش مكتوب قبل كده). باقي الشابتر، بييجي <bdi dir=\"ltr\">MCQ</bdi>."
         },
         {
          "en": "ElGamal is related to DH and, like RSA, gives encryption, key sharing and digital signatures.",
@@ -1107,7 +846,7 @@ window.SUBJECT={
          "ar": "مفاتيح أصغر = حسابات أسرع."
         },
         {
-         "en": "<b>(2) Security basis:</b>",
+         "en": "<b>Q2 (2) Security basis:</b>",
          "ar": "احفظها جدول."
         },
         {
@@ -1115,86 +854,50 @@ window.SUBJECT={
          "ar": "ده سؤال <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">9</bdi>."
         },
         {
-         "en": "<b>(3) Equivalent sizes:</b>",
+         "en": "<b>Q2 (3) Equivalent sizes:</b>",
          "ar": "الترتيب: <bdi dir=\"ltr\">symmetric</bdi> ثم <bdi dir=\"ltr\">ECC</bdi> ثم <bdi dir=\"ltr\">RSA</bdi>."
         },
         {
          "en": "80 ≈ 160 ≈ 1024;  128 ≈ 256 ≈ 3072;  256 ≈ 512 ≈ 15360 bits.",
          "ar": "الـ <bdi dir=\"ltr\">asymmetric</bdi> كـ <bdi dir=\"ltr\">PRNG</bdi> أبطأ، فبيتستخدم لـ <bdi dir=\"ltr\">bit sequence</bdi> قصير زي مفتاح <bdi dir=\"ltr\">(Micali-Schnorr)</bdi>."
-        }
-       ],
-       "cnt": "سؤال متوقع من السلايدز (مجاش مكتوب قبل كده)",
-       "lvl": 3
-      }
-     ]
-    },
-    {
-     "n": "أسئلة الاختيار: الـ DH",
-     "b": [
-      {
-       "type": "theory",
-       "h": "اختيار 1 — الـ DH",
-       "q": "The …… algorithms are secure because it is extremely\ndifficult to solve a discrete-log equation for large\nnumbers.\n\na) RSA and ECC\nb) ECC and ElGamal\nc) ElGamal and DH\nd) DH and RSA",
-       "items": [
+        },
         {
-         "en": "Answer: <b>(c) ElGamal and DH</b>",
-         "ar": "الاتنين أمانهم من الـ <bdi dir=\"ltr\">discrete log</bdi>. أما <bdi dir=\"ltr\">RSA</bdi> فمن الـ <bdi dir=\"ltr\">factoring</bdi>، و<bdi dir=\"ltr\">ECC</bdi> من الـ <bdi dir=\"ltr\">elliptic curve log</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2026 س9",
-       "lvl": 2
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 2 — الـ DH",
-       "q": "To prevent the MitM attack on Diffie-Hellman\nalgorithm, it is necessary to ……\n\na) send public keys by secure email\nb) keep the private keys secret\nc) keep the public keys secret\nd) authenticate the public keys",
-       "items": [
+         "en": "<b>MCQ:</b>",
+         "ar": "أسئلة الاختيار من الامتحانات اللي فاتت، وجنب كل واحد السنين اللي جه فيها."
+        },
         {
-         "en": "Answer: <b>(d) authenticate the public keys</b>",
-         "ar": "سلايد <bdi dir=\"ltr\">9: Authentication of the keys is needed</bdi>. (ترتيب الحروف بيتغير من سنة لسنة، فدوّر على الجملة.)"
+         "en": "1) <b>(c) ElGamal and DH</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">9</bdi>. الاتنين أمانهم من الـ <bdi dir=\"ltr\">discrete log</bdi>. أما <bdi dir=\"ltr\">RSA</bdi> فمن الـ <bdi dir=\"ltr\">factoring</bdi>، و<bdi dir=\"ltr\">ECC</bdi> من الـ <bdi dir=\"ltr\">elliptic curve log</bdi>."
+        },
+        {
+         "en": "2) <b>(d) authenticate the public keys</b>",
+         "ar": "جه <bdi dir=\"ltr\">3</bdi> مرات: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">10 + 2025</bdi> س<bdi dir=\"ltr\">8 + 2022</bdi> س<bdi dir=\"ltr\">20</bdi>. سلايد <bdi dir=\"ltr\">9: Authentication of the keys is needed</bdi>. (ترتيب الحروف بيتغير من سنة لسنة، فدوّر على الجملة.)"
+        },
+        {
+         "en": "3) <b>(a) Solve a discrete-log equation for large numbers</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">7</bdi>. الـ <bdi dir=\"ltr\">discrete log</bdi>."
+        },
+        {
+         "en": "4) <b>(d) both a and b</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">14</bdi>. الـ <bdi dir=\"ltr\">DH</bdi> والـ <bdi dir=\"ltr\">ElGamal</bdi> الاتنين."
+        },
+        {
+         "en": "5) <b>(d) both a and b</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">16</bdi>. الـ <bdi dir=\"ltr\">RSA</bdi> بيعمل <bdi dir=\"ltr\">key exchange</bdi> (من التطبيقات التلاتة)، والـ <bdi dir=\"ltr\">DH</bdi> معمول للغرض ده."
         }
        ],
-       "cnt": "جه 3 مرات: فاينل 2026 س10 + 2025 س8 + 2022 س20",
+       "cnt": "2 أسئلة مقالي و5 سؤال اختيار",
        "lvl": 1
       },
       {
-       "type": "theory",
-       "h": "اختيار 3 — الـ DH",
-       "q": "The security of the Diffie-Hellman algorithm is\nbased on the difficulty to ……\n\na) Solve a discrete-log equation for large numbers\nb) Factorize large numbers\nc) Prevent the Man-in-the-Middle attack\nd) All of the above",
-       "items": [
-        {
-         "en": "Answer: <b>(a) Solve a discrete-log equation for large numbers</b>",
-         "ar": "الـ <bdi dir=\"ltr\">discrete log</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2025 س7",
-       "lvl": 2
+       "k": "ex",
+       "h": "رسمة تبادل المفتاح",
+       "html": "<svg viewBox=\"0 0 560 235\" width=\"100%\" style=\"max-width:560px;display:block;margin:auto;direction:ltr;font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--ink)\" role=\"img\"><defs><marker id=\"sar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0L10,5L0,10z\" fill=\"currentColor\"/></marker></defs><rect x=\"10\" y=\"4\" width=\"200\" height=\"228\" rx=\"10\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"5 4\"/><text x=\"18\" y=\"15.0\" text-anchor=\"start\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">Alice</text><rect x=\"350\" y=\"4\" width=\"200\" height=\"228\" rx=\"10\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"5 4\"/><text x=\"358\" y=\"15.0\" text-anchor=\"start\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">Bob</text><rect x=\"220\" y=\"13\" width=\"120\" height=\"30\" rx=\"14\" fill=\"rgba(47,111,219,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"280\" y=\"28.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">public: q , α</text><rect x=\"35\" y=\"60\" width=\"150\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"110\" y=\"75.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">choose XA &lt; q</text><rect x=\"30\" y=\"110\" width=\"160\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"110\" y=\"125.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">YA = α^XA mod q</text><rect x=\"375\" y=\"60\" width=\"150\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"450\" y=\"75.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">choose XB &lt; q</text><rect x=\"370\" y=\"110\" width=\"160\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"450\" y=\"125.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">YB = α^XB mod q</text><rect x=\"30\" y=\"185\" width=\"160\" height=\"30\" rx=\"6\" fill=\"rgba(22,163,74,.13)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"110\" y=\"200.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">K = YB^XA mod q</text><rect x=\"370\" y=\"185\" width=\"160\" height=\"30\" rx=\"6\" fill=\"rgba(22,163,74,.13)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"450\" y=\"200.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">K = YA^XB mod q</text><polyline points=\"110.0,91.0 110.0,109.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"450.0,91.0 450.0,109.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"191.0,136.9 280.0,150.0 395.6,184.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"337.8\" y=\"153.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">YA</text><polyline points=\"395.6,141.0 280.0,175.0 191.0,188.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"235.5\" y=\"197.5\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">YB</text></svg>"
       },
       {
-       "type": "theory",
-       "h": "اختيار 4 — الـ DH",
-       "q": "The security in the …… algorithm lies in the fact\nthat it is very difficult to calculate discrete\nlogarithms.\n\na) Diffie-Hellman\nb) ElGamal\nc) RSA\nd) both a and b",
-       "items": [
-        {
-         "en": "Answer: <b>(d) both a and b</b>",
-         "ar": "الـ <bdi dir=\"ltr\">DH</bdi> والـ <bdi dir=\"ltr\">ElGamal</bdi> الاتنين."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2022 س14",
-       "lvl": 3
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 5 — الـ DH",
-       "q": "Which scheme can be used securely to exchange a\nsecret key between Alice and Bob?\n\na) Diffie-Hellman\nb) RSA\nc) DES\nd) both a and b",
-       "items": [
-        {
-         "en": "Answer: <b>(d) both a and b</b>",
-         "ar": "الـ <bdi dir=\"ltr\">RSA</bdi> بيعمل <bdi dir=\"ltr\">key exchange</bdi> (من التطبيقات التلاتة)، والـ <bdi dir=\"ltr\">DH</bdi> معمول للغرض ده."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2022 س16",
-       "lvl": 3
+       "k": "ex",
+       "h": "رسمة هجوم MitM",
+       "html": "<svg viewBox=\"0 0 620 250\" width=\"100%\" style=\"max-width:620px;display:block;margin:auto;direction:ltr;font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--ink)\" role=\"img\"><defs><marker id=\"sar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0L10,5L0,10z\" fill=\"currentColor\"/></marker></defs><rect x=\"10\" y=\"5\" width=\"180\" height=\"240\" rx=\"10\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"5 4\"/><text x=\"18\" y=\"16.0\" text-anchor=\"start\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">Alice</text><rect x=\"220\" y=\"5\" width=\"180\" height=\"240\" rx=\"10\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"5 4\"/><text x=\"228\" y=\"16.0\" text-anchor=\"start\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">Darth (attacker)</text><rect x=\"430\" y=\"5\" width=\"180\" height=\"240\" rx=\"10\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"5 4\"/><text x=\"438\" y=\"16.0\" text-anchor=\"start\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">Bob</text><rect x=\"35\" y=\"40\" width=\"130\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"100\" y=\"55.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">sends YA</text><rect x=\"245\" y=\"35\" width=\"130\" height=\"40\" rx=\"6\" fill=\"rgba(239,68,68,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"310\" y=\"47.2\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">keeps YA</text><text x=\"310\" y=\"62.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">sends YD1</text><rect x=\"440\" y=\"40\" width=\"160\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"520\" y=\"55.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">gets YD1 (thinks YA)</text><rect x=\"455\" y=\"115\" width=\"130\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"520\" y=\"130.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">sends YB</text><rect x=\"245\" y=\"110\" width=\"130\" height=\"40\" rx=\"6\" fill=\"rgba(239,68,68,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"310\" y=\"122.2\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">keeps YB</text><text x=\"310\" y=\"137.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">sends YD2</text><rect x=\"20\" y=\"115\" width=\"160\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"100\" y=\"130.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">gets YD2 (thinks YB)</text><rect x=\"20\" y=\"190\" width=\"160\" height=\"30\" rx=\"6\" fill=\"rgba(22,163,74,.13)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"100\" y=\"205.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">K2 = YD2^XA mod q</text><rect x=\"240\" y=\"185\" width=\"140\" height=\"40\" rx=\"6\" fill=\"rgba(239,68,68,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"310\" y=\"197.2\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">K2 = YA^XD2</text><text x=\"310\" y=\"212.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">K1 = YB^XD1</text><rect x=\"440\" y=\"190\" width=\"160\" height=\"30\" rx=\"6\" fill=\"rgba(22,163,74,.13)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"520\" y=\"205.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">K1 = YD1^XB mod q</text><polyline points=\"166.0,55.0 244.0,55.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"205\" y=\"45.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">YA</text><polyline points=\"376.0,55.0 439.0,55.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"407.5\" y=\"45.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">YD1</text><polyline points=\"454.0,130.0 376.0,130.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"415\" y=\"120.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">YB</text><polyline points=\"244.0,130.0 181.0,130.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"212.5\" y=\"120.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">YD2</text></svg>"
       }
      ]
     }
@@ -1207,125 +910,8 @@ window.SUBJECT={
    "src": "SCE 422 CH 11.1 وCH 12، وفاينلات 2020 لـ 2026.",
    "stages": [
     {
-     "n": "نظري: الـ Hash والـ integrity",
+     "n": "عملي: الـ Birthday attack",
      "b": [
-      {
-       "k": "law",
-       "h": "خصائص الـ Hash ومجهود الهجوم (m bit)",
-       "tex": [
-        "\\text{one-way: given } h,\\ \\text{find } y:\\ H(y)=h \\quad (2^{m})",
-        "\\text{weak collision: given } x,\\ \\text{find } y\\ne x:\\ H(y)=H(x) \\quad (2^{m})",
-        "\\text{strong collision: any pair } H(x)=H(y) \\quad (2^{m/2})"
-       ]
-      },
-      {
-       "type": "theory",
-       "h": "الـ Hash لوحده مايضمنش الـ integrity — فاينل 2024-2025 س5 [4]",
-       "q": "To check the data integrity when Alice sends a\nmessage to Bob, Alice computes the hash value of the\ndata and transmits both data and hash together to\nBob.\n(a) Is this scheme safe to assure the integrity of\n    the transmitted data? Why?\n(b) Describe how a man in the middle can attack it.\n(c) How can the scheme be made safe?\n(d) State the requirements of a cryptographic hash\n    function.",
-       "items": [
-        {
-         "en": "<b>(a) Not safe:</b>",
-         "ar": "الكلمة المهمة: <bdi dir=\"ltr\">no secret key</bdi>."
-        },
-        {
-         "en": "No. The hash function is public and uses no secret key, so anyone can compute the hash of any message; it detects accidental errors only.",
-         "ar": "الـ <bdi dir=\"ltr\">hash</bdi> بيكشف الغلط العرضي بس."
-        },
-        {
-         "en": "<b>(b) MitM attack:</b>",
-         "ar": "ارسم تلات صناديق: <bdi dir=\"ltr\">Alice</bdi> و<bdi dir=\"ltr\">Darth</bdi> و<bdi dir=\"ltr\">Bob</bdi>."
-        },
-        {
-         "en": "Darth intercepts data || H(data), replaces the data with data', computes H(data') and sends data' || H(data').",
-         "ar": "هو مش محتاج أي سر."
-        },
-        {
-         "en": "Bob computes the hash of what he received; it matches, so he accepts the forged data.",
-         "ar": "ده سؤال الـ <bdi dir=\"ltr\">MCQ</bdi> اللي إجابته <bdi dir=\"ltr\">MitM</bdi>."
-        },
-        {
-         "en": "<b>(c) Making it safe:</b>",
-         "ar": "لازم الـ <bdi dir=\"ltr\">hash</bdi> يتحمي بسر."
-        },
-        {
-         "en": "Protect the hash with a secret: encrypt it, E(K, M || H(M)); sign it, M || E(PRa, H(M)); or use a keyed MAC.",
-         "ar": "التلات حلول من السلايدز."
-        },
-        {
-         "en": "<b>(d) Requirements:</b>",
-         "ar": "سلايد <bdi dir=\"ltr\">8</bdi>."
-        },
-        {
-         "en": "Variable input size, fixed output size and efficient computation.",
-         "ar": "الحساب سهل."
-        },
-        {
-         "en": "Preimage resistant (one-way): for any h it is infeasible to find y with H(y) = h.",
-         "ar": "معطى <bdi dir=\"ltr\">h</bdi> بس."
-        },
-        {
-         "en": "Second preimage resistant (weak collision): for a given x it is infeasible to find y ≠ x with H(y) = H(x).",
-         "ar": "معطى <bdi dir=\"ltr\">x</bdi>."
-        },
-        {
-         "en": "Collision resistant (strong collision): it is infeasible to find any pair (x, y) with H(x) = H(y); and the output is pseudorandom.",
-         "ar": "كلمة <bdi dir=\"ltr\">any pair</bdi> يبقى <bdi dir=\"ltr\">strong</bdi>."
-        }
-       ],
-       "cnt": "جه مرتين: فاينل 2025 س5 (مكتوب)، وفاينل 2026 س11 (MCQ)",
-       "lvl": 1
-      },
-      {
-       "k": "ex",
-       "h": "رسمة: Alice بتبعت data وhash",
-       "html": "<svg viewBox=\"0 0 620 120\" width=\"100%\" style=\"max-width:620px;display:block;margin:auto;direction:ltr;font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--ink)\" role=\"img\"><defs><marker id=\"sar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0L10,5L0,10z\" fill=\"currentColor\"/></marker></defs><rect x=\"25\" y=\"38\" width=\"130\" height=\"44\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"90\" y=\"52.2\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">Alice sends</text><text x=\"90\" y=\"67.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">M || H(M)</text><rect x=\"230\" y=\"38\" width=\"160\" height=\"44\" rx=\"6\" fill=\"rgba(239,68,68,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"310\" y=\"52.2\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">Darth: replaces with</text><text x=\"310\" y=\"67.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">M' || H(M')</text><rect x=\"455\" y=\"38\" width=\"160\" height=\"44\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"535\" y=\"52.2\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">Bob: H(M') = received</text><text x=\"535\" y=\"67.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">→ accepts fake M'</text><polyline points=\"156.0,60.0 229.0,60.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"192.5\" y=\"51.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">intercept</text><polyline points=\"391.0,60.0 454.0,60.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"422.5\" y=\"51.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">forward</text></svg>"
-      },
-      {
-       "k": "fix",
-       "h": "خد بالك",
-       "list": [
-        "لو السؤال قال «<bdi dir=\"ltr\">any pair x</bdi> و <bdi dir=\"ltr\">y</bdi>» يبقى <bdi dir=\"ltr\">strong collision</bdi>، و«<bdi dir=\"ltr\">given x, find y</bdi> ≠ <bdi dir=\"ltr\">x</bdi>» يبقى <bdi dir=\"ltr\">weak collision</bdi>، و«<bdi dir=\"ltr\">given h</bdi>» يبقى <bdi dir=\"ltr\">one-way</bdi>.",
-        "الـ <bdi dir=\"ltr\">hash</bdi> بيكشف التغيير العرضي، لكن مابيكشفش التغيير المقصود من غير سر."
-       ]
-      }
-     ]
-    },
-    {
-     "n": "نظري وعملي: الـ Birthday attack",
-     "b": [
-      {
-       "type": "theory",
-       "h": "الـ Birthday attack على التوقيع — فاينل 2025-2026 س5 [4]",
-       "q": "Briefly describe how the Birthday Attack works to\nget a valid digital signature on a forged message.",
-       "items": [
-        {
-         "en": "The user is prepared to sign a valid message x (the signature is computed on its hash).",
-         "ar": "التوقيع على الـ <bdi dir=\"ltr\">hash</bdi> مش على الرسالة نفسها."
-        },
-        {
-         "en": "The attacker generates 2^(m/2) variations x' of x with the same meaning (spaces, synonyms) and stores their hashes.",
-         "ar": "النسخ ليها نفس المعنى."
-        },
-        {
-         "en": "He also generates 2^(m/2) variations y' of the fraudulent message y.",
-         "ar": "نفس العدد من المزورة."
-        },
-        {
-         "en": "He compares the two sets to find a pair with the same hash; by the birthday paradox the probability is greater than 0.5.",
-         "ar": "ده سبب الاسم."
-        },
-        {
-         "en": "He gets the user to sign the valid variation, then attaches the signature to the forged variation; it verifies because both have the same hash.",
-         "ar": "التوقيع بيعدّي لأن الـ <bdi dir=\"ltr\">hash</bdi> واحد."
-        },
-        {
-         "en": "Conclusion: the attack is a brute-force attack with effort 2^(m/2), so a longer hash is needed.",
-         "ar": "الـ <bdi dir=\"ltr\">64 bit</bdi> بيقع بـ <bdi dir=\"ltr\">2^32</bdi> بس."
-        }
-       ],
-       "cnt": "جه 3 مرات: فاينل 2026 س5، و2022 س24 (MCQ)، و2020 س16 (MCQ)",
-       "lvl": 1
-      },
       {
        "type": "prob",
        "h": "مجهود الـ Birthday لطول hash معين",
@@ -1349,70 +935,6 @@ window.SUBJECT={
          "tip": "عشان كده <bdi dir=\"ltr\">128 bit</bdi> مش كفاية، و<bdi dir=\"ltr\">160</bdi> مشكوك فيه، والـ <bdi dir=\"ltr\">SHA-2</bdi> طوّل الـ <bdi dir=\"ltr\">digest</bdi>."
         }
        ]
-      }
-     ]
-    },
-    {
-     "n": "نظري: الـ MAC",
-     "b": [
-      {
-       "k": "law",
-       "h": "المعادلات",
-       "tex": [
-        "MAC=C(K,M)\\qquad \\text{send } M\\,\\|\\,C(K,M)",
-        "HMAC_K(M)=H\\big[(K^{+}\\oplus opad)\\ \\|\\ H[(K^{+}\\oplus ipad)\\ \\|\\ M]\\big]",
-        "\\text{brute force on MAC: } \\min(2^{k},2^{m}),\\quad \\min(k,m)\\ge 128"
-       ]
-      },
-      {
-       "type": "theory",
-       "h": "الـ MAC: الرسمة والأهمية والطرق — فاينل 2022 س4 [6]",
-       "q": "Alice sends Bob Z = M || C(K, M).\n(a) Draw a simple diagram for the generation and the\n    verification of Z.\n(b) What is the importance of the MAC in this\n    message?\n(c) Mention two methods to implement the function C(\n    ).\n(d) Why use a MAC instead of encryption? Is a MAC a\n    digital signature?",
-       "items": [
-        {
-         "en": "<b>(a) Diagram:</b>",
-         "ar": "نفس المفتاح <bdi dir=\"ltr\">K</bdi> عند الطرفين."
-        },
-        {
-         "en": "Sender: M → C(K) → MAC; send M || MAC.",
-         "ar": "الرسالة ماشية مكشوفة."
-        },
-        {
-         "en": "Receiver: compute C(K, M) on the received M and compare it with the received MAC.",
-         "ar": "لو متساويين الرسالة سليمة."
-        },
-        {
-         "en": "<b>(b) Importance:</b>",
-         "ar": "الـ <bdi dir=\"ltr\">MAC</bdi> مابيديش سرية."
-        },
-        {
-         "en": "It assures integrity (M was not altered) and authentication (it came from Alice), because only Alice and Bob know K.",
-         "ar": "اتنين بس معاهم المفتاح."
-        },
-        {
-         "en": "<b>(c) Two methods:</b>",
-         "ar": "دول اللي في السلايدز."
-        },
-        {
-         "en": "HMAC, built on a hash function (RFC 2104), and CMAC, built on a block cipher (NIST SP 800-38B); also DAA (DES-CBC).",
-         "ar": "الـ <bdi dir=\"ltr\">HMAC</bdi> بيطبق الـ <bdi dir=\"ltr\">hash</bdi> مرتين، والـ <bdi dir=\"ltr\">CMAC</bdi> بيشفّر كل بلوك."
-        },
-        {
-         "en": "<b>(d) Why a MAC:</b>",
-         "ar": "الـ <bdi dir=\"ltr\">MAC</bdi> زي التشفير بس مش لازم يبقى <bdi dir=\"ltr\">reversible</bdi>."
-        },
-        {
-         "en": "Sometimes only authentication is needed, or authentication must last longer than encryption (archival). It is not a digital signature, because the key is shared.",
-         "ar": "المستقبل يقدر يعمل نفس الـ <bdi dir=\"ltr\">MAC</bdi>، فمفيش <bdi dir=\"ltr\">non-repudiation</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2022 س4",
-       "lvl": 3
-      },
-      {
-       "k": "ex",
-       "h": "رسمة الـ MAC: Generation وVerification",
-       "html": "<svg viewBox=\"0 0 600 170\" width=\"100%\" style=\"max-width:600px;display:block;margin:auto;direction:ltr;font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--ink)\" role=\"img\"><defs><marker id=\"sar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0L10,5L0,10z\" fill=\"currentColor\"/></marker></defs><rect x=\"18\" y=\"25\" width=\"44\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"40\" y=\"40.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">M</text><circle cx=\"140\" cy=\"95\" r=\"17\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"140\" y=\"95.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">C</text><rect x=\"40\" y=\"80\" width=\"40\" height=\"30\" rx=\"6\" fill=\"rgba(217,119,6,.14)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"60\" y=\"95.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">K</text><circle cx=\"240\" cy=\"40\" r=\"15\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"240\" y=\"40.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">||</text><rect x=\"328\" y=\"25\" width=\"44\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"350\" y=\"40.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">M</text><rect x=\"322\" y=\"115\" width=\"56\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"350\" y=\"130.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">MAC</text><circle cx=\"450\" cy=\"40\" r=\"17\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"450\" y=\"40.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">C</text><rect x=\"430\" y=\"80\" width=\"40\" height=\"30\" rx=\"6\" fill=\"rgba(217,119,6,.14)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"450\" y=\"95.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">K</text><rect x=\"505\" y=\"80\" width=\"80\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"545\" y=\"95.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">Compare</text><polyline points=\"63.0,40.0 224.0,40.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"63.0,40.0 140.0,40.0 140.0,77.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"81.0,95.0 122.0,95.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"158.0,95.0 240.0,95.0 240.0,56.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"258\" y=\"75.5\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">MAC</text><polyline points=\"256.0,40.0 327.0,40.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"291.5\" y=\"31.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">M || MAC</text><polyline points=\"256.0,40.0 290.0,40.0 290.0,130.0 321.0,130.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"373.0,40.0 432.0,40.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"450.0,79.0 450.0,58.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"468.0,40.0 545.0,40.0 545.0,79.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"379.0,130.0 545.0,130.0 545.0,111.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"20\" y=\"160.0\" text-anchor=\"start\" dominant-baseline=\"middle\" font-size=\"12\" font-weight=\"600\" opacity=\".7\" fill=\"currentColor\">Source</text><text x=\"400\" y=\"160.0\" text-anchor=\"start\" dominant-baseline=\"middle\" font-size=\"12\" font-weight=\"600\" opacity=\".7\" fill=\"currentColor\">Destination</text></svg>"
       }
      ]
     },
@@ -1543,16 +1065,154 @@ window.SUBJECT={
      ]
     },
     {
-     "n": "نظري: الـ HMAC والـ CMAC والـ SHA",
+     "n": "أسئلة النظري والاختيار",
      "b": [
       {
+       "k": "law",
+       "h": "خصائص الـ Hash ومجهود الهجوم (m bit)",
+       "tex": [
+        "\\text{one-way: given } h,\\ \\text{find } y:\\ H(y)=h \\quad (2^{m})",
+        "\\text{weak collision: given } x,\\ \\text{find } y\\ne x:\\ H(y)=H(x) \\quad (2^{m})",
+        "\\text{strong collision: any pair } H(x)=H(y) \\quad (2^{m/2})"
+       ]
+      },
+      {
+       "k": "fix",
+       "h": "خد بالك",
+       "list": [
+        "لو السؤال قال «<bdi dir=\"ltr\">any pair x</bdi> و <bdi dir=\"ltr\">y</bdi>» يبقى <bdi dir=\"ltr\">strong collision</bdi>، و«<bdi dir=\"ltr\">given x, find y</bdi> ≠ <bdi dir=\"ltr\">x</bdi>» يبقى <bdi dir=\"ltr\">weak collision</bdi>، و«<bdi dir=\"ltr\">given h</bdi>» يبقى <bdi dir=\"ltr\">one-way</bdi>.",
+        "الـ <bdi dir=\"ltr\">hash</bdi> بيكشف التغيير العرضي، لكن مابيكشفش التغيير المقصود من غير سر."
+       ]
+      },
+      {
+       "k": "law",
+       "h": "المعادلات",
+       "tex": [
+        "MAC=C(K,M)\\qquad \\text{send } M\\,\\|\\,C(K,M)",
+        "HMAC_K(M)=H\\big[(K^{+}\\oplus opad)\\ \\|\\ H[(K^{+}\\oplus ipad)\\ \\|\\ M]\\big]",
+        "\\text{brute force on MAC: } \\min(2^{k},2^{m}),\\quad \\min(k,m)\\ge 128"
+       ]
+      },
+      {
        "type": "theory",
-       "h": "الـ HMAC والـ CMAC ومتطلبات الـ MAC والـ SHA",
-       "q": "(1) State the requirements of a MAC and the effort\n    of a brute-force attack on it.\n(2) Why build a MAC from a hash? Describe HMAC.\n(3) What are DAA, CMAC and CCM?\n(4) Compare SHA-1, SHA-256 and SHA-512.",
+       "h": "أسئلة النظري والاختيار — الـ Hash والـ MAC",
+       "q": "Q1\nTo check the data integrity when Alice sends a\nmessage to Bob, Alice computes the hash value of the\ndata and transmits both data and hash together to\nBob.\n(a) Is this scheme safe to assure the integrity of\n    the transmitted data? Why?\n(b) Describe how a man in the middle can attack it.\n(c) How can the scheme be made safe?\n(d) State the requirements of a cryptographic hash\n    function.\n\nQ2\nBriefly describe how the Birthday Attack works to\nget a valid digital signature on a forged message.\n\nQ3\nAlice sends Bob Z = M || C(K, M).\n(a) Draw a simple diagram for the generation and the\n    verification of Z.\n(b) What is the importance of the MAC in this\n    message?\n(c) Mention two methods to implement the function C(\n    ).\n(d) Why use a MAC instead of encryption? Is a MAC a\n    digital signature?\n\nQ4\n(1) State the requirements of a MAC and the effort\n    of a brute-force attack on it.\n(2) Why build a MAC from a hash? Describe HMAC.\n(3) What are DAA, CMAC and CCM?\n(4) Compare SHA-1, SHA-256 and SHA-512.\n\nMCQ (16)\n\n1) To check the data integrity when Alice sends a\n   message to Bob, Alice computes the hash value of the\n   data and transmits both data and hash together to\n   Bob. This scheme is unsafe because it is prone to ……\n   attack.\n\n   a) analytical\n   b) MitM\n   c) brute force\n   d) Timing\n\n2) A hash function having “m” bits output is prone to\n   the Birthday attack that has a level of effort\n   proportional to …… This is a/an …… attack.\n\n   a) 2^(m/2), brute force\n   b) 2^(m/2), analytic\n   c) 2^m, brute force\n   d) 2^m, analytic\n\n3) The …… property of the hash function means that it\n   is computationally infeasible to find y != x, with\n   H(y) = H(x).\n\n   a) Weak collision resistant\n   b) One-way\n   c) Strong collision resistant\n   d) Pseudorandomness\n\n4) The Birthday attack is a/an …… attack on the ……\n   function.\n\n   a) brute force, hash\n   b) analytic, MAC\n   c) brute force, MAC\n   d) analytic, hash\n\n5) The …… property of the hash function means that it\n   is computationally infeasible to find any pair “x”\n   and “y” such that H(x) = H(y).\n\n   a) Weak collision resistant\n   b) One-way\n   c) Strong collision resistant\n   d) Pseudorandomness\n\n6) The Birthday attack on a hash function is done by\n   trying to find ……\n\n   a) Any pair of messages “x” and “y” such that H(x) =\n   H(y)\n   b) A message “x” mapping to specific hash value “h”\n   c) A hash function with a very large size of the\n   hash value\n   d) Two different messages “x” and “y” with H(y) =\n   H(x)\n\n7) For any given hash value h, it is computationally\n   infeasible to find a message y such that H(y) = h.\n   Which requirement matches?\n\n   a) One-way property\n   b) Weak collision resistant\n   c) Strong collision resistant\n   d) Pseudo-randomness\n\n8) An attacker tries to find two messages x & y with\n   same hash i.e., H(x) = H(y). This attack is called\n   …… and the value …… determines the strength of the\n   hash code against this attack.\n\n   a) Birthday Attack, 2^(m/2)\n   b) Birthday Attack, 2^m\n   c) Cryptanalytic Attack, 2^(m/2)\n   d) Cryptanalytic Attack, 2^m\n\n9) To combine a valid digital signature with a\n   fabricated message, an attacker has to …… in order\n   to pass the signature verification at the receiver\n   side.\n\n   a) factorize a large prime number\n   b) find a discrete logarithm of a large number\n   c) launch a Birthday Attack\n   d) none of the above\n\n10) For a hash function having an m-bit hash value, the\n   Birthday Attack is expected to find two data blocks\n   with the same hash value within …… attempts.\n\n   a) 2^m\n   b) 2^(m/2)\n   c) 2^(m-1)\n   d) 2^(m+1)\n\n11) The MAC function can be implemented using the HMAC\n   algorithm which uses a hash function …… time(s)\n\n   a) one\n   b) two\n   c) three\n   d) many\n\n12) The MAC function can be implemented using the CMAC\n   algorithm which uses encryption operation(s) ……\n   time(s)\n\n   a) one\n   b) two\n   c) three\n   d) many\n\n13) Using both encryption and MAC provides secrecy and\n   authentication for transmitting messages. It is\n   better to do the encryption …… doing MAC; and to use\n   …… key(s) for encryption and MAC.\n\n   a) after, separate\n   b) before, separate\n   c) after, the same\n   d) before, the same\n\n14) Given a message M, and a private key PR used for\n   asymmetric encryption. What does E(PR, H(M))\n   represent?\n\n   a) message integrity\n   b) digital signature\n   c) message confidentiality\n   d) message authentication code (MAC)\n\n15) What are the cryptographic services offered by E(K,\n   [M || E(PR, H(M))])?\n\n   a) message integrity\n   b) message authentication\n   c) message confidentiality\n   d) both (b) and (c)\n\n16) …… condenses a variable-length message M using a\n   secret key K to a fixed-sized authenticator.\n\n   a) SHA-1\n   b) HMAC\n   c) PRNG\n   d) AES",
        "items": [
         {
-         "en": "<b>(1) MAC requirements:</b>",
-         "ar": "الـ <bdi dir=\"ltr\">MAC many-to-one</bdi>."
+         "en": "<b>Q1 · (a) Not safe:</b>",
+         "ar": "الـ <bdi dir=\"ltr\">Hash</bdi> لوحده مايضمنش الـ <bdi dir=\"ltr\">integrity</bdi> — فاينل <bdi dir=\"ltr\">2024-2025</bdi> س<bdi dir=\"ltr\">5 [4]</bdi> — جه مرتين: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">5</bdi> (مكتوب)، وفاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">11 (MCQ)</bdi>. الكلمة المهمة: <bdi dir=\"ltr\">no secret key</bdi>."
+        },
+        {
+         "en": "No. The hash function is public and uses no secret key, so anyone can compute the hash of any message; it detects accidental errors only.",
+         "ar": "الـ <bdi dir=\"ltr\">hash</bdi> بيكشف الغلط العرضي بس."
+        },
+        {
+         "en": "<b>Q1 (b) MitM attack:</b>",
+         "ar": "ارسم تلات صناديق: <bdi dir=\"ltr\">Alice</bdi> و<bdi dir=\"ltr\">Darth</bdi> و<bdi dir=\"ltr\">Bob</bdi>."
+        },
+        {
+         "en": "Darth intercepts data || H(data), replaces the data with data', computes H(data') and sends data' || H(data').",
+         "ar": "هو مش محتاج أي سر."
+        },
+        {
+         "en": "Bob computes the hash of what he received; it matches, so he accepts the forged data.",
+         "ar": "ده سؤال الـ <bdi dir=\"ltr\">MCQ</bdi> اللي إجابته <bdi dir=\"ltr\">MitM</bdi>."
+        },
+        {
+         "en": "<b>Q1 (c) Making it safe:</b>",
+         "ar": "لازم الـ <bdi dir=\"ltr\">hash</bdi> يتحمي بسر."
+        },
+        {
+         "en": "Protect the hash with a secret: encrypt it, E(K, M || H(M)); sign it, M || E(PRa, H(M)); or use a keyed MAC.",
+         "ar": "التلات حلول من السلايدز."
+        },
+        {
+         "en": "<b>Q1 (d) Requirements:</b>",
+         "ar": "سلايد <bdi dir=\"ltr\">8</bdi>."
+        },
+        {
+         "en": "Variable input size, fixed output size and efficient computation.",
+         "ar": "الحساب سهل."
+        },
+        {
+         "en": "Preimage resistant (one-way): for any h it is infeasible to find y with H(y) = h.",
+         "ar": "معطى <bdi dir=\"ltr\">h</bdi> بس."
+        },
+        {
+         "en": "Second preimage resistant (weak collision): for a given x it is infeasible to find y ≠ x with H(y) = H(x).",
+         "ar": "معطى <bdi dir=\"ltr\">x</bdi>."
+        },
+        {
+         "en": "Collision resistant (strong collision): it is infeasible to find any pair (x, y) with H(x) = H(y); and the output is pseudorandom.",
+         "ar": "كلمة <bdi dir=\"ltr\">any pair</bdi> يبقى <bdi dir=\"ltr\">strong</bdi>."
+        },
+        {
+         "en": "<b>Q2:</b>",
+         "ar": "الـ <bdi dir=\"ltr\">Birthday attack</bdi> على التوقيع — فاينل <bdi dir=\"ltr\">2025-2026</bdi> س<bdi dir=\"ltr\">5 [4]</bdi> — جه <bdi dir=\"ltr\">3</bdi> مرات: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">5</bdi>، و<bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">24 (MCQ)</bdi>، و<bdi dir=\"ltr\">2020</bdi> س<bdi dir=\"ltr\">16 (MCQ)</bdi>."
+        },
+        {
+         "en": "The user is prepared to sign a valid message x (the signature is computed on its hash).",
+         "ar": "التوقيع على الـ <bdi dir=\"ltr\">hash</bdi> مش على الرسالة نفسها."
+        },
+        {
+         "en": "The attacker generates 2^(m/2) variations x' of x with the same meaning (spaces, synonyms) and stores their hashes.",
+         "ar": "النسخ ليها نفس المعنى."
+        },
+        {
+         "en": "He also generates 2^(m/2) variations y' of the fraudulent message y.",
+         "ar": "نفس العدد من المزورة."
+        },
+        {
+         "en": "He compares the two sets to find a pair with the same hash; by the birthday paradox the probability is greater than 0.5.",
+         "ar": "ده سبب الاسم."
+        },
+        {
+         "en": "He gets the user to sign the valid variation, then attaches the signature to the forged variation; it verifies because both have the same hash.",
+         "ar": "التوقيع بيعدّي لأن الـ <bdi dir=\"ltr\">hash</bdi> واحد."
+        },
+        {
+         "en": "Conclusion: the attack is a brute-force attack with effort 2^(m/2), so a longer hash is needed.",
+         "ar": "الـ <bdi dir=\"ltr\">64 bit</bdi> بيقع بـ <bdi dir=\"ltr\">2^32</bdi> بس."
+        },
+        {
+         "en": "<b>Q3 · (a) Diagram:</b>",
+         "ar": "الـ <bdi dir=\"ltr\">MAC</bdi>: الرسمة والأهمية والطرق — فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">4 [6]</bdi> — جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">4</bdi>. نفس المفتاح <bdi dir=\"ltr\">K</bdi> عند الطرفين."
+        },
+        {
+         "en": "Sender: M → C(K) → MAC; send M || MAC.",
+         "ar": "الرسالة ماشية مكشوفة."
+        },
+        {
+         "en": "Receiver: compute C(K, M) on the received M and compare it with the received MAC.",
+         "ar": "لو متساويين الرسالة سليمة."
+        },
+        {
+         "en": "<b>Q3 (b) Importance:</b>",
+         "ar": "الـ <bdi dir=\"ltr\">MAC</bdi> مابيديش سرية."
+        },
+        {
+         "en": "It assures integrity (M was not altered) and authentication (it came from Alice), because only Alice and Bob know K.",
+         "ar": "اتنين بس معاهم المفتاح."
+        },
+        {
+         "en": "<b>Q3 (c) Two methods:</b>",
+         "ar": "دول اللي في السلايدز."
+        },
+        {
+         "en": "HMAC, built on a hash function (RFC 2104), and CMAC, built on a block cipher (NIST SP 800-38B); also DAA (DES-CBC).",
+         "ar": "الـ <bdi dir=\"ltr\">HMAC</bdi> بيطبق الـ <bdi dir=\"ltr\">hash</bdi> مرتين، والـ <bdi dir=\"ltr\">CMAC</bdi> بيشفّر كل بلوك."
+        },
+        {
+         "en": "<b>Q3 (d) Why a MAC:</b>",
+         "ar": "الـ <bdi dir=\"ltr\">MAC</bdi> زي التشفير بس مش لازم يبقى <bdi dir=\"ltr\">reversible</bdi>."
+        },
+        {
+         "en": "Sometimes only authentication is needed, or authentication must last longer than encryption (archival). It is not a digital signature, because the key is shared.",
+         "ar": "المستقبل يقدر يعمل نفس الـ <bdi dir=\"ltr\">MAC</bdi>، فمفيش <bdi dir=\"ltr\">non-repudiation</bdi>."
+        },
+        {
+         "en": "<b>Q4 · (1) MAC requirements:</b>",
+         "ar": "الـ <bdi dir=\"ltr\">HMAC</bdi> والـ <bdi dir=\"ltr\">CMAC</bdi> ومتطلبات الـ <bdi dir=\"ltr\">MAC</bdi> والـ <bdi dir=\"ltr\">SHA</bdi> — سؤال متوقع من السلايدز (مجاش مكتوب قبل كده). الـ <bdi dir=\"ltr\">MAC many-to-one</bdi>."
         },
         {
          "en": "It must be infeasible to find another message with the same MAC; MACs are uniformly distributed over 0 … 2^m − 1; the MAC depends equally on all message bits.",
@@ -1563,7 +1223,7 @@ window.SUBJECT={
          "ar": "المفتاح الصغير بيبقى الحلقة الأضعف."
         },
         {
-         "en": "<b>(2) HMAC:</b>",
+         "en": "<b>Q4 (2) HMAC:</b>",
          "ar": "الفكرة الأولى <bdi dir=\"ltr\">Hash(Key | Message)</bdi> طلع فيها ضعف."
         },
         {
@@ -1575,7 +1235,7 @@ window.SUBJECT={
          "ar": "الـ <bdi dir=\"ltr\">hash</bdi> بيتطبق مرتين، وده سؤال <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">14</bdi>."
         },
         {
-         "en": "<b>(3) DAA, CMAC, CCM:</b>",
+         "en": "<b>Q4 (3) DAA, CMAC, CCM:</b>",
          "ar": "كلهم مبنيين على <bdi dir=\"ltr\">block cipher</bdi>."
         },
         {
@@ -1591,229 +1251,94 @@ window.SUBJECT={
          "ar": "مفتاح واحد للاتنين."
         },
         {
-         "en": "<b>(4) SHA:</b>",
+         "en": "<b>Q4 (4) SHA:</b>",
          "ar": "جدول الـ <bdi dir=\"ltr\">SHA</bdi>."
         },
         {
          "en": "SHA-1: 160-bit digest, 512-bit block, 80 steps. SHA-256: 256, 512, 64 steps. SHA-512: 512, 1024-bit block, 80 rounds, message < 2^128.",
          "ar": "الـ <bdi dir=\"ltr\">SHA-2</bdi> نزل سنة <bdi dir=\"ltr\">2002</bdi>، والـ <bdi dir=\"ltr\">SHA-3</bdi> سنة <bdi dir=\"ltr\">2015</bdi>، والـ <bdi dir=\"ltr\">MD5</bdi> والـ <bdi dir=\"ltr\">SHA-0</bdi> اتكسروا."
-        }
-       ],
-       "cnt": "سؤال متوقع من السلايدز (مجاش مكتوب قبل كده)",
-       "lvl": 3
-      }
-     ]
-    },
-    {
-     "n": "أسئلة الاختيار: الـ Hash والـ MAC",
-     "b": [
-      {
-       "type": "theory",
-       "h": "اختيار 1 — الـ Hash",
-       "q": "To check the data integrity when Alice sends a\nmessage to Bob, Alice computes the hash value of the\ndata and transmits both data and hash together to\nBob. This scheme is unsafe because it is prone to ……\nattack.\n\na) analytical\nb) MitM\nc) brute force\nd) Timing",
-       "items": [
+        },
         {
-         "en": "Answer: <b>(b) MitM</b>",
-         "ar": "أي حد في النص يقدر يغيّر الـ <bdi dir=\"ltr\">data</bdi> ويحسب <bdi dir=\"ltr\">hash</bdi> جديد."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2026 س11",
-       "lvl": 2
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 2 — الـ Hash",
-       "q": "A hash function having “m” bits output is prone to\nthe Birthday attack that has a level of effort\nproportional to …… This is a/an …… attack.\n\na) 2^(m/2), brute force\nb) 2^(m/2), analytic\nc) 2^m, brute force\nd) 2^m, analytic",
-       "items": [
+         "en": "<b>MCQ:</b>",
+         "ar": "أسئلة الاختيار من الامتحانات اللي فاتت، وجنب كل واحد السنين اللي جه فيها."
+        },
         {
-         "en": "Answer: <b>(a) 2^(m/2), brute force</b>",
-         "ar": "الـ <bdi dir=\"ltr\">birthday</bdi> مجهوده <bdi dir=\"ltr\"><code>2^(m/2)</code></bdi>، وهو <bdi dir=\"ltr\">brute force</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2026 س12",
-       "lvl": 2
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 3 — الـ Hash",
-       "q": "The …… property of the hash function means that it\nis computationally infeasible to find y != x, with\nH(y) = H(x).\n\na) Weak collision resistant\nb) One-way\nc) Strong collision resistant\nd) Pseudorandomness",
-       "items": [
+         "en": "1) <b>(b) MitM</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">11</bdi>. أي حد في النص يقدر يغيّر الـ <bdi dir=\"ltr\">data</bdi> ويحسب <bdi dir=\"ltr\">hash</bdi> جديد."
+        },
         {
-         "en": "Answer: <b>(a) Weak collision resistant</b>",
-         "ar": "الـ <bdi dir=\"ltr\">x</bdi> معطاة، ومطلوب <bdi dir=\"ltr\">y</bdi> تانية: ده <bdi dir=\"ltr\">second preimage</bdi>، يعني <bdi dir=\"ltr\">weak collision</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2026 س13",
-       "lvl": 2
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 4 — الـ Hash",
-       "q": "The Birthday attack is a/an …… attack on the ……\nfunction.\n\na) brute force, hash\nb) analytic, MAC\nc) brute force, MAC\nd) analytic, hash",
-       "items": [
+         "en": "2) <b>(a) 2^(m/2), brute force</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">12</bdi>. الـ <bdi dir=\"ltr\">birthday</bdi> مجهوده <bdi dir=\"ltr\"><code>2^(m/2)</code></bdi>، وهو <bdi dir=\"ltr\">brute force</bdi>."
+        },
         {
-         "en": "Answer: <b>(a) brute force, hash</b>",
-         "ar": "هو <bdi dir=\"ltr\">brute force</bdi> على الـ <bdi dir=\"ltr\">hash</bdi>."
-        }
-       ],
-       "cnt": "جه مرتين: فاينل 2025 س9 + 2022 س22",
-       "lvl": 2
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 5 — الـ Hash",
-       "q": "The …… property of the hash function means that it\nis computationally infeasible to find any pair “x”\nand “y” such that H(x) = H(y).\n\na) Weak collision resistant\nb) One-way\nc) Strong collision resistant\nd) Pseudorandomness",
-       "items": [
+         "en": "3) <b>(a) Weak collision resistant</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">13</bdi>. الـ <bdi dir=\"ltr\">x</bdi> معطاة، ومطلوب <bdi dir=\"ltr\">y</bdi> تانية: ده <bdi dir=\"ltr\">second preimage</bdi>، يعني <bdi dir=\"ltr\">weak collision</bdi>."
+        },
         {
-         "en": "Answer: <b>(c) Strong collision resistant</b>",
-         "ar": "كلمة «<bdi dir=\"ltr\">any pair</bdi>» معناها <bdi dir=\"ltr\">strong collision</bdi>. والدايرة على <bdi dir=\"ltr\">One-way</bdi> في ورقة <bdi dir=\"ltr\">2025</bdi> غلط."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2025 س10",
-       "lvl": 2
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 6 — الـ Hash",
-       "q": "The Birthday attack on a hash function is done by\ntrying to find ……\n\na) Any pair of messages “x” and “y” such that H(x) =\nH(y)\nb) A message “x” mapping to specific hash value “h”\nc) A hash function with a very large size of the\nhash value\nd) Two different messages “x” and “y” with H(y) =\nH(x)",
-       "items": [
+         "en": "4) <b>(a) brute force, hash</b>",
+         "ar": "جه مرتين: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">9 + 2022</bdi> س<bdi dir=\"ltr\">22</bdi>. هو <bdi dir=\"ltr\">brute force</bdi> على الـ <bdi dir=\"ltr\">hash</bdi>."
+        },
         {
-         "en": "Answer: <b>(d) Two different messages “x” and “y” with H(y) = H(x)</b>",
-         "ar": "الهدف رسالتين <b>مختلفتين</b> ليهم نفس الـ <bdi dir=\"ltr\">hash</bdi> (سلايد <bdi dir=\"ltr\">9</bdi>). الدايرة كانت على <bdi dir=\"ltr\">(a)</bdi>، وهي قريبة، بس <bdi dir=\"ltr\">(d)</bdi> أدق لأن <bdi dir=\"ltr\">x</bdi> و <bdi dir=\"ltr\">y</bdi> لازم يبقوا مختلفين."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2025 س11",
-       "lvl": 2
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 7 — الـ Hash",
-       "q": "For any given hash value h, it is computationally\ninfeasible to find a message y such that H(y) = h.\nWhich requirement matches?\n\na) One-way property\nb) Weak collision resistant\nc) Strong collision resistant\nd) Pseudo-randomness",
-       "items": [
+         "en": "5) <b>(c) Strong collision resistant</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">10</bdi>. كلمة «<bdi dir=\"ltr\">any pair</bdi>» معناها <bdi dir=\"ltr\">strong collision</bdi>. والدايرة على <bdi dir=\"ltr\">One-way</bdi> في ورقة <bdi dir=\"ltr\">2025</bdi> غلط."
+        },
         {
-         "en": "Answer: <b>(a) One-way property</b>",
-         "ar": "معطى <bdi dir=\"ltr\">h</bdi> بس: ده <bdi dir=\"ltr\">one-way (preimage)</bdi>. وفي <bdi dir=\"ltr\">2020</bdi> كانت <bdi dir=\"ltr\">true/false</bdi>، وإجابتها <bdi dir=\"ltr\">true</bdi>."
-        }
-       ],
-       "cnt": "جه مرتين: فاينل 2022 س15 + 2020 س14",
-       "lvl": 3
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 8 — الـ Hash",
-       "q": "An attacker tries to find two messages x & y with\nsame hash i.e., H(x) = H(y). This attack is called\n…… and the value …… determines the strength of the\nhash code against this attack.\n\na) Birthday Attack, 2^(m/2)\nb) Birthday Attack, 2^m\nc) Cryptanalytic Attack, 2^(m/2)\nd) Cryptanalytic Attack, 2^m",
-       "items": [
+         "en": "6) <b>(d) Two different messages “x” and “y” with H(y) = H(x)</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">11</bdi>. الهدف رسالتين <b>مختلفتين</b> ليهم نفس الـ <bdi dir=\"ltr\">hash</bdi> (سلايد <bdi dir=\"ltr\">9</bdi>). الدايرة كانت على <bdi dir=\"ltr\">(a)</bdi>، وهي قريبة، بس <bdi dir=\"ltr\">(d)</bdi> أدق لأن <bdi dir=\"ltr\">x</bdi> و <bdi dir=\"ltr\">y</bdi> لازم يبقوا مختلفين."
+        },
         {
-         "en": "Answer: <b>(a) Birthday Attack, 2^(m/2)</b>",
-         "ar": "سلايد <bdi dir=\"ltr\">9</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2022 س18",
-       "lvl": 3
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 9 — الـ Hash",
-       "q": "To combine a valid digital signature with a\nfabricated message, an attacker has to …… in order\nto pass the signature verification at the receiver\nside.\n\na) factorize a large prime number\nb) find a discrete logarithm of a large number\nc) launch a Birthday Attack\nd) none of the above",
-       "items": [
+         "en": "7) <b>(a) One-way property</b>",
+         "ar": "جه مرتين: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">15 + 2020</bdi> س<bdi dir=\"ltr\">14</bdi>. معطى <bdi dir=\"ltr\">h</bdi> بس: ده <bdi dir=\"ltr\">one-way (preimage)</bdi>. وفي <bdi dir=\"ltr\">2020</bdi> كانت <bdi dir=\"ltr\">true/false</bdi>، وإجابتها <bdi dir=\"ltr\">true</bdi>."
+        },
         {
-         "en": "Answer: <b>(c) launch a Birthday Attack</b>",
-         "ar": "ده بالظبط سيناريو سلايد <bdi dir=\"ltr\">10</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2022 س24",
-       "lvl": 3
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 10 — الـ Hash",
-       "q": "For a hash function having an m-bit hash value, the\nBirthday Attack is expected to find two data blocks\nwith the same hash value within …… attempts.\n\na) 2^m\nb) 2^(m/2)\nc) 2^(m-1)\nd) 2^(m+1)",
-       "items": [
+         "en": "8) <b>(a) Birthday Attack, 2^(m/2)</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">18</bdi>. سلايد <bdi dir=\"ltr\">9</bdi>."
+        },
         {
-         "en": "Answer: <b>(b) 2^(m/2)</b>",
-         "ar": "الإجابة <bdi dir=\"ltr\"><code>2^(m/2)</code></bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2020 س16",
-       "lvl": 3
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 1 — الـ MAC",
-       "q": "The MAC function can be implemented using the HMAC\nalgorithm which uses a hash function …… time(s)\n\na) one\nb) two\nc) three\nd) many",
-       "items": [
+         "en": "9) <b>(c) launch a Birthday Attack</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">24</bdi>. ده بالظبط سيناريو سلايد <bdi dir=\"ltr\">10</bdi>."
+        },
         {
-         "en": "Answer: <b>(b) two</b>",
-         "ar": "الـ <bdi dir=\"ltr\">HMAC</bdi> فيه <bdi dir=\"ltr\">Hash</bdi> جوه <bdi dir=\"ltr\">Hash</bdi>، يعني الـ <bdi dir=\"ltr\">hash</bdi> بيتطبق مرتين."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2026 س14",
-       "lvl": 2
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 2 — الـ MAC",
-       "q": "The MAC function can be implemented using the CMAC\nalgorithm which uses encryption operation(s) ……\ntime(s)\n\na) one\nb) two\nc) three\nd) many",
-       "items": [
+         "en": "10) <b>(b) 2^(m/2)</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2020</bdi> س<bdi dir=\"ltr\">16</bdi>. الإجابة <bdi dir=\"ltr\"><code>2^(m/2)</code></bdi>."
+        },
         {
-         "en": "Answer: <b>(d) many</b>",
-         "ar": "الـ <bdi dir=\"ltr\">CMAC</bdi> مبني على <bdi dir=\"ltr\">CBC</bdi>، فبيشفر كل <bdi dir=\"ltr\">block</bdi> في الرسالة، يعني <bdi dir=\"ltr\">many</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2026 س15",
-       "lvl": 2
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 3 — الـ MAC",
-       "q": "Using both encryption and MAC provides secrecy and\nauthentication for transmitting messages. It is\nbetter to do the encryption …… doing MAC; and to use\n…… key(s) for encryption and MAC.\n\na) after, separate\nb) before, separate\nc) after, the same\nd) before, the same",
-       "items": [
+         "en": "11) <b>(b) two</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">14</bdi>. الـ <bdi dir=\"ltr\">HMAC</bdi> فيه <bdi dir=\"ltr\">Hash</bdi> جوه <bdi dir=\"ltr\">Hash</bdi>، يعني الـ <bdi dir=\"ltr\">hash</bdi> بيتطبق مرتين."
+        },
         {
-         "en": "Answer: <b>(a) after, separate</b>",
-         "ar": "سلايد <bdi dir=\"ltr\">8: MAC is generally regarded as better done</bdi> <b><bdi dir=\"ltr\">before</bdi></b> <bdi dir=\"ltr\">encryption</bdi>. يعني الـ <bdi dir=\"ltr\">encryption</bdi> <b>بعد</b> الـ <bdi dir=\"ltr\">MAC</bdi>، وبمفاتيح منفصلة. الدايرة في ورقة <bdi dir=\"ltr\">2025</bdi> على <bdi dir=\"ltr\">(b)</bdi> غلط حسب السلايد."
+         "en": "12) <b>(d) many</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">15</bdi>. الـ <bdi dir=\"ltr\">CMAC</bdi> مبني على <bdi dir=\"ltr\">CBC</bdi>، فبيشفر كل <bdi dir=\"ltr\">block</bdi> في الرسالة، يعني <bdi dir=\"ltr\">many</bdi>."
+        },
+        {
+         "en": "13) <b>(a) after, separate</b>",
+         "ar": "جه مرتين: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">16 + 2025</bdi> س<bdi dir=\"ltr\">12</bdi>. سلايد <bdi dir=\"ltr\">8: MAC is generally regarded as better done</bdi> <b><bdi dir=\"ltr\">before</bdi></b> <bdi dir=\"ltr\">encryption</bdi>. يعني الـ <bdi dir=\"ltr\">encryption</bdi> <b>بعد</b> الـ <bdi dir=\"ltr\">MAC</bdi>، وبمفاتيح منفصلة. الدايرة في ورقة <bdi dir=\"ltr\">2025</bdi> على <bdi dir=\"ltr\">(b)</bdi> غلط حسب السلايد."
+        },
+        {
+         "en": "14) <b>(b) digital signature</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">17</bdi>. تشفير الـ <bdi dir=\"ltr\">hash</bdi> بالـ <bdi dir=\"ltr\">private key</bdi> هو التوقيع."
+        },
+        {
+         "en": "15) <b>(d) both (b) and (c)</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">19</bdi>. التوقيع بيدي <bdi dir=\"ltr\">authentication</bdi>، والتشفير بـ <bdi dir=\"ltr\">K</bdi> بيدي <bdi dir=\"ltr\">confidentiality</bdi>."
+        },
+        {
+         "en": "16) <b>(b) HMAC</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">23</bdi>. ده تعريف الـ <bdi dir=\"ltr\">MAC</bdi> (سلايد <bdi dir=\"ltr\">11</bdi>)، والـ <bdi dir=\"ltr\">HMAC</bdi> هو الـ <bdi dir=\"ltr\">MAC</bdi> الوحيد في الاختيارات."
         }
        ],
-       "cnt": "جه مرتين: فاينل 2026 س16 + 2025 س12",
+       "cnt": "4 أسئلة مقالي و16 سؤال اختيار",
        "lvl": 1
       },
       {
-       "type": "theory",
-       "h": "اختيار 4 — الـ MAC",
-       "q": "Given a message M, and a private key PR used for\nasymmetric encryption. What does E(PR, H(M))\nrepresent?\n\na) message integrity\nb) digital signature\nc) message confidentiality\nd) message authentication code (MAC)",
-       "items": [
-        {
-         "en": "Answer: <b>(b) digital signature</b>",
-         "ar": "تشفير الـ <bdi dir=\"ltr\">hash</bdi> بالـ <bdi dir=\"ltr\">private key</bdi> هو التوقيع."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2022 س17",
-       "lvl": 3
+       "k": "ex",
+       "h": "رسمة: Alice بتبعت data وhash",
+       "html": "<svg viewBox=\"0 0 620 120\" width=\"100%\" style=\"max-width:620px;display:block;margin:auto;direction:ltr;font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--ink)\" role=\"img\"><defs><marker id=\"sar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0L10,5L0,10z\" fill=\"currentColor\"/></marker></defs><rect x=\"25\" y=\"38\" width=\"130\" height=\"44\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"90\" y=\"52.2\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">Alice sends</text><text x=\"90\" y=\"67.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">M || H(M)</text><rect x=\"230\" y=\"38\" width=\"160\" height=\"44\" rx=\"6\" fill=\"rgba(239,68,68,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"310\" y=\"52.2\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">Darth: replaces with</text><text x=\"310\" y=\"67.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">M' || H(M')</text><rect x=\"455\" y=\"38\" width=\"160\" height=\"44\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"535\" y=\"52.2\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">Bob: H(M') = received</text><text x=\"535\" y=\"67.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">→ accepts fake M'</text><polyline points=\"156.0,60.0 229.0,60.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"192.5\" y=\"51.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">intercept</text><polyline points=\"391.0,60.0 454.0,60.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"422.5\" y=\"51.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">forward</text></svg>"
       },
       {
-       "type": "theory",
-       "h": "اختيار 5 — الـ MAC",
-       "q": "What are the cryptographic services offered by E(K,\n[M || E(PR, H(M))])?\n\na) message integrity\nb) message authentication\nc) message confidentiality\nd) both (b) and (c)",
-       "items": [
-        {
-         "en": "Answer: <b>(d) both (b) and (c)</b>",
-         "ar": "التوقيع بيدي <bdi dir=\"ltr\">authentication</bdi>، والتشفير بـ <bdi dir=\"ltr\">K</bdi> بيدي <bdi dir=\"ltr\">confidentiality</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2022 س19",
-       "lvl": 3
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 6 — الـ MAC",
-       "q": "…… condenses a variable-length message M using a\nsecret key K to a fixed-sized authenticator.\n\na) SHA-1\nb) HMAC\nc) PRNG\nd) AES",
-       "items": [
-        {
-         "en": "Answer: <b>(b) HMAC</b>",
-         "ar": "ده تعريف الـ <bdi dir=\"ltr\">MAC</bdi> (سلايد <bdi dir=\"ltr\">11</bdi>)، والـ <bdi dir=\"ltr\">HMAC</bdi> هو الـ <bdi dir=\"ltr\">MAC</bdi> الوحيد في الاختيارات."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2022 س23",
-       "lvl": 3
+       "k": "ex",
+       "h": "رسمة الـ MAC: Generation وVerification",
+       "html": "<svg viewBox=\"0 0 600 170\" width=\"100%\" style=\"max-width:600px;display:block;margin:auto;direction:ltr;font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--ink)\" role=\"img\"><defs><marker id=\"sar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0L10,5L0,10z\" fill=\"currentColor\"/></marker></defs><rect x=\"18\" y=\"25\" width=\"44\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"40\" y=\"40.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">M</text><circle cx=\"140\" cy=\"95\" r=\"17\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"140\" y=\"95.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">C</text><rect x=\"40\" y=\"80\" width=\"40\" height=\"30\" rx=\"6\" fill=\"rgba(217,119,6,.14)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"60\" y=\"95.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">K</text><circle cx=\"240\" cy=\"40\" r=\"15\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"240\" y=\"40.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">||</text><rect x=\"328\" y=\"25\" width=\"44\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"350\" y=\"40.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">M</text><rect x=\"322\" y=\"115\" width=\"56\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"350\" y=\"130.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">MAC</text><circle cx=\"450\" cy=\"40\" r=\"17\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"450\" y=\"40.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">C</text><rect x=\"430\" y=\"80\" width=\"40\" height=\"30\" rx=\"6\" fill=\"rgba(217,119,6,.14)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"450\" y=\"95.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">K</text><rect x=\"505\" y=\"80\" width=\"80\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"545\" y=\"95.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">Compare</text><polyline points=\"63.0,40.0 224.0,40.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"63.0,40.0 140.0,40.0 140.0,77.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"81.0,95.0 122.0,95.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"158.0,95.0 240.0,95.0 240.0,56.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"258\" y=\"75.5\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">MAC</text><polyline points=\"256.0,40.0 327.0,40.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"291.5\" y=\"31.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">M || MAC</text><polyline points=\"256.0,40.0 290.0,40.0 290.0,130.0 321.0,130.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"373.0,40.0 432.0,40.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"450.0,79.0 450.0,58.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"468.0,40.0 545.0,40.0 545.0,79.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"379.0,130.0 545.0,130.0 545.0,111.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"20\" y=\"160.0\" text-anchor=\"start\" dominant-baseline=\"middle\" font-size=\"12\" font-weight=\"600\" opacity=\".7\" fill=\"currentColor\">Source</text><text x=\"400\" y=\"160.0\" text-anchor=\"start\" dominant-baseline=\"middle\" font-size=\"12\" font-weight=\"600\" opacity=\".7\" fill=\"currentColor\">Destination</text></svg>"
       }
      ]
     }
@@ -1974,16 +1499,31 @@ window.SUBJECT={
      ]
     },
     {
-     "n": "نظري: الـ Digital signature والـ DSS",
+     "n": "أسئلة النظري والاختيار",
      "b": [
       {
+       "k": "ex",
+       "h": "قبل السؤال",
+       "list": [
+        "الـ <bdi dir=\"ltr\">scheme</bdi> ده بتاع <bdi dir=\"ltr\">Merkle: Alice</bdi> بتبعت مفتاحها العام، و<bdi dir=\"ltr\">Bob</bdi> بيرجّع <bdi dir=\"ltr\">session key</bdi> متشفّر بيه. بسيط، بس مفيش أي <bdi dir=\"ltr\">authentication</bdi>."
+       ]
+      },
+      {
+       "k": "ex",
+       "h": "الـ Key hierarchy",
+       "list": [
+        "الـ <b><bdi dir=\"ltr\">session key</bdi></b> مؤقت، لبيانات <bdi dir=\"ltr\">session</bdi> واحدة وبعدين بيترمي. والـ <b><bdi dir=\"ltr\">master key</bdi></b> بيشفّر الـ <bdi dir=\"ltr\">session keys</bdi> ومشترك مع الـ <bdi dir=\"ltr\">KDC</bdi>.",
+        "تغيير المفاتيح كتير بيقلل البيانات اللي بتنكشف لو مفتاح اتكشف. وكتير من فشل الأنظمة سببه كسر في الـ <bdi dir=\"ltr\">key distribution</bdi>."
+       ]
+      },
+      {
        "type": "theory",
-       "h": "متطلبات التوقيع والـ DSS",
-       "q": "(1) Why is a digital signature needed beyond message\n    authentication? State its properties and\n    requirements.\n(2) What is a direct digital signature? In what\n    order are signing and encryption done?\n(3) Describe DSS and DSA.",
+       "h": "أسئلة النظري والاختيار — التوقيع والمفاتيح",
+       "q": "Q1\n(1) Why is a digital signature needed beyond message\n    authentication? State its properties and\n    requirements.\n(2) What is a direct digital signature? In what\n    order are signing and encryption done?\n(3) Describe DSS and DSA.\n\nQ2\nIn a simple scheme for key sharing, Alice sends to\nBob her public key PUa and identity IDa. Next, Bob\ngenerates a random session key Ks and sends it to\nAlice encrypted by PUa.\n(a) How would Alice extract the session key?\n(b) What is the problem with this simple scheme?\n(c) What is the name of the attack on the given\n    scheme? Describe it.\n(d) Public announcement (e.g. posting to news groups\n    or email list) is another simple way to distribute\n    public keys. Is this method secure? Why, or why not?\n(e) How does a public-key certificate solve the\n    problem?\n\nQ3\n(1) A and B know each other's public keys. Write the\n    four steps that distribute a secret key with\n    confidentiality and authentication.\n(2) What is the importance of N1 and N2?\n(3) List the four ways to distribute public keys\n    with the weakness of each.\n(4) Describe X.509 certificates: fields, versions\n    and revocation.\n\nMCQ (7)\n\n1) Key distribution through a public-key authority is\n   …… but it …… real-time access to a directory when\n   keys are needed.\n\n   a) safe, does not require\n   b) safe, requires\n   c) vulnerable, requires\n   d) vulnerable, does not require\n\n2) Key distribution through public-key certificates is\n   …… It …… real-time access to a directory when keys\n   are needed.\n\n   a) safe, does not require\n   b) safe, requires\n   c) vulnerable, requires\n   d) vulnerable, does not require\n\n3) To verify Bob’s certificate, Alice must know the ……\n   key of Bob’s CA. It is impossible to know keys for\n   all CAs in the world; therefore, CAs make …… for\n   each other.\n\n   a) private, cross certification\n   b) private, revocation\n   c) public, cross certification\n   d) public, revocation\n\n4) Using public key certificates prevents the …… attack\n   when sending …… keys.\n\n   a) brute force, public\n   b) MitM, public\n   c) brute force, master\n   d) MitM, master\n\n5) All contents of a public key certificate are signed\n   by the …… key of a certificate authority. It can be\n   verified by anyone who knows the …… key of the\n   authority.\n\n   a) public, public\n   b) private, public\n   c) private, public\n   d) private, private\n\n6) …… schemes require both parties to share a common\n   secret key. Often secure system failures are due to\n   a ……\n\n   a) symmetric, weak encryption algorithm\n   b) public-key, weak encryption algorithm\n   c) public-key, break in the key distribution scheme\n   d) symmetric, break in the key distribution scheme\n\n7) To include more data in the public-key certificate,\n   version 2 added ……, and version 3 added ……\n\n   a) more fields, more fields\n   b) extensions, more fields\n   c) more fields, extensions\n   d) extensions, extensions",
        "items": [
         {
-         "en": "<b>(1) Need and requirements:</b>",
-         "ar": "الـ <bdi dir=\"ltr\">MAC</bdi> مابيحلّش عدم الثقة بين الطرفين."
+         "en": "<b>Q1 · (1) Need and requirements:</b>",
+         "ar": "متطلبات التوقيع والـ <bdi dir=\"ltr\">DSS</bdi> — سؤال متوقع من السلايدز (مجاش مكتوب قبل كده). الـ <bdi dir=\"ltr\">MAC</bdi> مابيحلّش عدم الثقة بين الطرفين."
         },
         {
          "en": "Message authentication does not protect the two parties from each other; a digital signature verifies the author, date and time, authenticates the content and can be verified by third parties to resolve disputes.",
@@ -1994,7 +1534,7 @@ window.SUBJECT={
          "ar": "خمس متطلبات."
         },
         {
-         "en": "<b>(2) Direct DS:</b>",
+         "en": "<b>Q1 (2) Direct DS:</b>",
          "ar": "بين المرسل والمستقبل بس."
         },
         {
@@ -2002,44 +1542,23 @@ window.SUBJECT={
          "ar": "لو الـ <bdi dir=\"ltr\">private key</bdi> اتكشف التوقيع مالوش قيمة."
         },
         {
-         "en": "<b>(3) DSS / DSA:</b>",
+         "en": "<b>Q1 (3) DSS / DSA:</b>",
          "ar": "الـ <bdi dir=\"ltr\">DSS</bdi> هو الـ <bdi dir=\"ltr\">standard</bdi>، والـ <bdi dir=\"ltr\">DSA</bdi> الخوارزمية."
         },
         {
          "en": "DSS by NIST and NSA, FIPS-186 (1991, revised 93, 96, 2000), uses SHA. DSA gives a 320-bit signature with 512–1024-bit security, is smaller and faster than RSA, is for signatures only and is based on discrete logarithms.",
          "ar": "بييجي <bdi dir=\"ltr\">MCQ: 320</bdi> و<bdi dir=\"ltr\">discrete log</bdi>."
-        }
-       ],
-       "cnt": "سؤال متوقع من السلايدز (مجاش مكتوب قبل كده)",
-       "lvl": 3
-      }
-     ]
-    },
-    {
-     "n": "نظري: الـ Simple key distribution والـ MitM",
-     "b": [
-      {
-       "k": "ex",
-       "h": "قبل السؤال",
-       "list": [
-        "الـ <bdi dir=\"ltr\">scheme</bdi> ده بتاع <bdi dir=\"ltr\">Merkle: Alice</bdi> بتبعت مفتاحها العام، و<bdi dir=\"ltr\">Bob</bdi> بيرجّع <bdi dir=\"ltr\">session key</bdi> متشفّر بيه. بسيط، بس مفيش أي <bdi dir=\"ltr\">authentication</bdi>."
-       ]
-      },
-      {
-       "type": "theory",
-       "h": "الـ Simple scheme — فاينل 2025-2026 س7 [7]",
-       "q": "In a simple scheme for key sharing, Alice sends to\nBob her public key PUa and identity IDa. Next, Bob\ngenerates a random session key Ks and sends it to\nAlice encrypted by PUa.\n(a) How would Alice extract the session key?\n(b) What is the problem with this simple scheme?\n(c) What is the name of the attack on the given\n    scheme? Describe it.\n(d) Public announcement (e.g. posting to news groups\n    or email list) is another simple way to distribute\n    public keys. Is this method secure? Why, or why not?\n(e) How does a public-key certificate solve the\n    problem?",
-       "items": [
+        },
         {
-         "en": "<b>(a) Extraction:</b>",
-         "ar": "لأن <bdi dir=\"ltr\">Alice</bdi> بس معاها <bdi dir=\"ltr\">PRa</bdi>."
+         "en": "<b>Q2 · (a) Extraction:</b>",
+         "ar": "الـ <bdi dir=\"ltr\">Simple scheme</bdi> — فاينل <bdi dir=\"ltr\">2025-2026</bdi> س<bdi dir=\"ltr\">7 [7]</bdi> — جه <bdi dir=\"ltr\">4</bdi> مرات: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">7</bdi>، و<bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">7</bdi>، و<bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">8</bdi>، و<bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">7</bdi>. لأن <bdi dir=\"ltr\">Alice</bdi> بس معاها <bdi dir=\"ltr\">PRa</bdi>."
         },
         {
          "en": "Alice decrypts with her private key: Ks = D(PRa, E(PUa, Ks)).",
          "ar": "اكتب المعادلة."
         },
         {
-         "en": "<b>(b) Problem:</b>",
+         "en": "<b>Q2 (b) Problem:</b>",
          "ar": "الكلمة المهمة: <bdi dir=\"ltr\">no authentication</bdi>."
         },
         {
@@ -2047,7 +1566,7 @@ window.SUBJECT={
          "ar": "عشان كده الهجوم سهل."
         },
         {
-         "en": "<b>(c) Attack: Man-in-the-Middle (active):</b>",
+         "en": "<b>Q2 (c) Attack: Man-in-the-Middle (active):</b>",
          "ar": "ارسم الأربع أسهم."
         },
         {
@@ -2063,7 +1582,7 @@ window.SUBJECT={
          "ar": "ده سبب احتياجنا للـ <bdi dir=\"ltr\">certificates</bdi>."
         },
         {
-         "en": "<b>(d) Public announcement:</b>",
+         "en": "<b>Q2 (d) Public announcement:</b>",
          "ar": "سلايد <bdi dir=\"ltr\">11</bdi> بالنص."
         },
         {
@@ -2071,40 +1590,16 @@ window.SUBJECT={
          "ar": "الكلمة: <bdi dir=\"ltr\">forgery</bdi>."
         },
         {
-         "en": "<b>(e) Certificates:</b>",
+         "en": "<b>Q2 (e) Certificates:</b>",
          "ar": "الـ <bdi dir=\"ltr\">certificate</bdi> بيربط الهوية بالمفتاح."
         },
         {
          "en": "A CA signs {ID, public key, validity} with its private key; anyone verifies it with the CA's public key, so Darth cannot bind PUd to Alice's identity.",
          "ar": "وكمان مش محتاج <bdi dir=\"ltr\">real-time access</bdi>."
-        }
-       ],
-       "cnt": "جه 4 مرات: فاينل 2026 س7، و2025 س7، و2024 س8، و2022 س7",
-       "lvl": 1
-      },
-      {
-       "k": "ex",
-       "h": "الـ scheme البسيط",
-       "html": "<svg viewBox=\"0 0 560 120\" width=\"100%\" style=\"max-width:560px;display:block;margin:auto;direction:ltr;font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--ink)\" role=\"img\"><defs><marker id=\"sar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0L10,5L0,10z\" fill=\"currentColor\"/></marker></defs><circle cx=\"70\" cy=\"60\" r=\"25\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"70\" y=\"60.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">A</text><circle cx=\"490\" cy=\"60\" r=\"25\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"490\" y=\"60.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">B</text><polyline points=\"95.5,55.1 280.0,20.0 464.5,55.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"372.22959863650783\" y=\"29.6\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">(1) PUa || IDa</text><polyline points=\"464.5,64.9 280.0,100.0 95.5,64.9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"187.77040136349217\" y=\"96.4\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">(2) E(PUa, Ks)</text></svg>"
-      },
-      {
-       "k": "ex",
-       "h": "هجوم MitM عليه",
-       "html": "<svg viewBox=\"0 0 620 150\" width=\"100%\" style=\"max-width:620px;display:block;margin:auto;direction:ltr;font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--ink)\" role=\"img\"><defs><marker id=\"sar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0L10,5L0,10z\" fill=\"currentColor\"/></marker></defs><circle cx=\"60\" cy=\"75\" r=\"25\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"60\" y=\"75.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">A</text><circle cx=\"310\" cy=\"75\" r=\"32\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"310\" y=\"75.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">Darth</text><circle cx=\"560\" cy=\"75\" r=\"25\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"560\" y=\"75.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">B</text><polyline points=\"84.1,65.3 185.0,25.0 279.4,62.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"232.18013460039322\" y=\"35.9\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">(1) PUa || IDa</text><polyline points=\"340.6,62.7 435.0,25.0 535.9,65.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"485.4298030184916\" y=\"37.2\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">(2) PUd || IDa</text><polyline points=\"535.9,84.7 435.0,125.0 340.6,87.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"387.8198653996068\" y=\"120.1\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">(3) E(PUd, Ks)</text><polyline points=\"279.4,87.3 185.0,125.0 84.1,84.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"134.57019698150836\" y=\"118.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">(4) E(PUa, Ks)</text><text x=\"310\" y=\"140.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">Darth: D(PRd, E(PUd, Ks)) = Ks</text></svg>"
-      }
-     ]
-    },
-    {
-     "n": "نظري: التوزيع بالـ nonces وتوزيع الـ public keys",
-     "b": [
-      {
-       "type": "theory",
-       "h": "توزيع مفتاح بسرية وتوثيق، والطرق الأربعة",
-       "q": "(1) A and B know each other's public keys. Write the\n    four steps that distribute a secret key with\n    confidentiality and authentication.\n(2) What is the importance of N1 and N2?\n(3) List the four ways to distribute public keys\n    with the weakness of each.\n(4) Describe X.509 certificates: fields, versions\n    and revocation.",
-       "items": [
+        },
         {
-         "en": "<b>(1) The four steps:</b>",
-         "ar": "أهم سؤال متوقع في الجزء ده."
+         "en": "<b>Q3 · (1) The four steps:</b>",
+         "ar": "توزيع مفتاح بسرية وتوثيق، والطرق الأربعة — سؤال متوقع من السلايدز (الخطوات الأربعة جت في الامتحان التجريبي). أهم سؤال متوقع في الجزء ده."
         },
         {
          "en": "1) A → B: E(PUb, [N1 || IDA]).",
@@ -2123,7 +1618,7 @@ window.SUBJECT={
          "ar": "التوقيع جوه والتشفير برا."
         },
         {
-         "en": "<b>(2) Nonces:</b>",
+         "en": "<b>Q3 (2) Nonces:</b>",
          "ar": "بيمنعوا الـ <bdi dir=\"ltr\">replay</bdi>."
         },
         {
@@ -2131,7 +1626,7 @@ window.SUBJECT={
          "ar": "كل طرف بيتأكد من التاني."
         },
         {
-         "en": "<b>(3) Public-key distribution:</b>",
+         "en": "<b>Q3 (3) Public-key distribution:</b>",
          "ar": "<bdi dir=\"ltr\">4</bdi> طرق بالترتيب."
         },
         {
@@ -2151,7 +1646,7 @@ window.SUBJECT={
          "ar": "ده سؤال <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">15: safe, does not require</bdi>."
         },
         {
-         "en": "<b>(4) X.509:</b>",
+         "en": "<b>Q3 (4) X.509:</b>",
          "ar": "جزء من <bdi dir=\"ltr\">X.500</bdi>."
         },
         {
@@ -2161,114 +1656,52 @@ window.SUBJECT={
         {
          "en": "A certificate may be revoked before expiry (private key compromised, user no longer certified, CA compromised); the CA keeps a CRL. CAs cross-certify each other because no one can know the keys of all CAs.",
          "ar": "الـ <bdi dir=\"ltr\">CRL</bdi> والـ <bdi dir=\"ltr\">cross certification</bdi> بييجوا <bdi dir=\"ltr\">MCQ</bdi>."
+        },
+        {
+         "en": "<b>MCQ:</b>",
+         "ar": "أسئلة الاختيار من الامتحانات اللي فاتت، وجنب كل واحد السنين اللي جه فيها."
+        },
+        {
+         "en": "1) <b>(c) vulnerable, requires</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">17</bdi>. سلايد <bdi dir=\"ltr\">13</bdi>: «<bdi dir=\"ltr\">does require real-time access</bdi>» و«<bdi dir=\"ltr\">may be vulnerable to tampering</bdi>»."
+        },
+        {
+         "en": "2) <b>(a) safe, does not require</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">15</bdi>. سلايد <bdi dir=\"ltr\">14</bdi>: الـ <bdi dir=\"ltr\">certificates</bdi> «<bdi dir=\"ltr\">without real-time access</bdi>». قارنه بسؤال <bdi dir=\"ltr\">2026</bdi>: الـ <bdi dir=\"ltr\">authority</bdi> محتاجة <bdi dir=\"ltr\">real-time</bdi>، والـ <bdi dir=\"ltr\">certificates</bdi> لأ."
+        },
+        {
+         "en": "3) <b>(c) public, cross certification</b>",
+         "ar": "جه مرتين: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">18 + 2025</bdi> س<bdi dir=\"ltr\">16</bdi>. التحقق بالـ <bdi dir=\"ltr\">public key</bdi> بتاع الـ <bdi dir=\"ltr\">CA</bdi>، والحل هو الـ <bdi dir=\"ltr\">cross certification</bdi>."
+        },
+        {
+         "en": "4) <b>(b) MitM, public</b>",
+         "ar": "جه مرتين: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">19 + 2025</bdi> س<bdi dir=\"ltr\">17</bdi>. الـ <bdi dir=\"ltr\">certificate</bdi> بيوثّق الـ <bdi dir=\"ltr\">public key</bdi>، فبيمنع إن حد يبدّله <bdi dir=\"ltr\">(MitM)</bdi>."
+        },
+        {
+         "en": "5) <b>(b) private, public</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">13</bdi>. التوقيع بالـ <bdi dir=\"ltr\">private</bdi>، والتحقق بالـ <bdi dir=\"ltr\">public</bdi>. (الاختيارين <bdi dir=\"ltr\">b</bdi> و<bdi dir=\"ltr\">c</bdi> نفس النص في الورقة.)"
+        },
+        {
+         "en": "6) <b>(d) symmetric, break in the key distribution scheme</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">14</bdi>. سلايد <bdi dir=\"ltr\">2</bdi> بالنص."
+        },
+        {
+         "en": "7) <b>(c) more fields, extensions</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">25</bdi>. الـ <bdi dir=\"ltr\">v2</bdi> زوّد حقلين <bdi dir=\"ltr\">(unique identifiers)</bdi>، والـ <bdi dir=\"ltr\">v3</bdi> زوّد <bdi dir=\"ltr\">extensions</bdi>."
         }
        ],
-       "cnt": "سؤال متوقع من السلايدز (الخطوات الأربعة جت في الامتحان التجريبي)",
-       "lvl": 3
+       "cnt": "3 أسئلة مقالي و7 سؤال اختيار",
+       "lvl": 1
       },
       {
        "k": "ex",
-       "h": "الـ Key hierarchy",
-       "list": [
-        "الـ <b><bdi dir=\"ltr\">session key</bdi></b> مؤقت، لبيانات <bdi dir=\"ltr\">session</bdi> واحدة وبعدين بيترمي. والـ <b><bdi dir=\"ltr\">master key</bdi></b> بيشفّر الـ <bdi dir=\"ltr\">session keys</bdi> ومشترك مع الـ <bdi dir=\"ltr\">KDC</bdi>.",
-        "تغيير المفاتيح كتير بيقلل البيانات اللي بتنكشف لو مفتاح اتكشف. وكتير من فشل الأنظمة سببه كسر في الـ <bdi dir=\"ltr\">key distribution</bdi>."
-       ]
-      }
-     ]
-    },
-    {
-     "n": "أسئلة الاختيار: التوقيع والمفاتيح",
-     "b": [
-      {
-       "type": "theory",
-       "h": "اختيار 1 — المفاتيح",
-       "q": "Key distribution through a public-key authority is\n…… but it …… real-time access to a directory when\nkeys are needed.\n\na) safe, does not require\nb) safe, requires\nc) vulnerable, requires\nd) vulnerable, does not require",
-       "items": [
-        {
-         "en": "Answer: <b>(c) vulnerable, requires</b>",
-         "ar": "سلايد <bdi dir=\"ltr\">13</bdi>: «<bdi dir=\"ltr\">does require real-time access</bdi>» و«<bdi dir=\"ltr\">may be vulnerable to tampering</bdi>»."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2026 س17",
-       "lvl": 2
+       "h": "الـ scheme البسيط",
+       "html": "<svg viewBox=\"0 0 560 120\" width=\"100%\" style=\"max-width:560px;display:block;margin:auto;direction:ltr;font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--ink)\" role=\"img\"><defs><marker id=\"sar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0L10,5L0,10z\" fill=\"currentColor\"/></marker></defs><circle cx=\"70\" cy=\"60\" r=\"25\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"70\" y=\"60.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">A</text><circle cx=\"490\" cy=\"60\" r=\"25\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"490\" y=\"60.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">B</text><polyline points=\"95.5,55.1 280.0,20.0 464.5,55.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"372.22959863650783\" y=\"29.6\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">(1) PUa || IDa</text><polyline points=\"464.5,64.9 280.0,100.0 95.5,64.9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"187.77040136349217\" y=\"96.4\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">(2) E(PUa, Ks)</text></svg>"
       },
       {
-       "type": "theory",
-       "h": "اختيار 2 — المفاتيح",
-       "q": "Key distribution through public-key certificates is\n…… It …… real-time access to a directory when keys\nare needed.\n\na) safe, does not require\nb) safe, requires\nc) vulnerable, requires\nd) vulnerable, does not require",
-       "items": [
-        {
-         "en": "Answer: <b>(a) safe, does not require</b>",
-         "ar": "سلايد <bdi dir=\"ltr\">14</bdi>: الـ <bdi dir=\"ltr\">certificates</bdi> «<bdi dir=\"ltr\">without real-time access</bdi>». قارنه بسؤال <bdi dir=\"ltr\">2026</bdi>: الـ <bdi dir=\"ltr\">authority</bdi> محتاجة <bdi dir=\"ltr\">real-time</bdi>، والـ <bdi dir=\"ltr\">certificates</bdi> لأ."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2025 س15",
-       "lvl": 2
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 3 — المفاتيح",
-       "q": "To verify Bob’s certificate, Alice must know the ……\nkey of Bob’s CA. It is impossible to know keys for\nall CAs in the world; therefore, CAs make …… for\neach other.\n\na) private, cross certification\nb) private, revocation\nc) public, cross certification\nd) public, revocation",
-       "items": [
-        {
-         "en": "Answer: <b>(c) public, cross certification</b>",
-         "ar": "التحقق بالـ <bdi dir=\"ltr\">public key</bdi> بتاع الـ <bdi dir=\"ltr\">CA</bdi>، والحل هو الـ <bdi dir=\"ltr\">cross certification</bdi>."
-        }
-       ],
-       "cnt": "جه مرتين: فاينل 2026 س18 + 2025 س16",
-       "lvl": 1
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 4 — المفاتيح",
-       "q": "Using public key certificates prevents the …… attack\nwhen sending …… keys.\n\na) brute force, public\nb) MitM, public\nc) brute force, master\nd) MitM, master",
-       "items": [
-        {
-         "en": "Answer: <b>(b) MitM, public</b>",
-         "ar": "الـ <bdi dir=\"ltr\">certificate</bdi> بيوثّق الـ <bdi dir=\"ltr\">public key</bdi>، فبيمنع إن حد يبدّله <bdi dir=\"ltr\">(MitM)</bdi>."
-        }
-       ],
-       "cnt": "جه مرتين: فاينل 2026 س19 + 2025 س17",
-       "lvl": 1
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 5 — المفاتيح",
-       "q": "All contents of a public key certificate are signed\nby the …… key of a certificate authority. It can be\nverified by anyone who knows the …… key of the\nauthority.\n\na) public, public\nb) private, public\nc) private, public\nd) private, private",
-       "items": [
-        {
-         "en": "Answer: <b>(b) private, public</b>",
-         "ar": "التوقيع بالـ <bdi dir=\"ltr\">private</bdi>، والتحقق بالـ <bdi dir=\"ltr\">public</bdi>. (الاختيارين <bdi dir=\"ltr\">b</bdi> و<bdi dir=\"ltr\">c</bdi> نفس النص في الورقة.)"
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2025 س13",
-       "lvl": 2
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 6 — المفاتيح",
-       "q": "…… schemes require both parties to share a common\nsecret key. Often secure system failures are due to\na ……\n\na) symmetric, weak encryption algorithm\nb) public-key, weak encryption algorithm\nc) public-key, break in the key distribution scheme\nd) symmetric, break in the key distribution scheme",
-       "items": [
-        {
-         "en": "Answer: <b>(d) symmetric, break in the key distribution scheme</b>",
-         "ar": "سلايد <bdi dir=\"ltr\">2</bdi> بالنص."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2025 س14",
-       "lvl": 2
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 7 — المفاتيح",
-       "q": "To include more data in the public-key certificate,\nversion 2 added ……, and version 3 added ……\n\na) more fields, more fields\nb) extensions, more fields\nc) more fields, extensions\nd) extensions, extensions",
-       "items": [
-        {
-         "en": "Answer: <b>(c) more fields, extensions</b>",
-         "ar": "الـ <bdi dir=\"ltr\">v2</bdi> زوّد حقلين <bdi dir=\"ltr\">(unique identifiers)</bdi>، والـ <bdi dir=\"ltr\">v3</bdi> زوّد <bdi dir=\"ltr\">extensions</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2022 س25",
-       "lvl": 3
+       "k": "ex",
+       "h": "هجوم MitM عليه",
+       "html": "<svg viewBox=\"0 0 620 150\" width=\"100%\" style=\"max-width:620px;display:block;margin:auto;direction:ltr;font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--ink)\" role=\"img\"><defs><marker id=\"sar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0L10,5L0,10z\" fill=\"currentColor\"/></marker></defs><circle cx=\"60\" cy=\"75\" r=\"25\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"60\" y=\"75.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">A</text><circle cx=\"310\" cy=\"75\" r=\"32\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"310\" y=\"75.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">Darth</text><circle cx=\"560\" cy=\"75\" r=\"25\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"560\" y=\"75.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">B</text><polyline points=\"84.1,65.3 185.0,25.0 279.4,62.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"232.18013460039322\" y=\"35.9\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">(1) PUa || IDa</text><polyline points=\"340.6,62.7 435.0,25.0 535.9,65.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"485.4298030184916\" y=\"37.2\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">(2) PUd || IDa</text><polyline points=\"535.9,84.7 435.0,125.0 340.6,87.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"387.8198653996068\" y=\"120.1\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">(3) E(PUd, Ks)</text><polyline points=\"279.4,87.3 185.0,125.0 84.1,84.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><text x=\"134.57019698150836\" y=\"118.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">(4) E(PUa, Ks)</text><text x=\"310\" y=\"140.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11.5\" opacity=\".7\" fill=\"currentColor\">Darth: D(PRd, E(PUd, Ks)) = Ks</text></svg>"
       }
      ]
     }
@@ -2281,7 +1714,7 @@ window.SUBJECT={
    "src": "SCE 422 CH 16، وفاينلات 2020 لـ 2026.",
    "stages": [
     {
-     "n": "نظري: بروتوكولات الـ SSL ورسمتها",
+     "n": "أسئلة النظري والاختيار",
      "b": [
       {
        "k": "ex",
@@ -2292,13 +1725,21 @@ window.SUBJECT={
        ]
       },
       {
+       "k": "fix",
+       "h": "خد بالك",
+       "list": [
+        "الـ <bdi dir=\"ltr\">master secret</bdi> طوله <bdi dir=\"ltr\">48 byte</bdi>، وبيطلّع <bdi dir=\"ltr\">6 secrets</bdi> بالـ <bdi dir=\"ltr\">hashing</bdi> مش بالـ <bdi dir=\"ltr\">encryption</bdi>.",
+        "الـ <bdi dir=\"ltr\">IPSec</bdi> هو بروتوكول الـ <bdi dir=\"ltr\">network layer</bdi>، مش الـ <bdi dir=\"ltr\">SSL</bdi>."
+       ]
+      },
+      {
        "type": "theory",
-       "h": "أهمية بروتوكولات الـ SSL — فاينل 2025-2026 س8 [4]",
-       "q": "Briefly explain the importance of the following\nprotocols and draw a simple diagram to show their\nposition in the 5-layers network model.\n(a) The SSL handshake protocol.\n(b) The SSL record protocol.\n(c) The SSL alert protocol.\n(d) What is the importance of the HELLO messages?",
+       "h": "أسئلة النظري والاختيار — الـ SSL",
+       "q": "Q1\nBriefly explain the importance of the following\nprotocols and draw a simple diagram to show their\nposition in the 5-layers network model.\n(a) The SSL handshake protocol.\n(b) The SSL record protocol.\n(c) The SSL alert protocol.\n(d) What is the importance of the HELLO messages?\n\nQ2\n(1) Distinguish between an SSL connection and an SSL\n    session.\n(2) What does the Change Cipher Spec protocol do?\n(3) How are the 6 secrets produced? Name them.\n(4) How does TLS differ from SSLv3? How does HTTPS\n    work?\n\nMCQ (13)\n\n1) In the SSL …… protocol, a one-time master secret of\n   48 bytes is exchanged between a client and a server.\n   For encryption and MAC, both client and server must\n   generate 6 secrets by …… the one-time master secret.\n\n   a) record, hashing\n   b) record, encrypting\n   c) handshake, hashing\n   d) handshake, encrypting\n\n2) The SSL …… protocol sends a single message that\n   causes pending state to become current hence\n   updating the SSL session.\n\n   a) Record\n   b) Handshake\n   c) Alert\n   d) Change Cipher Spec\n\n3) HTTPS is used for web security by inserting the SSL\n   record protocol between the …… layer and the\n   transport layer. It uses …… protocol to exchange\n   messages between a client and a server.\n\n   a) network, TCP\n   b) network, UDP\n   c) application, TCP\n   d) application, UDP\n\n4) In the SSL protocol a one-time master secret of ……\n   bytes is exchanged. From this master secret both\n   client and server must generate the required ……\n   secrets for encryption and MAC.\n\n   a) 48, 4\n   b) 48, 6\n   c) 96, 4\n   d) 96, 6\n\n5) In the SSL protocol, cryptographic parameters are\n   defined by the …… protocol and the encryptions are\n   done by the …… protocol\n\n   a) Change Cipher Spec, Record\n   b) Handshake, Record\n   c) Handshake, Alert\n   d) Alert, Change Cipher Spec\n\n6) HTTPS is used for web security by inserting the SSL\n   protocol …… the transport layer. It uses the ……\n   protocol to exchange messages.\n\n   a) before, TCP\n   b) before, UDP\n   c) above, TCP\n   d) above, UDP\n\n7) Which of the following conditions represent a fatal\n   alert in the SSL alert protocol?\n\n   a) no certificate\n   b) bad record MAC\n   c) certificate expired\n   d) all the above\n\n8) A one-time 48-byte secret value is generated using\n   secure key exchange. This value is used to generate\n   …… secret keys for encryption and ……\n\n   a) (2, hash)\n   b) (2, MAC)\n   c) (6, hash)\n   d) (6, MAC)\n\n9) …… is the security protocol used in the network\n   layer of the TCP/IP protocol stack.\n\n   a) Kerberos\n   b) S/MIME\n   c) IPSec\n   d) SSL\n\n10) The SSL protocol suite includes …… protocols\n   arranged in …… layer(s).\n\n   a) (2,1)\n   b) (4,1)\n   c) (2,2)\n   d) (4,2)\n\n11) In the SSL protocol suite, the …… protocol defines a\n   set of cryptographic parameters in an SSL ……\n\n   a) record, session\n   b) handshake, session\n   c) record, connection\n   d) handshake, connection\n\n12) In the SSL protocol, establishing security\n   capabilities including session ID, cipher suite,\n   etc. is done in the …… messages of the …… protocol.\n\n   a) finished, record\n   b) finished, handshake\n   c) hello, record\n   d) hello, handshake\n\n13) …… protocol is the combination of …… protocols to\n   secure communications between browser and server.\n\n   a) IPsec, HTTP and SSL/TLS\n   b) HTTPS, HTTP and SSL/TLS\n   c) IPsec, S/MIME and SMTP\n   d) HTTPS, S/MIME and SMTP",
        "items": [
         {
-         "en": "<b>(a) Handshake:</b>",
-         "ar": "أهم جزء في <bdi dir=\"ltr\">SSL</bdi>."
+         "en": "<b>Q1 · (a) Handshake:</b>",
+         "ar": "أهمية بروتوكولات الـ <bdi dir=\"ltr\">SSL</bdi> — فاينل <bdi dir=\"ltr\">2025-2026</bdi> س<bdi dir=\"ltr\">8 [4]</bdi> — جه <bdi dir=\"ltr\">4</bdi> مرات: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">8</bdi>، و<bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">8</bdi>، و<bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">9</bdi>، و<bdi dir=\"ltr\">2020</bdi> س<bdi dir=\"ltr\">10</bdi>. أهم جزء في <bdi dir=\"ltr\">SSL</bdi>."
         },
         {
          "en": "It lets the server and client authenticate each other and negotiate the encryption and MAC algorithms and the keys before any data is sent; the session it creates defines the cryptographic parameters.",
@@ -2309,7 +1750,7 @@ window.SUBJECT={
          "ar": "فيه <bdi dir=\"ltr\">4 phases</bdi>."
         },
         {
-         "en": "<b>(b) Record:</b>",
+         "en": "<b>Q1 (b) Record:</b>",
          "ar": "خدمتين: سرية و<bdi dir=\"ltr\">integrity</bdi>."
         },
         {
@@ -2321,7 +1762,7 @@ window.SUBJECT={
          "ar": "ارسمها صناديق ورا بعض."
         },
         {
-         "en": "<b>(c) Alert:</b>",
+         "en": "<b>Q1 (c) Alert:</b>",
          "ar": "مثالين من كل نوع."
         },
         {
@@ -2329,7 +1770,7 @@ window.SUBJECT={
          "ar": "الـ <bdi dir=\"ltr\">bad record MAC fatal</bdi>، والـ <bdi dir=\"ltr\">certificate expired warning</bdi>."
         },
         {
-         "en": "<b>(d) HELLO messages:</b>",
+         "en": "<b>Q1 (d) HELLO messages:</b>",
          "ar": "المرحلة الأولى من الـ <bdi dir=\"ltr\">handshake</bdi>."
         },
         {
@@ -2337,15 +1778,107 @@ window.SUBJECT={
          "ar": "ده سؤال <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">26</bdi>."
         },
         {
-         "en": "<b>Position:</b>",
+         "en": "<b>Q1 Position:</b>",
          "ar": "الرسمة تحت."
         },
         {
          "en": "Handshake, Change Cipher Spec, Alert and HTTP sit above the SSL Record protocol (application layer); the Record sits on TCP (transport), then IP, data link and physical.",
          "ar": "الـ <bdi dir=\"ltr\">SSL</bdi> بين الـ <bdi dir=\"ltr\">application</bdi> والـ <bdi dir=\"ltr\">transport</bdi>."
+        },
+        {
+         "en": "<b>Q2 · (1) Connection vs session:</b>",
+         "ar": "الـ <bdi dir=\"ltr\">connection</bdi> والـ <bdi dir=\"ltr\">session</bdi> والـ <bdi dir=\"ltr\">TLS</bdi> والـ <bdi dir=\"ltr\">HTTPS</bdi> — سؤال متوقع من السلايدز (مجاش مكتوب قبل كده). سلايد <bdi dir=\"ltr\">6</bdi>."
+        },
+        {
+         "en": "Connection: a transient, peer-to-peer link associated with one session. Session: an association between a client and a server, created by the Handshake protocol, defining cryptographic parameters shared by several connections.",
+         "ar": "الـ <bdi dir=\"ltr\">session</bdi> بتتعمل مرة وكذا <bdi dir=\"ltr\">connection</bdi> يستخدموها."
+        },
+        {
+         "en": "<b>Q2 (2) Change Cipher Spec:</b>",
+         "ar": "رسالة واحدة."
+        },
+        {
+         "en": "It sends a single message that makes the pending state current, updating the cipher suite of the connection.",
+         "ar": "ده سؤال <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">21</bdi>."
+        },
+        {
+         "en": "<b>Q2 (3) Master secret:</b>",
+         "ar": "الطول <bdi dir=\"ltr\">48 byte</bdi> و<bdi dir=\"ltr\">6 secrets</bdi>."
+        },
+        {
+         "en": "A one-time 48-byte master secret is created by a secure key exchange (RSA or Diffie-Hellman) and hashing; hashing it gives 6 secrets: client and server write MAC secrets, client and server write keys, client and server write IVs.",
+         "ar": "اتنين <bdi dir=\"ltr\">MAC</bdi> واتنين <bdi dir=\"ltr\">key</bdi> واتنين <bdi dir=\"ltr\">IV</bdi>."
+        },
+        {
+         "en": "<b>Q2 (4) TLS and HTTPS:</b>",
+         "ar": "الـ <bdi dir=\"ltr\">SSL</bdi> من <bdi dir=\"ltr\">Netscape</bdi>، والـ <bdi dir=\"ltr\">TLS</bdi> هو الـ <bdi dir=\"ltr\">standard</bdi>."
+        },
+        {
+         "en": "TLS (RFC 2246) is like SSLv3 with small changes: HMAC, a PRF based on HMAC, extra alert codes and changes in ciphers, certificates and padding.",
+         "ar": "الفروق صغيرة."
+        },
+        {
+         "en": "HTTPS = HTTP over SSL/TLS on TCP: the TLS handshake runs first, then HTTP requests; closing sends Connection: close, then close_notify alerts, then the TCP connection is closed.",
+         "ar": "الـ <bdi dir=\"ltr\">HTTP client</bdi> هو نفسه الـ <bdi dir=\"ltr\">TLS client</bdi>."
+        },
+        {
+         "en": "<b>MCQ:</b>",
+         "ar": "أسئلة الاختيار من الامتحانات اللي فاتت، وجنب كل واحد السنين اللي جه فيها."
+        },
+        {
+         "en": "1) <b>(c) handshake, hashing</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">20</bdi>. تبادل الـ <bdi dir=\"ltr\">master secret</bdi> في الـ <bdi dir=\"ltr\">handshake</bdi>، والـ <bdi dir=\"ltr\">6 secrets</bdi> بتتولد بالـ <bdi dir=\"ltr\">hashing</bdi>."
+        },
+        {
+         "en": "2) <b>(d) Change Cipher Spec</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">21</bdi>. سلايد <bdi dir=\"ltr\">9</bdi>."
+        },
+        {
+         "en": "3) <b>(c) application, TCP</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">22</bdi>. الـ <bdi dir=\"ltr\">SSL</bdi> بين الـ <bdi dir=\"ltr\">application</bdi> والـ <bdi dir=\"ltr\">transport</bdi>، وبيستخدم <bdi dir=\"ltr\">TCP</bdi>."
+        },
+        {
+         "en": "4) <b>(b) 48, 6</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">18</bdi>. الإجابة <bdi dir=\"ltr\">48</bdi> و<bdi dir=\"ltr\">6</bdi>."
+        },
+        {
+         "en": "5) <b>(b) Handshake, Record</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">19</bdi>. الـ <bdi dir=\"ltr\">Handshake</bdi> والـ <bdi dir=\"ltr\">Record</bdi>."
+        },
+        {
+         "en": "6) <b>(c) above, TCP</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">20</bdi>. الـ <bdi dir=\"ltr\">SSL</bdi> فوق <bdi dir=\"ltr\">TCP</bdi>."
+        },
+        {
+         "en": "7) <b>(b) bad record MAC</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">9</bdi>. الـ <bdi dir=\"ltr\">bad record MAC fatal</bdi>، والباقي <bdi dir=\"ltr\">warnings</bdi>."
+        },
+        {
+         "en": "8) <b>(d) (6, MAC)</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">10</bdi>. الـ <bdi dir=\"ltr\">6 secrets</bdi> بتاعة الـ <bdi dir=\"ltr\">encryption</bdi> والـ <bdi dir=\"ltr\">MAC</bdi>."
+        },
+        {
+         "en": "9) <b>(c) IPSec</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">11</bdi>. الـ <bdi dir=\"ltr\">IPSec</bdi> في الـ <bdi dir=\"ltr\">network layer</bdi>، والـ <bdi dir=\"ltr\">SSL</bdi> في الـ <bdi dir=\"ltr\">transport</bdi>."
+        },
+        {
+         "en": "10) <b>(d) (4,2)</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">12. 4</bdi> بروتوكولات في طبقتين."
+        },
+        {
+         "en": "11) <b>(b) handshake, session</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">13</bdi>. سلايد <bdi dir=\"ltr\">6</bdi>: الـ <bdi dir=\"ltr\">session</bdi> بيعملها الـ <bdi dir=\"ltr\">Handshake</bdi>، وبتحدد الـ <bdi dir=\"ltr\">parameters</bdi>."
+        },
+        {
+         "en": "12) <b>(d) hello, handshake</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">26</bdi>. رسايل الـ <bdi dir=\"ltr\">hello</bdi> في المرحلة الأولى من الـ <bdi dir=\"ltr\">handshake</bdi>."
+        },
+        {
+         "en": "13) <b>(b) HTTPS, HTTP and SSL/TLS</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">27</bdi>. الـ <bdi dir=\"ltr\">HTTPS</bdi> هو <bdi dir=\"ltr\">HTTP + SSL/TLS</bdi>."
         }
        ],
-       "cnt": "جه 4 مرات: فاينل 2026 س8، و2025 س8، و2024 س9، و2020 س10",
+       "cnt": "2 أسئلة مقالي و13 سؤال اختيار",
        "lvl": 1
       },
       {
@@ -2357,238 +1890,6 @@ window.SUBJECT={
        "k": "ex",
        "h": "تشغيل الـ Record protocol",
        "html": "<svg viewBox=\"0 0 680 70\" width=\"100%\" style=\"max-width:680px;display:block;margin:auto;direction:ltr;font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--ink)\" role=\"img\"><defs><marker id=\"sar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0L10,5L0,10z\" fill=\"currentColor\"/></marker></defs><rect x=\"9\" y=\"15\" width=\"92\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"55\" y=\"27.2\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">Application</text><text x=\"55\" y=\"42.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">data</text><rect x=\"124\" y=\"20\" width=\"82\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"165\" y=\"35.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">Fragment</text><rect x=\"229\" y=\"20\" width=\"82\" height=\"30\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"270\" y=\"35.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">Compress</text><rect x=\"334\" y=\"20\" width=\"82\" height=\"30\" rx=\"6\" fill=\"rgba(124,58,237,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"375\" y=\"35.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">Add MAC</text><rect x=\"439\" y=\"20\" width=\"82\" height=\"30\" rx=\"6\" fill=\"rgba(124,58,237,.12)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"480\" y=\"35.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\">Encrypt</text><rect x=\"550\" y=\"15\" width=\"120\" height=\"40\" rx=\"6\" fill=\"var(--soft)\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"610\" y=\"27.2\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">Append SSL</text><text x=\"610\" y=\"42.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"currentColor\">record header</text><polyline points=\"102.0,35.0 123.0,35.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"207.0,35.0 228.0,35.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"312.0,35.0 333.0,35.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"417.0,35.0 438.0,35.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/><polyline points=\"522.0,35.0 549.0,35.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#sar)\"/></svg>"
-      },
-      {
-       "k": "fix",
-       "h": "خد بالك",
-       "list": [
-        "الـ <bdi dir=\"ltr\">master secret</bdi> طوله <bdi dir=\"ltr\">48 byte</bdi>، وبيطلّع <bdi dir=\"ltr\">6 secrets</bdi> بالـ <bdi dir=\"ltr\">hashing</bdi> مش بالـ <bdi dir=\"ltr\">encryption</bdi>.",
-        "الـ <bdi dir=\"ltr\">IPSec</bdi> هو بروتوكول الـ <bdi dir=\"ltr\">network layer</bdi>، مش الـ <bdi dir=\"ltr\">SSL</bdi>."
-       ]
-      }
-     ]
-    },
-    {
-     "n": "نظري: الـ Session والـ Master secret والـ HTTPS",
-     "b": [
-      {
-       "type": "theory",
-       "h": "الـ connection والـ session والـ TLS والـ HTTPS",
-       "q": "(1) Distinguish between an SSL connection and an SSL\n    session.\n(2) What does the Change Cipher Spec protocol do?\n(3) How are the 6 secrets produced? Name them.\n(4) How does TLS differ from SSLv3? How does HTTPS\n    work?",
-       "items": [
-        {
-         "en": "<b>(1) Connection vs session:</b>",
-         "ar": "سلايد <bdi dir=\"ltr\">6</bdi>."
-        },
-        {
-         "en": "Connection: a transient, peer-to-peer link associated with one session. Session: an association between a client and a server, created by the Handshake protocol, defining cryptographic parameters shared by several connections.",
-         "ar": "الـ <bdi dir=\"ltr\">session</bdi> بتتعمل مرة وكذا <bdi dir=\"ltr\">connection</bdi> يستخدموها."
-        },
-        {
-         "en": "<b>(2) Change Cipher Spec:</b>",
-         "ar": "رسالة واحدة."
-        },
-        {
-         "en": "It sends a single message that makes the pending state current, updating the cipher suite of the connection.",
-         "ar": "ده سؤال <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">21</bdi>."
-        },
-        {
-         "en": "<b>(3) Master secret:</b>",
-         "ar": "الطول <bdi dir=\"ltr\">48 byte</bdi> و<bdi dir=\"ltr\">6 secrets</bdi>."
-        },
-        {
-         "en": "A one-time 48-byte master secret is created by a secure key exchange (RSA or Diffie-Hellman) and hashing; hashing it gives 6 secrets: client and server write MAC secrets, client and server write keys, client and server write IVs.",
-         "ar": "اتنين <bdi dir=\"ltr\">MAC</bdi> واتنين <bdi dir=\"ltr\">key</bdi> واتنين <bdi dir=\"ltr\">IV</bdi>."
-        },
-        {
-         "en": "<b>(4) TLS and HTTPS:</b>",
-         "ar": "الـ <bdi dir=\"ltr\">SSL</bdi> من <bdi dir=\"ltr\">Netscape</bdi>، والـ <bdi dir=\"ltr\">TLS</bdi> هو الـ <bdi dir=\"ltr\">standard</bdi>."
-        },
-        {
-         "en": "TLS (RFC 2246) is like SSLv3 with small changes: HMAC, a PRF based on HMAC, extra alert codes and changes in ciphers, certificates and padding.",
-         "ar": "الفروق صغيرة."
-        },
-        {
-         "en": "HTTPS = HTTP over SSL/TLS on TCP: the TLS handshake runs first, then HTTP requests; closing sends Connection: close, then close_notify alerts, then the TCP connection is closed.",
-         "ar": "الـ <bdi dir=\"ltr\">HTTP client</bdi> هو نفسه الـ <bdi dir=\"ltr\">TLS client</bdi>."
-        }
-       ],
-       "cnt": "سؤال متوقع من السلايدز (مجاش مكتوب قبل كده)",
-       "lvl": 3
-      }
-     ]
-    },
-    {
-     "n": "أسئلة الاختيار: الـ SSL",
-     "b": [
-      {
-       "type": "theory",
-       "h": "اختيار 1 — الـ SSL",
-       "q": "In the SSL …… protocol, a one-time master secret of\n48 bytes is exchanged between a client and a server.\nFor encryption and MAC, both client and server must\ngenerate 6 secrets by …… the one-time master secret.\n\na) record, hashing\nb) record, encrypting\nc) handshake, hashing\nd) handshake, encrypting",
-       "items": [
-        {
-         "en": "Answer: <b>(c) handshake, hashing</b>",
-         "ar": "تبادل الـ <bdi dir=\"ltr\">master secret</bdi> في الـ <bdi dir=\"ltr\">handshake</bdi>، والـ <bdi dir=\"ltr\">6 secrets</bdi> بتتولد بالـ <bdi dir=\"ltr\">hashing</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2026 س20",
-       "lvl": 2
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 2 — الـ SSL",
-       "q": "The SSL …… protocol sends a single message that\ncauses pending state to become current hence\nupdating the SSL session.\n\na) Record\nb) Handshake\nc) Alert\nd) Change Cipher Spec",
-       "items": [
-        {
-         "en": "Answer: <b>(d) Change Cipher Spec</b>",
-         "ar": "سلايد <bdi dir=\"ltr\">9</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2026 س21",
-       "lvl": 2
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 3 — الـ SSL",
-       "q": "HTTPS is used for web security by inserting the SSL\nrecord protocol between the …… layer and the\ntransport layer. It uses …… protocol to exchange\nmessages between a client and a server.\n\na) network, TCP\nb) network, UDP\nc) application, TCP\nd) application, UDP",
-       "items": [
-        {
-         "en": "Answer: <b>(c) application, TCP</b>",
-         "ar": "الـ <bdi dir=\"ltr\">SSL</bdi> بين الـ <bdi dir=\"ltr\">application</bdi> والـ <bdi dir=\"ltr\">transport</bdi>، وبيستخدم <bdi dir=\"ltr\">TCP</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2026 س22",
-       "lvl": 2
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 4 — الـ SSL",
-       "q": "In the SSL protocol a one-time master secret of ……\nbytes is exchanged. From this master secret both\nclient and server must generate the required ……\nsecrets for encryption and MAC.\n\na) 48, 4\nb) 48, 6\nc) 96, 4\nd) 96, 6",
-       "items": [
-        {
-         "en": "Answer: <b>(b) 48, 6</b>",
-         "ar": "الإجابة <bdi dir=\"ltr\">48</bdi> و<bdi dir=\"ltr\">6</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2025 س18",
-       "lvl": 2
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 5 — الـ SSL",
-       "q": "In the SSL protocol, cryptographic parameters are\ndefined by the …… protocol and the encryptions are\ndone by the …… protocol\n\na) Change Cipher Spec, Record\nb) Handshake, Record\nc) Handshake, Alert\nd) Alert, Change Cipher Spec",
-       "items": [
-        {
-         "en": "Answer: <b>(b) Handshake, Record</b>",
-         "ar": "الـ <bdi dir=\"ltr\">Handshake</bdi> والـ <bdi dir=\"ltr\">Record</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2025 س19",
-       "lvl": 2
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 6 — الـ SSL",
-       "q": "HTTPS is used for web security by inserting the SSL\nprotocol …… the transport layer. It uses the ……\nprotocol to exchange messages.\n\na) before, TCP\nb) before, UDP\nc) above, TCP\nd) above, UDP",
-       "items": [
-        {
-         "en": "Answer: <b>(c) above, TCP</b>",
-         "ar": "الـ <bdi dir=\"ltr\">SSL</bdi> فوق <bdi dir=\"ltr\">TCP</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2025 س20",
-       "lvl": 2
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 7 — الـ SSL",
-       "q": "Which of the following conditions represent a fatal\nalert in the SSL alert protocol?\n\na) no certificate\nb) bad record MAC\nc) certificate expired\nd) all the above",
-       "items": [
-        {
-         "en": "Answer: <b>(b) bad record MAC</b>",
-         "ar": "الـ <bdi dir=\"ltr\">bad record MAC fatal</bdi>، والباقي <bdi dir=\"ltr\">warnings</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2024 س9",
-       "lvl": 3
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 8 — الـ SSL",
-       "q": "A one-time 48-byte secret value is generated using\nsecure key exchange. This value is used to generate\n…… secret keys for encryption and ……\n\na) (2, hash)\nb) (2, MAC)\nc) (6, hash)\nd) (6, MAC)",
-       "items": [
-        {
-         "en": "Answer: <b>(d) (6, MAC)</b>",
-         "ar": "الـ <bdi dir=\"ltr\">6 secrets</bdi> بتاعة الـ <bdi dir=\"ltr\">encryption</bdi> والـ <bdi dir=\"ltr\">MAC</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2024 س10",
-       "lvl": 3
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 9 — الـ SSL",
-       "q": "…… is the security protocol used in the network\nlayer of the TCP/IP protocol stack.\n\na) Kerberos\nb) S/MIME\nc) IPSec\nd) SSL",
-       "items": [
-        {
-         "en": "Answer: <b>(c) IPSec</b>",
-         "ar": "الـ <bdi dir=\"ltr\">IPSec</bdi> في الـ <bdi dir=\"ltr\">network layer</bdi>، والـ <bdi dir=\"ltr\">SSL</bdi> في الـ <bdi dir=\"ltr\">transport</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2024 س11",
-       "lvl": 3
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 10 — الـ SSL",
-       "q": "The SSL protocol suite includes …… protocols\narranged in …… layer(s).\n\na) (2,1)\nb) (4,1)\nc) (2,2)\nd) (4,2)",
-       "items": [
-        {
-         "en": "Answer: <b>(d) (4,2)</b>",
-         "ar": "<bdi dir=\"ltr\">4</bdi> بروتوكولات في طبقتين."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2024 س12",
-       "lvl": 3
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 11 — الـ SSL",
-       "q": "In the SSL protocol suite, the …… protocol defines a\nset of cryptographic parameters in an SSL ……\n\na) record, session\nb) handshake, session\nc) record, connection\nd) handshake, connection",
-       "items": [
-        {
-         "en": "Answer: <b>(b) handshake, session</b>",
-         "ar": "سلايد <bdi dir=\"ltr\">6</bdi>: الـ <bdi dir=\"ltr\">session</bdi> بيعملها الـ <bdi dir=\"ltr\">Handshake</bdi>، وبتحدد الـ <bdi dir=\"ltr\">parameters</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2024 س13",
-       "lvl": 3
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 12 — الـ SSL",
-       "q": "In the SSL protocol, establishing security\ncapabilities including session ID, cipher suite,\netc. is done in the …… messages of the …… protocol.\n\na) finished, record\nb) finished, handshake\nc) hello, record\nd) hello, handshake",
-       "items": [
-        {
-         "en": "Answer: <b>(d) hello, handshake</b>",
-         "ar": "رسايل الـ <bdi dir=\"ltr\">hello</bdi> في المرحلة الأولى من الـ <bdi dir=\"ltr\">handshake</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2022 س26",
-       "lvl": 3
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 13 — الـ SSL",
-       "q": "…… protocol is the combination of …… protocols to\nsecure communications between browser and server.\n\na) IPsec, HTTP and SSL/TLS\nb) HTTPS, HTTP and SSL/TLS\nc) IPsec, S/MIME and SMTP\nd) HTTPS, S/MIME and SMTP",
-       "items": [
-        {
-         "en": "Answer: <b>(b) HTTPS, HTTP and SSL/TLS</b>",
-         "ar": "الـ <bdi dir=\"ltr\">HTTPS</bdi> هو <bdi dir=\"ltr\">HTTP + SSL/TLS</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2022 س27",
-       "lvl": 3
       }
      ]
     }
@@ -2600,76 +1901,6 @@ window.SUBJECT={
    "st": "done",
    "src": "SCE 22 Firewalls Reduced 2024 (سلايدات كتير صور، والجزء ده متكمّل من كتاب Network Security Essentials)، وفاينلات 2020 لـ 2026.",
    "stages": [
-    {
-     "n": "نظري: أنواع الـ Firewalls",
-     "b": [
-      {
-       "k": "ex",
-       "h": "قبل السؤال",
-       "list": [
-        "الـ <bdi dir=\"ltr\">firewall</bdi> باب واحد (<b><bdi dir=\"ltr\">choke point</bdi></b>) بين الـ <bdi dir=\"ltr\">Internet</bdi> والشبكة الداخلية. كل الـ <bdi dir=\"ltr\">traffic</bdi> لازم يعدّي عليه، ومفيش حاجة بتعدّي غير اللي الـ <bdi dir=\"ltr\">policy</bdi> سامحة بيه، وهو نفسه لازم ميتخترقش.",
-        "مش بيحمي من: هجوم بيلف من حواليه <bdi dir=\"ltr\">(bypass)</bdi>، ولا التهديدات الداخلية، ولا لابتوب أو <bdi dir=\"ltr\">USB</bdi> مصاب اتوصل من جوه."
-       ]
-      },
-      {
-       "type": "theory",
-       "h": "الأنواع الأربعة والـ bastion والـ host-based",
-       "q": "(1) Describe the four types of firewalls.\n(2) What is the difference between an\n    application-level gateway and a circuit-level\n    gateway?\n(3) What is a bastion host? What are host-based and\n    personal firewalls?",
-       "items": [
-        {
-         "en": "<b>(1) Types:</b>",
-         "ar": "الجملة: الأول بيفحص الـ <bdi dir=\"ltr\">packet</bdi>، والتاني بيفتكر الـ <bdi dir=\"ltr\">connection</bdi>، والتالت بيفهم التطبيق، والرابع بيقسم الـ <bdi dir=\"ltr\">connection</bdi>."
-        },
-        {
-         "en": "Packet filter: applies rules to each incoming and outgoing IP packet (source and destination IP, ports, IP protocol field) and forwards or discards it; it keeps the TCP connection direct.",
-         "ar": "ده الوحيد مع الـ <bdi dir=\"ltr\">stateful</bdi> اللي مش بيكسر الـ <bdi dir=\"ltr\">connection</bdi>."
-        },
-        {
-         "en": "Stateful inspection: a packet filter that keeps a connection state table of open TCP connections.",
-         "ar": "بيعرف إذا كانت الـ <bdi dir=\"ltr\">packet</bdi> رد على <bdi dir=\"ltr\">connection</bdi> موجودة."
-        },
-        {
-         "en": "Application-level gateway (application proxy): relays application traffic; it needs proxy code for every supported application, is more secure than a packet filter, but adds processing overhead on each connection.",
-         "ar": "لو التطبيق مالوش <bdi dir=\"ltr\">code</bdi> الخدمة مش مدعومة."
-        },
-        {
-         "en": "Circuit-level gateway (circuit proxy): sets up two TCP connections, one with the inner host and one with the outer host, and relays segments without examining their contents (e.g. SOCKS).",
-         "ar": "مفيش <bdi dir=\"ltr\">connection</bdi> مباشرة."
-        },
-        {
-         "en": "<b>(2) Application vs circuit:</b>",
-         "ar": "ده سؤال الامتحان التجريبي."
-        },
-        {
-         "en": "The application gateway understands and filters application commands per application; the circuit gateway only relays TCP segments between its two connections.",
-         "ar": "التالت بيفهم المحتوى، والرابع لأ."
-        },
-        {
-         "en": "<b>(3) Locations:</b>",
-         "ar": "<bdi dir=\"ltr\">3</bdi> أسماء."
-        },
-        {
-         "en": "Bastion host: a hardened system that runs the application- or circuit-level gateway.",
-         "ar": "قلب الـ <bdi dir=\"ltr\">configurations</bdi>."
-        },
-        {
-         "en": "Host-based firewall: software that protects one host (often a server); rules fit the host, protection is independent of topology, and it adds a layer to stand-alone firewalls. A personal firewall does the same for a personal computer.",
-         "ar": "مميزات الـ <bdi dir=\"ltr\">host-based</bdi> بتتسأل."
-        }
-       ],
-       "cnt": "سؤال متوقع، والأنواع بتتسأل على الرسمة في فاينل 2026 س9 و2025 س9",
-       "lvl": 2
-      },
-      {
-       "k": "fix",
-       "h": "خد بالك",
-       "list": [
-        "السؤال «<bdi dir=\"ltr\">keeps a direct transport layer connection</bdi>» إجابته <bdi dir=\"ltr\">packet filter</bdi> (أو <bdi dir=\"ltr\">stateful</bdi>)، مش <bdi dir=\"ltr\">circuit-level</bdi>.",
-        "والسؤال «<bdi dir=\"ltr\">must implement the code for every specific application</bdi>» إجابته <bdi dir=\"ltr\">application proxy</bdi>."
-       ]
-      }
-     ]
-    },
     {
      "n": "رسمة: الـ DHBH والـ SHBH",
      "b": [
@@ -2857,40 +2088,23 @@ window.SUBJECT={
      ]
     },
     {
-     "n": "نظري: الـ VPN والـ Distributed firewall",
+     "n": "أسئلة النظري والاختيار",
      "b": [
       {
-       "type": "theory",
-       "h": "الـ VPN والـ distributed firewall والـ topologies",
-       "q": "(1) What is a VPN? Which protocol is commonly used?\n(2) Describe the distributed firewall configuration.\n(3) List the firewall topologies.",
-       "items": [
-        {
-         "en": "<b>(1) VPN:</b>",
-         "ar": "السلايد بيقول <bdi dir=\"ltr\">lower layers</bdi>."
-        },
-        {
-         "en": "A VPN uses encryption and authentication in the lower protocol layers to provide a secure connection through the Internet; it is cheaper than private lines; the common mechanism is IPsec at the IP level.",
-         "ar": "التشفير <bdi dir=\"ltr\">symmetric</bdi> عشان السرعة."
-        },
-        {
-         "en": "<b>(2) Distributed firewall:</b>",
-         "ar": "تحكم مركزي."
-        },
-        {
-         "en": "Stand-alone firewalls plus host-based firewalls under central administrative control, with an external DMZ, an internal DMZ and an internal protected network.",
-         "ar": "طبقات كتير."
-        },
-        {
-         "en": "<b>(3) Topologies:</b>",
-         "ar": "للمعرفة."
-        },
-        {
-         "en": "Host-resident, screening router (SOHO), single bastion inline, single bastion T (a third interface for the DMZ), double bastion inline (DMZ between two bastions), double bastion T, distributed.",
-         "ar": "سبع <bdi dir=\"ltr\">topologies</bdi>."
-        }
-       ],
-       "cnt": "سؤال متوقع من السلايدز (مجاش مكتوب قبل كده)",
-       "lvl": 3
+       "k": "ex",
+       "h": "قبل السؤال",
+       "list": [
+        "الـ <bdi dir=\"ltr\">firewall</bdi> باب واحد (<b><bdi dir=\"ltr\">choke point</bdi></b>) بين الـ <bdi dir=\"ltr\">Internet</bdi> والشبكة الداخلية. كل الـ <bdi dir=\"ltr\">traffic</bdi> لازم يعدّي عليه، ومفيش حاجة بتعدّي غير اللي الـ <bdi dir=\"ltr\">policy</bdi> سامحة بيه، وهو نفسه لازم ميتخترقش.",
+        "مش بيحمي من: هجوم بيلف من حواليه <bdi dir=\"ltr\">(bypass)</bdi>، ولا التهديدات الداخلية، ولا لابتوب أو <bdi dir=\"ltr\">USB</bdi> مصاب اتوصل من جوه."
+       ]
+      },
+      {
+       "k": "fix",
+       "h": "خد بالك",
+       "list": [
+        "السؤال «<bdi dir=\"ltr\">keeps a direct transport layer connection</bdi>» إجابته <bdi dir=\"ltr\">packet filter</bdi> (أو <bdi dir=\"ltr\">stateful</bdi>)، مش <bdi dir=\"ltr\">circuit-level</bdi>.",
+        "والسؤال «<bdi dir=\"ltr\">must implement the code for every specific application</bdi>» إجابته <bdi dir=\"ltr\">application proxy</bdi>."
+       ]
       },
       {
        "k": "fix",
@@ -2898,180 +2112,135 @@ window.SUBJECT={
        "list": [
         "سؤال <bdi dir=\"ltr\">2026</bdi> كتب «<bdi dir=\"ltr\">higher protocol layers</bdi>» في السؤال نفسه، فالإجابة اللي فاضلة <bdi dir=\"ltr\">authentication</bdi> و<bdi dir=\"ltr\">symmetric</bdi>. والسلايد بيقول <bdi dir=\"ltr\">lower</bdi>."
        ]
-      }
-     ]
-    },
-    {
-     "n": "أسئلة الاختيار: الـ Firewalls",
-     "b": [
+      },
       {
        "type": "theory",
-       "h": "اختيار 1 — الـ Firewalls",
-       "q": "The …… firewall must implement the code for every\nspecific supported higher-level protocol\n(application).\n\na) packet filter\nb) stateful inspection\nc) circuit-level proxy\nd) application proxy",
+       "h": "أسئلة النظري والاختيار — الـ Firewalls",
+       "q": "Q1\n(1) Describe the four types of firewalls.\n(2) What is the difference between an\n    application-level gateway and a circuit-level\n    gateway?\n(3) What is a bastion host? What are host-based and\n    personal firewalls?\n\nQ2\n(1) What is a VPN? Which protocol is commonly used?\n(2) Describe the distributed firewall configuration.\n(3) List the firewall topologies.\n\nMCQ (13)\n\n1) The …… firewall must implement the code for every\n   specific supported higher-level protocol\n   (application).\n\n   a) packet filter\n   b) stateful inspection\n   c) circuit-level proxy\n   d) application proxy\n\n2) A virtual private network (VPN) allows secure\n   connection through the Internet by providing both ……\n   and …… encryption at the higher protocol layers.\n\n   a) authentication, symmetric\n   b) data integrity, symmetric\n   c) authentication, public key\n   d) data integrity, public key\n\n3) A VPN allows secure connection through the Internet\n   by providing both authentication and …… encryption\n   at the …… protocol layers.\n\n   a) symmetric, lower\n   b) symmetric, higher\n   c) public-key, lower\n   d) public-key, higher\n\n4) The …… firewall keeps a direct transport layer\n   connection through the firewall between a client in\n   the protected network and a server in the external\n   network.\n\n   a) packet filter\n   b) application proxy\n   c) circuit-level proxy\n   d) all of the above\n\n5) The …… firewall keeps a direct transport layer\n   connection through the firewall between a client in\n   the protected network and a server in the external\n   network.\n\n   a) packet filter\n   b) stateful inspection\n   c) circuit-level proxy\n   d) both a and b\n\n6) The …… firewall keeps a direct transport layer\n   connection through the firewall …\n\n   a) application proxy\n   b) circuit proxy\n   c) packet filter\n   d) all the above\n\n7) The …… firewall does not break the transport\n   connection between an internal client and an\n   external server into two separate transport\n   connections.\n\n   a) packet filter\n   b) application-level proxy\n   c) circuit-level proxy\n   d) both (b) and (c)\n\n8) In a dual-homed bastion host firewall configuration\n   the packet filtering router forwards each incoming\n   packet to the …… host. If the packet filtering\n   router is compromised, an intruder …… easily access\n   the internal private network hosts.\n\n   a) bastion, can\n   b) bastion, cannot\n   c) destination, can\n   d) destination, cannot\n\n9) A VPN uses encryption and …… to provide a secure\n   connection through the Internet. The most common\n   protocol mechanism used for this purpose is ……\n\n   a) authentication, IPSec\n   b) data integrity, IPSec\n   c) authentication, SSL\n   d) data integrity, SSL\n\n10) In the …… firewall, separate agents are needed to be\n   able to communicate with the Web, Email, and FTP\n   servers.\n\n   a) packet filter\n   b) application-level proxy\n   c) circuit-level proxy\n   d) both (b) and (c)\n\n11) A DMZ network in a firewall configuration contains\n   ……\n\n   a) Web servers\n   b) database servers\n   c) application servers\n   d) both (a) and (b)\n\n12) The single-homed bastion host configuration contains\n   two firewalls, a packet-filter in the ……, and a\n   proxy server in the ……\n\n   a) information server, bastion host\n   b) information server, edge router\n   c) edge router, bastion host\n   d) bastion host, edge router\n\n13) In the ……-homed bastion host firewall configuration,\n   if an intruder compromises the ……, he can by-pass\n   the bastion host.\n\n   a) double, packet-filtering router\n   b) double, information server\n   c) single, packet-filtering router\n   d) single, information server",
        "items": [
         {
-         "en": "Answer: <b>(d) application proxy</b>",
-         "ar": "سلايد <bdi dir=\"ltr\">13</bdi>: لو مفيش <bdi dir=\"ltr\">proxy code</bdi> لتطبيق، الخدمة مش مدعومة."
+         "en": "<b>Q1 · (1) Types:</b>",
+         "ar": "الأنواع الأربعة والـ <bdi dir=\"ltr\">bastion</bdi> والـ <bdi dir=\"ltr\">host-based</bdi> — سؤال متوقع، والأنواع بتتسأل على الرسمة في فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">9</bdi> و<bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">9</bdi>. الجملة: الأول بيفحص الـ <bdi dir=\"ltr\">packet</bdi>، والتاني بيفتكر الـ <bdi dir=\"ltr\">connection</bdi>، والتالت بيفهم التطبيق، والرابع بيقسم الـ <bdi dir=\"ltr\">connection</bdi>."
+        },
+        {
+         "en": "Packet filter: applies rules to each incoming and outgoing IP packet (source and destination IP, ports, IP protocol field) and forwards or discards it; it keeps the TCP connection direct.",
+         "ar": "ده الوحيد مع الـ <bdi dir=\"ltr\">stateful</bdi> اللي مش بيكسر الـ <bdi dir=\"ltr\">connection</bdi>."
+        },
+        {
+         "en": "Stateful inspection: a packet filter that keeps a connection state table of open TCP connections.",
+         "ar": "بيعرف إذا كانت الـ <bdi dir=\"ltr\">packet</bdi> رد على <bdi dir=\"ltr\">connection</bdi> موجودة."
+        },
+        {
+         "en": "Application-level gateway (application proxy): relays application traffic; it needs proxy code for every supported application, is more secure than a packet filter, but adds processing overhead on each connection.",
+         "ar": "لو التطبيق مالوش <bdi dir=\"ltr\">code</bdi> الخدمة مش مدعومة."
+        },
+        {
+         "en": "Circuit-level gateway (circuit proxy): sets up two TCP connections, one with the inner host and one with the outer host, and relays segments without examining their contents (e.g. SOCKS).",
+         "ar": "مفيش <bdi dir=\"ltr\">connection</bdi> مباشرة."
+        },
+        {
+         "en": "<b>Q1 (2) Application vs circuit:</b>",
+         "ar": "ده سؤال الامتحان التجريبي."
+        },
+        {
+         "en": "The application gateway understands and filters application commands per application; the circuit gateway only relays TCP segments between its two connections.",
+         "ar": "التالت بيفهم المحتوى، والرابع لأ."
+        },
+        {
+         "en": "<b>Q1 (3) Locations:</b>",
+         "ar": "<bdi dir=\"ltr\">3</bdi> أسماء."
+        },
+        {
+         "en": "Bastion host: a hardened system that runs the application- or circuit-level gateway.",
+         "ar": "قلب الـ <bdi dir=\"ltr\">configurations</bdi>."
+        },
+        {
+         "en": "Host-based firewall: software that protects one host (often a server); rules fit the host, protection is independent of topology, and it adds a layer to stand-alone firewalls. A personal firewall does the same for a personal computer.",
+         "ar": "مميزات الـ <bdi dir=\"ltr\">host-based</bdi> بتتسأل."
+        },
+        {
+         "en": "<b>Q2 · (1) VPN:</b>",
+         "ar": "الـ <bdi dir=\"ltr\">VPN</bdi> والـ <bdi dir=\"ltr\">distributed firewall</bdi> والـ <bdi dir=\"ltr\">topologies</bdi> — سؤال متوقع من السلايدز (مجاش مكتوب قبل كده). السلايد بيقول <bdi dir=\"ltr\">lower layers</bdi>."
+        },
+        {
+         "en": "A VPN uses encryption and authentication in the lower protocol layers to provide a secure connection through the Internet; it is cheaper than private lines; the common mechanism is IPsec at the IP level.",
+         "ar": "التشفير <bdi dir=\"ltr\">symmetric</bdi> عشان السرعة."
+        },
+        {
+         "en": "<b>Q2 (2) Distributed firewall:</b>",
+         "ar": "تحكم مركزي."
+        },
+        {
+         "en": "Stand-alone firewalls plus host-based firewalls under central administrative control, with an external DMZ, an internal DMZ and an internal protected network.",
+         "ar": "طبقات كتير."
+        },
+        {
+         "en": "<b>Q2 (3) Topologies:</b>",
+         "ar": "للمعرفة."
+        },
+        {
+         "en": "Host-resident, screening router (SOHO), single bastion inline, single bastion T (a third interface for the DMZ), double bastion inline (DMZ between two bastions), double bastion T, distributed.",
+         "ar": "سبع <bdi dir=\"ltr\">topologies</bdi>."
+        },
+        {
+         "en": "<b>MCQ:</b>",
+         "ar": "أسئلة الاختيار من الامتحانات اللي فاتت، وجنب كل واحد السنين اللي جه فيها."
+        },
+        {
+         "en": "1) <b>(d) application proxy</b>",
+         "ar": "جه مرتين: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">23 + 2025</bdi> س<bdi dir=\"ltr\">21</bdi>. سلايد <bdi dir=\"ltr\">13</bdi>: لو مفيش <bdi dir=\"ltr\">proxy code</bdi> لتطبيق، الخدمة مش مدعومة."
+        },
+        {
+         "en": "2) <b>(a) authentication, symmetric</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">24</bdi>. سلايد <bdi dir=\"ltr\">32: encryption</bdi> و<bdi dir=\"ltr\">authentication</bdi>. والتشفير الكبير بيبقى <bdi dir=\"ltr\">symmetric</bdi> عشان السرعة."
+        },
+        {
+         "en": "3) <b>(a) symmetric, lower</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">23</bdi>. سلايد <bdi dir=\"ltr\">32</bdi> بيقول «<bdi dir=\"ltr\">in the lower protocol layers</bdi>» <bdi dir=\"ltr\">(IPsec)</bdi>. والدايرة على <bdi dir=\"ltr\">(b)</bdi> غلط حسب السلايد."
+        },
+        {
+         "en": "4) <b>(a) packet filter</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">25</bdi>. سلايد <bdi dir=\"ltr\">8</bdi>: الـ <bdi dir=\"ltr\">packet filter</bdi> بيعدّي الـ <bdi dir=\"ltr\">TCP connection</bdi> من غير ما يكسرها. والـ <bdi dir=\"ltr\">proxies</bdi> بتكسرها لاتنين."
+        },
+        {
+         "en": "5) <b>(d) both a and b</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">24</bdi>. الـ <bdi dir=\"ltr\">stateful</bdi> هو <bdi dir=\"ltr\">packet filter</bdi> بجدول <bdi dir=\"ltr\">states</bdi>، والاتنين مش بيكسروا الـ <bdi dir=\"ltr\">connection</bdi>. والدايرة على <bdi dir=\"ltr\">(c)</bdi> غلط."
+        },
+        {
+         "en": "6) <b>(c) packet filter</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">15</bdi>. الإجابة <bdi dir=\"ltr\">packet filter</bdi>."
+        },
+        {
+         "en": "7) <b>(a) packet filter</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">32</bdi>. نفس الفكرة بصيغة تانية."
+        },
+        {
+         "en": "8) <b>(b) bastion, cannot</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2025</bdi> س<bdi dir=\"ltr\">22</bdi>. في <bdi dir=\"ltr\">DHBH</bdi>، لازم يخترق الـ <bdi dir=\"ltr\">bastion</bdi> كمان."
+        },
+        {
+         "en": "9) <b>(a) authentication, IPSec</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">14</bdi>. سلايد <bdi dir=\"ltr\">32</bdi>."
+        },
+        {
+         "en": "10) <b>(b) application-level proxy</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">28</bdi>. كل تطبيق محتاج <bdi dir=\"ltr\">proxy code</bdi> خاص بيه."
+        },
+        {
+         "en": "11) <b>(a) Web servers</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">29</bdi>. الـ <bdi dir=\"ltr\">DMZ</bdi> فيها الأجهزة اللي محتاجة وصول خارجي <bdi dir=\"ltr\">(web</bdi>، و<bdi dir=\"ltr\">email</bdi>، و<bdi dir=\"ltr\">DNS</bdi>). أما الـ <bdi dir=\"ltr\">database</bdi> فجوه."
+        },
+        {
+         "en": "12) <b>(c) edge router, bastion host</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">30</bdi>. الـ <bdi dir=\"ltr\">packet filter</bdi> في الـ <bdi dir=\"ltr\">router</bdi>، والـ <bdi dir=\"ltr\">proxy</bdi> في الـ <bdi dir=\"ltr\">bastion</bdi>."
+        },
+        {
+         "en": "13) <b>(c) single, packet-filtering router</b>",
+         "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">31</bdi>. سلايد <bdi dir=\"ltr\">21</bdi>."
         }
        ],
-       "cnt": "جه مرتين: فاينل 2026 س23 + 2025 س21",
+       "cnt": "2 أسئلة مقالي و13 سؤال اختيار",
        "lvl": 1
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 2 — الـ Firewalls",
-       "q": "A virtual private network (VPN) allows secure\nconnection through the Internet by providing both ……\nand …… encryption at the higher protocol layers.\n\na) authentication, symmetric\nb) data integrity, symmetric\nc) authentication, public key\nd) data integrity, public key",
-       "items": [
-        {
-         "en": "Answer: <b>(a) authentication, symmetric</b>",
-         "ar": "سلايد <bdi dir=\"ltr\">32: encryption</bdi> و<bdi dir=\"ltr\">authentication</bdi>. والتشفير الكبير بيبقى <bdi dir=\"ltr\">symmetric</bdi> عشان السرعة."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2026 س24",
-       "lvl": 2
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 3 — الـ Firewalls",
-       "q": "A VPN allows secure connection through the Internet\nby providing both authentication and …… encryption\nat the …… protocol layers.\n\na) symmetric, lower\nb) symmetric, higher\nc) public-key, lower\nd) public-key, higher",
-       "items": [
-        {
-         "en": "Answer: <b>(a) symmetric, lower</b>",
-         "ar": "سلايد <bdi dir=\"ltr\">32</bdi> بيقول «<bdi dir=\"ltr\">in the lower protocol layers</bdi>» <bdi dir=\"ltr\">(IPsec)</bdi>. والدايرة على <bdi dir=\"ltr\">(b)</bdi> غلط حسب السلايد."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2025 س23",
-       "lvl": 2
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 4 — الـ Firewalls",
-       "q": "The …… firewall keeps a direct transport layer\nconnection through the firewall between a client in\nthe protected network and a server in the external\nnetwork.\n\na) packet filter\nb) application proxy\nc) circuit-level proxy\nd) all of the above",
-       "items": [
-        {
-         "en": "Answer: <b>(a) packet filter</b>",
-         "ar": "سلايد <bdi dir=\"ltr\">8</bdi>: الـ <bdi dir=\"ltr\">packet filter</bdi> بيعدّي الـ <bdi dir=\"ltr\">TCP connection</bdi> من غير ما يكسرها. والـ <bdi dir=\"ltr\">proxies</bdi> بتكسرها لاتنين."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2026 س25",
-       "lvl": 2
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 5 — الـ Firewalls",
-       "q": "The …… firewall keeps a direct transport layer\nconnection through the firewall between a client in\nthe protected network and a server in the external\nnetwork.\n\na) packet filter\nb) stateful inspection\nc) circuit-level proxy\nd) both a and b",
-       "items": [
-        {
-         "en": "Answer: <b>(d) both a and b</b>",
-         "ar": "الـ <bdi dir=\"ltr\">stateful</bdi> هو <bdi dir=\"ltr\">packet filter</bdi> بجدول <bdi dir=\"ltr\">states</bdi>، والاتنين مش بيكسروا الـ <bdi dir=\"ltr\">connection</bdi>. والدايرة على <bdi dir=\"ltr\">(c)</bdi> غلط."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2025 س24",
-       "lvl": 2
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 6 — الـ Firewalls",
-       "q": "The …… firewall keeps a direct transport layer\nconnection through the firewall …\n\na) application proxy\nb) circuit proxy\nc) packet filter\nd) all the above",
-       "items": [
-        {
-         "en": "Answer: <b>(c) packet filter</b>",
-         "ar": "الإجابة <bdi dir=\"ltr\">packet filter</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2024 س15",
-       "lvl": 3
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 7 — الـ Firewalls",
-       "q": "The …… firewall does not break the transport\nconnection between an internal client and an\nexternal server into two separate transport\nconnections.\n\na) packet filter\nb) application-level proxy\nc) circuit-level proxy\nd) both (b) and (c)",
-       "items": [
-        {
-         "en": "Answer: <b>(a) packet filter</b>",
-         "ar": "نفس الفكرة بصيغة تانية."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2022 س32",
-       "lvl": 3
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 8 — الـ Firewalls",
-       "q": "In a dual-homed bastion host firewall configuration\nthe packet filtering router forwards each incoming\npacket to the …… host. If the packet filtering\nrouter is compromised, an intruder …… easily access\nthe internal private network hosts.\n\na) bastion, can\nb) bastion, cannot\nc) destination, can\nd) destination, cannot",
-       "items": [
-        {
-         "en": "Answer: <b>(b) bastion, cannot</b>",
-         "ar": "في <bdi dir=\"ltr\">DHBH</bdi>، لازم يخترق الـ <bdi dir=\"ltr\">bastion</bdi> كمان."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2025 س22",
-       "lvl": 2
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 9 — الـ Firewalls",
-       "q": "A VPN uses encryption and …… to provide a secure\nconnection through the Internet. The most common\nprotocol mechanism used for this purpose is ……\n\na) authentication, IPSec\nb) data integrity, IPSec\nc) authentication, SSL\nd) data integrity, SSL",
-       "items": [
-        {
-         "en": "Answer: <b>(a) authentication, IPSec</b>",
-         "ar": "سلايد <bdi dir=\"ltr\">32</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2024 س14",
-       "lvl": 3
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 10 — الـ Firewalls",
-       "q": "In the …… firewall, separate agents are needed to be\nable to communicate with the Web, Email, and FTP\nservers.\n\na) packet filter\nb) application-level proxy\nc) circuit-level proxy\nd) both (b) and (c)",
-       "items": [
-        {
-         "en": "Answer: <b>(b) application-level proxy</b>",
-         "ar": "كل تطبيق محتاج <bdi dir=\"ltr\">proxy code</bdi> خاص بيه."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2022 س28",
-       "lvl": 3
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 11 — الـ Firewalls",
-       "q": "A DMZ network in a firewall configuration contains\n……\n\na) Web servers\nb) database servers\nc) application servers\nd) both (a) and (b)",
-       "items": [
-        {
-         "en": "Answer: <b>(a) Web servers</b>",
-         "ar": "الـ <bdi dir=\"ltr\">DMZ</bdi> فيها الأجهزة اللي محتاجة وصول خارجي <bdi dir=\"ltr\">(web</bdi>، و<bdi dir=\"ltr\">email</bdi>، و<bdi dir=\"ltr\">DNS</bdi>). أما الـ <bdi dir=\"ltr\">database</bdi> فجوه."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2022 س29",
-       "lvl": 3
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 12 — الـ Firewalls",
-       "q": "The single-homed bastion host configuration contains\ntwo firewalls, a packet-filter in the ……, and a\nproxy server in the ……\n\na) information server, bastion host\nb) information server, edge router\nc) edge router, bastion host\nd) bastion host, edge router",
-       "items": [
-        {
-         "en": "Answer: <b>(c) edge router, bastion host</b>",
-         "ar": "الـ <bdi dir=\"ltr\">packet filter</bdi> في الـ <bdi dir=\"ltr\">router</bdi>، والـ <bdi dir=\"ltr\">proxy</bdi> في الـ <bdi dir=\"ltr\">bastion</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2022 س30",
-       "lvl": 3
-      },
-      {
-       "type": "theory",
-       "h": "اختيار 13 — الـ Firewalls",
-       "q": "In the ……-homed bastion host firewall configuration,\nif an intruder compromises the ……, he can by-pass\nthe bastion host.\n\na) double, packet-filtering router\nb) double, information server\nc) single, packet-filtering router\nd) single, information server",
-       "items": [
-        {
-         "en": "Answer: <b>(c) single, packet-filtering router</b>",
-         "ar": "سلايد <bdi dir=\"ltr\">21</bdi>."
-        }
-       ],
-       "cnt": "جه مرة: فاينل 2022 س31",
-       "lvl": 3
       }
      ]
     }
