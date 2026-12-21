@@ -101,7 +101,7 @@ window.SUBJECT={
       {
        "type": "theory",
        "h": "أسئلة النظري والاختيار — الـ Modes والـ PRNG",
-       "q": "Q1\n(1) Why does double DES not give 112-bit security?\n    Describe the meet-in-the-middle attack.\n(2) Draw the encryption and decryption of triple DES\n    with two keys. Why is the middle stage a decryption?\n(3) Draw M = D(k3, E(k2, D(k1, C))).\n\nQ2\nAn image encrypted with AES still shows its outline.\nAlice sends Bob a two-block message (128-bit blocks)\nwith AES-256 in OFB mode.\n(1) Which mode was used for the image? Why is it bad\n    for images? Draw its first two blocks.\n(2) Name three modes that give a better encrypted\n    image.\n(3) What is a nonce? How many bits does it need\n    here? How can Alice send it to Bob securely?\n(4) Draw OFB encryption and decryption and write the\n    number of bits on every element.\n(5) Compare CBC, OFB and CTR.\n\nQ3\n(1) List the uses of random numbers in cryptography\n    and their two requirements.\n(2) What is a PRNG? State its requirements.\n(3) How can a block cipher be used as a PRNG?\n(4) State the design considerations of a stream\n    cipher. What is RC4?\n\nMCQ (18)\n\n1) To break the two keys of a double DES encryption\n   system, a brute force attack takes O(2^x) steps and\n   the MitM attack takes O(2^y) steps. {DES key size is\n   56 bits}\n\n   a) x=56, y=112\n   b) x=112, y=112\n   c) x=112, y=56\n   d) x=56, y=56\n\n2) In the …… encryption mode, each block is encoded\n   independently of the other blocks. This mode is ……\n   to send an image securely.\n\n   a) CTR, good\n   b) ECB, good\n   c) CTR, bad\n   d) ECB, bad\n\n3) What is the name of the encryption mode shown in the\n   diagram? (IV ⊕ P1 → Encrypt → C1, and C1 feeds the\n   next ⊕)\n\n   a) ECB\n   b) CBC\n   c) CTR\n   d) OFB\n\n4) The …… encryption mode converts a block cipher into\n   a stream cipher.\n\n   a) ECB\n   b) CBC\n   c) CTR\n   d) All of the above\n\n5) The …… encryption mode converts a block cipher into\n   a stream cipher.\n\n   a) CBC\n   b) OFB\n   c) ECB\n   d) all of the above\n\n6) Which encryption mode(s) needs an IV (nonce) that\n   must be unique for each use?\n\n   a) ECB\n   b) CBC\n   c) CTR\n   d) both b and c\n\n7) Encryption is done by XORing plaintext blocks with\n   random bits in the …… mode(s).\n\n   a) ECB\n   b) CBC\n   c) CTR\n   d) both b and c\n\n8) Which encryption mode can do parallel encryptions\n   and is good for bursty high speed links?\n\n   a) ECB\n   b) CBC\n   c) CTR\n   d) OFB\n\n9) A message is encrypted using the triple-DES\n   arrangement with …… keys each having N bits. To do\n   an MitM attack on this message, an attacker needs a\n   computing effort in the order of …… to break the\n   encryption.\n\n   a) two, 2^N\n   b) two, 2^(2N)\n   c) three, 2^N\n   d) three, 2^(2N)\n\n10) The attack on …… DES is possible with almost the\n   same computing effort as breaking a single DES. This\n   is a characteristic for ……\n\n   a) double, DES only\n   b) double, any symmetric encryption\n   c) triple, DES only\n   d) triple, any symmetric encryption\n\n11) The …… mode allows random access to encrypted data\n   blocks.\n\n   a) ECB\n   b) CBC\n   c) CTR\n   d) OFB\n\n12) The …… encryption mode provides high speed by\n   allowing to do parallel processing using high\n   performance parallel computers.\n\n   a) OFB\n   b) CTR\n   c) CBC\n   d) both (a) and (b)\n\n13) What is the name of the encryption mode shown in the\n   diagram? (Nonce → Encrypt → output feeds the next\n   Encrypt, and output ⊕ P gives C)\n\n   a) ECB\n   b) CBC\n   c) CTR\n   d) OFB\n\n14) Block encryption and decryption in the …… mode,\n   requires only the use of the block encryption\n   algorithm, and the block decryption algorithm is not\n   needed any more.\n\n   a) CBC\n   b) OFB\n   c) CTR\n   d) both a and b\n\n15) Pseudorandom numbers are created by Pseudorandom\n   Number Generators (PRNGs) that use …… algorithmic\n   techniques. They are not truly random, but they must\n   pass many …… of randomness.\n\n   a) random, tests\n   b) deterministic, tests\n   c) random, ways\n   d) deterministic, ways\n\n16) For creating session keys from master key in\n   cryptographic applications, a block cipher can be\n   used to generate random numbers using the …… mode.\n\n   a) CTR\n   b) OFB\n   c) CBC\n   d) both a and b\n\n17) …… number generators often use …… algorithmic\n   techniques to create “random numbers”. They can pass\n   many tests of randomness.\n\n   a) pseudorandom, deterministic\n   b) true, deterministic\n   c) pseudorandom, probabilistic\n   d) true, probabilistic\n\n18) The equation {Xi = EK[Xi-1]} describes a\n   pseudorandom number generator PRNG that uses the ……\n   encryption mode.\n\n   a) ECB\n   b) CBC\n   c) CTR\n   d) OFB",
+       "q": "Q1\n(1) Why does double DES not give 112-bit security?\n    Describe the meet-in-the-middle attack.\n(2) Draw the encryption and decryption of triple DES\n    with two keys. Why is the middle stage a decryption?\n(3) Draw M = D(k3, E(k2, D(k1, C))).\n\nQ2\nAn image encrypted with AES still shows its outline.\nAlice sends Bob a two-block message (128-bit blocks)\nwith AES-256 in OFB mode.\n(1) Which mode was used for the image? Why is it bad\n    for images? Draw its first two blocks.\n(2) Name three modes that give a better encrypted\n    image.\n(3) What is a nonce? How many bits does it need\n    here? How can Alice send it to Bob securely?\n(4) Draw OFB encryption and decryption and write the\n    number of bits on every element.\n(5) Compare CBC, OFB and CTR.\n\nQ3\n(1) List the uses of random numbers in cryptography\n    and their two requirements.\n(2) What is a PRNG? State its requirements.\n(3) How can a block cipher be used as a PRNG?\n(4) State the design considerations of a stream\n    cipher. What is RC4?\n\nQ4\n(1) State the advantages and limitations of ECB.\n(2) How is a last short block padded? Show the\n    padded block for 3 data bytes D1, D2, D3 and an\n    8-byte block. Why may this method need an extra\n    whole block?\n\nMCQ (18)\n\n1) To break the two keys of a double DES encryption\n   system, a brute force attack takes O(2^x) steps and\n   the MitM attack takes O(2^y) steps. {DES key size is\n   56 bits}\n\n   a) x=56, y=112\n   b) x=112, y=112\n   c) x=112, y=56\n   d) x=56, y=56\n\n2) In the …… encryption mode, each block is encoded\n   independently of the other blocks. This mode is ……\n   to send an image securely.\n\n   a) CTR, good\n   b) ECB, good\n   c) CTR, bad\n   d) ECB, bad\n\n3) What is the name of the encryption mode shown in the\n   diagram? (IV ⊕ P1 → Encrypt → C1, and C1 feeds the\n   next ⊕)\n\n   a) ECB\n   b) CBC\n   c) CTR\n   d) OFB\n\n4) The …… encryption mode converts a block cipher into\n   a stream cipher.\n\n   a) ECB\n   b) CBC\n   c) CTR\n   d) All of the above\n\n5) The …… encryption mode converts a block cipher into\n   a stream cipher.\n\n   a) CBC\n   b) OFB\n   c) ECB\n   d) all of the above\n\n6) Which encryption mode(s) needs an IV (nonce) that\n   must be unique for each use?\n\n   a) ECB\n   b) CBC\n   c) CTR\n   d) both b and c\n\n7) Encryption is done by XORing plaintext blocks with\n   random bits in the …… mode(s).\n\n   a) ECB\n   b) CBC\n   c) CTR\n   d) both b and c\n\n8) Which encryption mode can do parallel encryptions\n   and is good for bursty high speed links?\n\n   a) ECB\n   b) CBC\n   c) CTR\n   d) OFB\n\n9) A message is encrypted using the triple-DES\n   arrangement with …… keys each having N bits. To do\n   an MitM attack on this message, an attacker needs a\n   computing effort in the order of …… to break the\n   encryption.\n\n   a) two, 2^N\n   b) two, 2^(2N)\n   c) three, 2^N\n   d) three, 2^(2N)\n\n10) The attack on …… DES is possible with almost the\n   same computing effort as breaking a single DES. This\n   is a characteristic for ……\n\n   a) double, DES only\n   b) double, any symmetric encryption\n   c) triple, DES only\n   d) triple, any symmetric encryption\n\n11) The …… mode allows random access to encrypted data\n   blocks.\n\n   a) ECB\n   b) CBC\n   c) CTR\n   d) OFB\n\n12) The …… encryption mode provides high speed by\n   allowing to do parallel processing using high\n   performance parallel computers.\n\n   a) OFB\n   b) CTR\n   c) CBC\n   d) both (a) and (b)\n\n13) What is the name of the encryption mode shown in the\n   diagram? (Nonce → Encrypt → output feeds the next\n   Encrypt, and output ⊕ P gives C)\n\n   a) ECB\n   b) CBC\n   c) CTR\n   d) OFB\n\n14) Block encryption and decryption in the …… mode,\n   requires only the use of the block encryption\n   algorithm, and the block decryption algorithm is not\n   needed any more.\n\n   a) CBC\n   b) OFB\n   c) CTR\n   d) both a and b\n\n15) Pseudorandom numbers are created by Pseudorandom\n   Number Generators (PRNGs) that use …… algorithmic\n   techniques. They are not truly random, but they must\n   pass many …… of randomness.\n\n   a) random, tests\n   b) deterministic, tests\n   c) random, ways\n   d) deterministic, ways\n\n16) For creating session keys from master key in\n   cryptographic applications, a block cipher can be\n   used to generate random numbers using the …… mode.\n\n   a) CTR\n   b) OFB\n   c) CBC\n   d) both a and b\n\n17) …… number generators often use …… algorithmic\n   techniques to create “random numbers”. They can pass\n   many tests of randomness.\n\n   a) pseudorandom, deterministic\n   b) true, deterministic\n   c) pseudorandom, probabilistic\n   d) true, probabilistic\n\n18) The equation {Xi = EK[Xi-1]} describes a\n   pseudorandom number generator PRNG that uses the ……\n   encryption mode.\n\n   a) ECB\n   b) CBC\n   c) CTR\n   d) OFB",
        "items": [
         {
          "en": "<b>Q1 · (1) Double DES and MitM:</b>",
@@ -264,6 +264,34 @@ window.SUBJECT={
          "ar": "بتيجي معلومة <bdi dir=\"ltr\">MCQ</bdi>."
         },
         {
+         "en": "<b>Q4 · (1) ECB:</b>",
+         "ar": "الـ <bdi dir=\"ltr\">ECB</bdi> والـ <bdi dir=\"ltr\">Message padding</bdi> — نقطة من السلايدز (مجاتش في امتحان قبل كده). سلايد <bdi dir=\"ltr\">13</bdi>."
+        },
+        {
+         "en": "Message repetitions may show in the ciphertext if aligned with the message block, particularly with graphics or messages that change very little (a codebook analysis problem).",
+         "ar": "السبب إن البلوكات مستقلة عن بعض."
+        },
+        {
+         "en": "Its main use is sending a few blocks of data, e.g. a session encryption key.",
+         "ar": "عشان كده بيتقال للبيانات القصيرة."
+        },
+        {
+         "en": "<b>Q4 (2) Padding:</b>",
+         "ar": "سلايد <bdi dir=\"ltr\">19</bdi>."
+        },
+        {
+         "en": "The last short block is padded with a known non-data value (e.g. nulls), or padded with the count of pad bytes in the last byte.",
+         "ar": "طريقتين."
+        },
+        {
+         "en": "Example: {[D1] [D2] [D3] [0] [0] [0] [0] [5]}: 3 data bytes, 4 zero bytes and a last byte holding the pad count 5.",
+         "ar": "آخر <bdi dir=\"ltr\">byte</bdi> بيقول اتضاف كام <bdi dir=\"ltr\">byte</bdi>."
+        },
+        {
+         "en": "If the message already fills its last block, a whole extra block of padding is added, so the receiver can always read the last byte as the pad count.",
+         "ar": "ده إجابة سؤال «<bdi dir=\"ltr\">Why??</bdi>» اللي في السلايد."
+        },
+        {
          "en": "<b>MCQ:</b>",
          "ar": "أسئلة الاختيار من الامتحانات اللي فاتت، وجنب كل واحد السنين اللي جه فيها."
         },
@@ -340,7 +368,7 @@ window.SUBJECT={
          "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2024</bdi> س<bdi dir=\"ltr\">6</bdi>. الـ <bdi dir=\"ltr\">output</bdi> بيرجع يدخل الـ <bdi dir=\"ltr\">Encrypt (feedback)</bdi>، فده <bdi dir=\"ltr\">OFB</bdi>."
         }
        ],
-       "cnt": "3 أسئلة مقالي و18 سؤال اختيار",
+       "cnt": "4 أسئلة مقالي و18 سؤال اختيار",
        "lvl": 1
       },
       {
@@ -604,7 +632,7 @@ window.SUBJECT={
       {
        "type": "theory",
        "h": "أسئلة النظري والاختيار — الـ RSA",
-       "q": "Q1\n(1) Why was public-key cryptography developed? State\n    its three applications and its requirements.\n(2) Why is public-key encryption not used for long\n    messages?\n(3) On what is the security of RSA based? Why must p\n    and q be large?\n(4) List the attacks on RSA and the defence of each.\n\nMCQ (5)\n\n1) The security of the RSA algorithm is based on the\n   difficulty to ……\n\n   a) Solve a discrete-log equation for large numbers\n   b) Factorize large numbers\n   c) Prevent the Man-in-the-Middle attack\n   d) All of the above\n\n2) Compared to traditional symmetric key encryption\n   schemes, public-key encryption is very …… because it\n   uses very …… numbers.\n\n   a) slow, small\n   b) fast, large\n   c) fast, small\n   d) slow, large\n\n3) The following keys are needed to send a secure\n   message from Alice to Bob using RSA encryption.\n\n   a) Bob’s public and private keys\n   b) Alice’s public and private keys\n   c) one shared session key\n   d) both (a) and (b)\n\n4) It is difficult for an attacker to break the private\n   key of the RSA encryption algorithm because of the\n   difficulty to ……\n\n   a) factorize a large prime number\n   b) find a discrete logarithm of a large number\n   c) launch a Birthday Attack\n   d) none of the above\n\n5) (12) It is not practical to use public-key\n        cryptography for encrypting very long messages. (13)\n        Public key cryptography evolved to address the\n        problem of …… associated with symmetric encryption.\n        (15) The difficulty of attacking RSA is based on\n        finding the prime factors of a composite number.\n\n   a) 12 true, 13 Key distribution, 15 true\n   b) 12 false, 13 Encryption and decryption, 15 true\n   c) 12 true, 13 Message authentication, 15 false\n   d) all false",
+       "q": "Q1\n(1) Why was public-key cryptography developed? State\n    its three applications and its requirements.\n(2) Why is public-key encryption not used for long\n    messages?\n(3) On what is the security of RSA based? Why must p\n    and q be large?\n(4) List the attacks on RSA and the defence of each.\n\nQ2\n(1) Compare conventional (symmetric) and public-key\n    encryption: what is needed to work and what is\n    needed for security.\n(2) Describe the real RSA example with 512-bit\n    primes.\n(3) What is the power of the fastest supercomputer?\n(4) What is OAEP used for?\n\nMCQ (5)\n\n1) The security of the RSA algorithm is based on the\n   difficulty to ……\n\n   a) Solve a discrete-log equation for large numbers\n   b) Factorize large numbers\n   c) Prevent the Man-in-the-Middle attack\n   d) All of the above\n\n2) Compared to traditional symmetric key encryption\n   schemes, public-key encryption is very …… because it\n   uses very …… numbers.\n\n   a) slow, small\n   b) fast, large\n   c) fast, small\n   d) slow, large\n\n3) The following keys are needed to send a secure\n   message from Alice to Bob using RSA encryption.\n\n   a) Bob’s public and private keys\n   b) Alice’s public and private keys\n   c) one shared session key\n   d) both (a) and (b)\n\n4) It is difficult for an attacker to break the private\n   key of the RSA encryption algorithm because of the\n   difficulty to ……\n\n   a) factorize a large prime number\n   b) find a discrete logarithm of a large number\n   c) launch a Birthday Attack\n   d) none of the above\n\n5) (12) It is not practical to use public-key\n        cryptography for encrypting very long messages. (13)\n        Public key cryptography evolved to address the\n        problem of …… associated with symmetric encryption.\n        (15) The difficulty of attacking RSA is based on\n        finding the prime factors of a composite number.\n\n   a) 12 true, 13 Key distribution, 15 true\n   b) 12 false, 13 Encryption and decryption, 15 true\n   c) 12 true, 13 Message authentication, 15 false\n   d) all false",
        "items": [
         {
          "en": "<b>Q1 · (1) Public key:</b>",
@@ -655,6 +683,54 @@ window.SUBJECT={
          "ar": "أكبر رقم اتحلل لحد <bdi dir=\"ltr\">2005</bdi> كان <bdi dir=\"ltr\">663 bit</bdi>."
         },
         {
+         "en": "<b>Q2 · (1) Symmetric vs public-key:</b>",
+         "ar": "الـ <bdi dir=\"ltr\">Symmetric</bdi> مقابل الـ <bdi dir=\"ltr\">Public-key</bdi>، ومثال <bdi dir=\"ltr\">RSA</bdi> الحقيقي — نقطة من السلايدز (مجاتش في امتحان قبل كده). السلايد ده صورة بس، والكلام ده من كتاب <bdi dir=\"ltr\">Stallings</bdi>."
+        },
+        {
+         "en": "Conventional, to work: the same algorithm with the same key for encryption and decryption; sender and receiver share the algorithm and the key.",
+         "ar": "مفتاح واحد مشترك."
+        },
+        {
+         "en": "Conventional, for security: the key must be kept secret; without it decryption is impossible; the algorithm plus samples of ciphertext are not enough to find the key.",
+         "ar": "السر هو المفتاح بس."
+        },
+        {
+         "en": "Public-key, to work: one algorithm with a pair of keys, one for encryption and one for decryption; sender and receiver each have one of the matched pair.",
+         "ar": "مفتاحين."
+        },
+        {
+         "en": "Public-key, for security: one of the two keys must be kept secret; the algorithm plus one key plus ciphertext are not enough to find the other key.",
+         "ar": "الـ <bdi dir=\"ltr\">private</bdi> بس اللي سر."
+        },
+        {
+         "en": "<b>Q2 (2) Real RSA example:</b>",
+         "ar": "سلايدات <bdi dir=\"ltr\">24</bdi> لـ <bdi dir=\"ltr\">29</bdi>."
+        },
+        {
+         "en": "p and q are 512-bit primes (p has 159 digits), so n and Φ(n) have 309 digits; Bob chooses e = 35535 (the ideal is 65537), checks it is relatively prime with Φ(n) and computes d as its inverse.",
+         "ar": "نفس خطوات المثال الصغير بأرقام ضخمة."
+        },
+        {
+         "en": "The text is coded with two digits per character (A = 00 … Z = 25, space = 26); \"THIS IS A TEST\" is encrypted by C = P^e mod n and recovered by P = C^d mod n.",
+         "ar": "نفس طريقة <bdi dir=\"ltr\">UNITED</bdi> بتاعة فاينل <bdi dir=\"ltr\">2020</bdi>."
+        },
+        {
+         "en": "<b>Q2 (3) Computing power:</b>",
+         "ar": "سلايدات <bdi dir=\"ltr\">30</bdi> و<bdi dir=\"ltr\">31</bdi>، ومفيدة لمسألة السنين."
+        },
+        {
+         "en": "Power is measured in IPS or FLOPS (M = 10^6, P = 10^15). The fastest supercomputer since June 2022 is USA's Frontier at about 1102 PFLOPS (1.102 exaFLOPS).",
+         "ar": "اقسم الشغل على السرعة."
+        },
+        {
+         "en": "<b>Q2 (4) OAEP:</b>",
+         "ar": "السلايد بيقول إن الرسمة ممكن تتعدّى."
+        },
+        {
+         "en": "Optimal Asymmetric Encryption Padding randomly pads the message before RSA encryption, which defends against chosen-ciphertext attacks.",
+         "ar": "فكرة بس من غير تفاصيل."
+        },
+        {
          "en": "<b>MCQ:</b>",
          "ar": "أسئلة الاختيار من الامتحانات اللي فاتت، وجنب كل واحد السنين اللي جه فيها."
         },
@@ -679,7 +755,7 @@ window.SUBJECT={
          "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2020</bdi> س<bdi dir=\"ltr\">12 + 13 + 15</bdi>. الـ <bdi dir=\"ltr\">PK</bdi> بطيء، فمش عملي للرسايل الطويلة. واتعمل عشان <bdi dir=\"ltr\">key distribution</bdi> (والـ <bdi dir=\"ltr\">digital signatures</bdi>). والـ <bdi dir=\"ltr\">RSA</bdi> أمانه من الـ <bdi dir=\"ltr\">factorization</bdi>."
         }
        ],
-       "cnt": "1 أسئلة مقالي و5 سؤال اختيار",
+       "cnt": "2 أسئلة مقالي و5 سؤال اختيار",
        "lvl": 2
       },
       {
@@ -767,7 +843,7 @@ window.SUBJECT={
       {
        "type": "theory",
        "h": "أسئلة النظري والاختيار — الـ DH",
-       "q": "Q1\nThe Diffie-Hellman (DH) algorithm computes a public\nkey Y = α^X (mod q), using two parameters q and α\nand a private key X. Let XA and YA be the private\nand public keys for Alice, and XB and YB be the keys\nfor Bob.\n(a) What is the relation between the two parameters\n    q and α?\n(b) Why would Alice and Bob use the DH algorithm?\n(c) Briefly mention how Alice and Bob would use the\n    DH algorithm to do the purpose mentioned in part\n    (b).\n(d) Briefly describe the MitM attack on the DH\n    algorithm. Use a diagram to show the exchanged\n    messages during the attack.\n(e) Briefly state how to prevent the MitM attack.\n(f) Briefly explain why it is difficult to break the\n    DH algorithm analytically. Mention the equation that\n    the attacker must solve to break the algorithm.\n\nQ2\n(1) Compare ElGamal and ECC with RSA.\n(2) On what is the security of each algorithm based?\n(3) Give the equivalent key sizes of symmetric, ECC\n    and RSA.\n\nMCQ (5)\n\n1) The …… algorithms are secure because it is extremely\n   difficult to solve a discrete-log equation for large\n   numbers.\n\n   a) RSA and ECC\n   b) ECC and ElGamal\n   c) ElGamal and DH\n   d) DH and RSA\n\n2) To prevent the MitM attack on Diffie-Hellman\n   algorithm, it is necessary to ……\n\n   a) send public keys by secure email\n   b) keep the private keys secret\n   c) keep the public keys secret\n   d) authenticate the public keys\n\n3) The security of the Diffie-Hellman algorithm is\n   based on the difficulty to ……\n\n   a) Solve a discrete-log equation for large numbers\n   b) Factorize large numbers\n   c) Prevent the Man-in-the-Middle attack\n   d) All of the above\n\n4) The security in the …… algorithm lies in the fact\n   that it is very difficult to calculate discrete\n   logarithms.\n\n   a) Diffie-Hellman\n   b) ElGamal\n   c) RSA\n   d) both a and b\n\n5) Which scheme can be used securely to exchange a\n   secret key between Alice and Bob?\n\n   a) Diffie-Hellman\n   b) RSA\n   c) DES\n   d) both a and b",
+       "q": "Q1\nThe Diffie-Hellman (DH) algorithm computes a public\nkey Y = α^X (mod q), using two parameters q and α\nand a private key X. Let XA and YA be the private\nand public keys for Alice, and XB and YB be the keys\nfor Bob.\n(a) What is the relation between the two parameters\n    q and α?\n(b) Why would Alice and Bob use the DH algorithm?\n(c) Briefly mention how Alice and Bob would use the\n    DH algorithm to do the purpose mentioned in part\n    (b).\n(d) Briefly describe the MitM attack on the DH\n    algorithm. Use a diagram to show the exchanged\n    messages during the attack.\n(e) Briefly state how to prevent the MitM attack.\n(f) Briefly explain why it is difficult to break the\n    DH algorithm analytically. Mention the equation that\n    the attacker must solve to break the algorithm.\n\nQ2\n(1) Compare ElGamal and ECC with RSA.\n(2) On what is the security of each algorithm based?\n(3) Give the equivalent key sizes of symmetric, ECC\n    and RSA.\n\nQ3\n(1) How can users use Diffie-Hellman keys in a key\n    exchange protocol? What is the weakness?\n(2) State the two attacks possible on\n    Diffie-Hellman.\n\nMCQ (5)\n\n1) The …… algorithms are secure because it is extremely\n   difficult to solve a discrete-log equation for large\n   numbers.\n\n   a) RSA and ECC\n   b) ECC and ElGamal\n   c) ElGamal and DH\n   d) DH and RSA\n\n2) To prevent the MitM attack on Diffie-Hellman\n   algorithm, it is necessary to ……\n\n   a) send public keys by secure email\n   b) keep the private keys secret\n   c) keep the public keys secret\n   d) authenticate the public keys\n\n3) The security of the Diffie-Hellman algorithm is\n   based on the difficulty to ……\n\n   a) Solve a discrete-log equation for large numbers\n   b) Factorize large numbers\n   c) Prevent the Man-in-the-Middle attack\n   d) All of the above\n\n4) The security in the …… algorithm lies in the fact\n   that it is very difficult to calculate discrete\n   logarithms.\n\n   a) Diffie-Hellman\n   b) ElGamal\n   c) RSA\n   d) both a and b\n\n5) Which scheme can be used securely to exchange a\n   secret key between Alice and Bob?\n\n   a) Diffie-Hellman\n   b) RSA\n   c) DES\n   d) both a and b",
        "items": [
         {
          "en": "<b>Q1 · (a) Relation:</b>",
@@ -862,6 +938,34 @@ window.SUBJECT={
          "ar": "الـ <bdi dir=\"ltr\">asymmetric</bdi> كـ <bdi dir=\"ltr\">PRNG</bdi> أبطأ، فبيتستخدم لـ <bdi dir=\"ltr\">bit sequence</bdi> قصير زي مفتاح <bdi dir=\"ltr\">(Micali-Schnorr)</bdi>."
         },
         {
+         "en": "<b>Q3 · (1) Key exchange protocols:</b>",
+         "ar": "الـ <bdi dir=\"ltr\">Key exchange protocols</bdi> وأمان الـ <bdi dir=\"ltr\">DH</bdi> — نقطة من السلايدز (مجاتش في امتحان قبل كده). سلايد <bdi dir=\"ltr\">9</bdi>."
+        },
+        {
+         "en": "Users could create random private/public DH keys each time they communicate.",
+         "ar": "مفاتيح جديدة كل مرة."
+        },
+        {
+         "en": "Or create a known private/public DH key and publish it in a directory, to be consulted and used to communicate securely with them.",
+         "ar": "مفتاح ثابت متنشر."
+        },
+        {
+         "en": "Both are vulnerable to the Man-in-the-Middle attack, so authentication of the keys is needed.",
+         "ar": "نفس الحل: <bdi dir=\"ltr\">certificates</bdi> أو <bdi dir=\"ltr\">signatures</bdi>."
+        },
+        {
+         "en": "<b>Q3 (2) Two attacks:</b>",
+         "ar": "سلايد <bdi dir=\"ltr\">10</bdi>."
+        },
+        {
+         "en": "Discrete logarithm attack: solve X = log_α Y (mod q), where Y is the known public key and X the required private key.",
+         "ar": "صعب حسابيًا مع <bdi dir=\"ltr\">q</bdi> كبير."
+        },
+        {
+         "en": "Man-in-the-Middle attack: the attacker builds a shared key with Alice and another with Bob; both exchange encrypted messages through him without knowing.",
+         "ar": "مفيش <bdi dir=\"ltr\">authentication</bdi>."
+        },
+        {
          "en": "<b>MCQ:</b>",
          "ar": "أسئلة الاختيار من الامتحانات اللي فاتت، وجنب كل واحد السنين اللي جه فيها."
         },
@@ -886,7 +990,7 @@ window.SUBJECT={
          "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">16</bdi>. الـ <bdi dir=\"ltr\">RSA</bdi> بيعمل <bdi dir=\"ltr\">key exchange</bdi> (من التطبيقات التلاتة)، والـ <bdi dir=\"ltr\">DH</bdi> معمول للغرض ده."
         }
        ],
-       "cnt": "2 أسئلة مقالي و5 سؤال اختيار",
+       "cnt": "3 أسئلة مقالي و5 سؤال اختيار",
        "lvl": 1
       },
       {
@@ -1096,7 +1200,7 @@ window.SUBJECT={
       {
        "type": "theory",
        "h": "أسئلة النظري والاختيار — الـ Hash والـ MAC",
-       "q": "Q1\nTo check the data integrity when Alice sends a\nmessage to Bob, Alice computes the hash value of the\ndata and transmits both data and hash together to\nBob.\n(a) Is this scheme safe to assure the integrity of\n    the transmitted data? Why?\n(b) Describe how a man in the middle can attack it.\n(c) How can the scheme be made safe?\n(d) State the requirements of a cryptographic hash\n    function.\n\nQ2\nBriefly describe how the Birthday Attack works to\nget a valid digital signature on a forged message.\n\nQ3\nAlice sends Bob Z = M || C(K, M).\n(a) Draw a simple diagram for the generation and the\n    verification of Z.\n(b) What is the importance of the MAC in this\n    message?\n(c) Mention two methods to implement the function C(\n    ).\n(d) Why use a MAC instead of encryption? Is a MAC a\n    digital signature?\n\nQ4\n(1) State the requirements of a MAC and the effort\n    of a brute-force attack on it.\n(2) Why build a MAC from a hash? Describe HMAC.\n(3) What are DAA, CMAC and CCM?\n(4) Compare SHA-1, SHA-256 and SHA-512.\n\nMCQ (16)\n\n1) To check the data integrity when Alice sends a\n   message to Bob, Alice computes the hash value of the\n   data and transmits both data and hash together to\n   Bob. This scheme is unsafe because it is prone to ……\n   attack.\n\n   a) analytical\n   b) MitM\n   c) brute force\n   d) Timing\n\n2) A hash function having “m” bits output is prone to\n   the Birthday attack that has a level of effort\n   proportional to …… This is a/an …… attack.\n\n   a) 2^(m/2), brute force\n   b) 2^(m/2), analytic\n   c) 2^m, brute force\n   d) 2^m, analytic\n\n3) The …… property of the hash function means that it\n   is computationally infeasible to find y != x, with\n   H(y) = H(x).\n\n   a) Weak collision resistant\n   b) One-way\n   c) Strong collision resistant\n   d) Pseudorandomness\n\n4) The Birthday attack is a/an …… attack on the ……\n   function.\n\n   a) brute force, hash\n   b) analytic, MAC\n   c) brute force, MAC\n   d) analytic, hash\n\n5) The …… property of the hash function means that it\n   is computationally infeasible to find any pair “x”\n   and “y” such that H(x) = H(y).\n\n   a) Weak collision resistant\n   b) One-way\n   c) Strong collision resistant\n   d) Pseudorandomness\n\n6) The Birthday attack on a hash function is done by\n   trying to find ……\n\n   a) Any pair of messages “x” and “y” such that H(x) =\n   H(y)\n   b) A message “x” mapping to specific hash value “h”\n   c) A hash function with a very large size of the\n   hash value\n   d) Two different messages “x” and “y” with H(y) =\n   H(x)\n\n7) For any given hash value h, it is computationally\n   infeasible to find a message y such that H(y) = h.\n   Which requirement matches?\n\n   a) One-way property\n   b) Weak collision resistant\n   c) Strong collision resistant\n   d) Pseudo-randomness\n\n8) An attacker tries to find two messages x & y with\n   same hash i.e., H(x) = H(y). This attack is called\n   …… and the value …… determines the strength of the\n   hash code against this attack.\n\n   a) Birthday Attack, 2^(m/2)\n   b) Birthday Attack, 2^m\n   c) Cryptanalytic Attack, 2^(m/2)\n   d) Cryptanalytic Attack, 2^m\n\n9) To combine a valid digital signature with a\n   fabricated message, an attacker has to …… in order\n   to pass the signature verification at the receiver\n   side.\n\n   a) factorize a large prime number\n   b) find a discrete logarithm of a large number\n   c) launch a Birthday Attack\n   d) none of the above\n\n10) For a hash function having an m-bit hash value, the\n   Birthday Attack is expected to find two data blocks\n   with the same hash value within …… attempts.\n\n   a) 2^m\n   b) 2^(m/2)\n   c) 2^(m-1)\n   d) 2^(m+1)\n\n11) The MAC function can be implemented using the HMAC\n   algorithm which uses a hash function …… time(s)\n\n   a) one\n   b) two\n   c) three\n   d) many\n\n12) The MAC function can be implemented using the CMAC\n   algorithm which uses encryption operation(s) ……\n   time(s)\n\n   a) one\n   b) two\n   c) three\n   d) many\n\n13) Using both encryption and MAC provides secrecy and\n   authentication for transmitting messages. It is\n   better to do the encryption …… doing MAC; and to use\n   …… key(s) for encryption and MAC.\n\n   a) after, separate\n   b) before, separate\n   c) after, the same\n   d) before, the same\n\n14) Given a message M, and a private key PR used for\n   asymmetric encryption. What does E(PR, H(M))\n   represent?\n\n   a) message integrity\n   b) digital signature\n   c) message confidentiality\n   d) message authentication code (MAC)\n\n15) What are the cryptographic services offered by E(K,\n   [M || E(PR, H(M))])?\n\n   a) message integrity\n   b) message authentication\n   c) message confidentiality\n   d) both (b) and (c)\n\n16) …… condenses a variable-length message M using a\n   secret key K to a fixed-sized authenticator.\n\n   a) SHA-1\n   b) HMAC\n   c) PRNG\n   d) AES",
+       "q": "Q1\nTo check the data integrity when Alice sends a\nmessage to Bob, Alice computes the hash value of the\ndata and transmits both data and hash together to\nBob.\n(a) Is this scheme safe to assure the integrity of\n    the transmitted data? Why?\n(b) Describe how a man in the middle can attack it.\n(c) How can the scheme be made safe?\n(d) State the requirements of a cryptographic hash\n    function.\n\nQ2\nBriefly describe how the Birthday Attack works to\nget a valid digital signature on a forged message.\n\nQ3\nAlice sends Bob Z = M || C(K, M).\n(a) Draw a simple diagram for the generation and the\n    verification of Z.\n(b) What is the importance of the MAC in this\n    message?\n(c) Mention two methods to implement the function C(\n    ).\n(d) Why use a MAC instead of encryption? Is a MAC a\n    digital signature?\n\nQ4\n(1) State the requirements of a MAC and the effort\n    of a brute-force attack on it.\n(2) Why build a MAC from a hash? Describe HMAC.\n(3) What are DAA, CMAC and CCM?\n(4) Compare SHA-1, SHA-256 and SHA-512.\n\nQ5\n(1) Give other uses of hash functions.\n(2) What are the two approaches to attacking a hash\n    function? What is hash cryptanalysis based on?\n(3) Describe the SHA-512 compression function.\n\nQ6\n(1) List the attacks related to message\n    confidentiality and to message authentication. What\n    are the three types of authenticator?\n(2) Can symmetric encryption provide authentication?\n    Can public-key encryption?\n(3) How are MACs attacked?\n\nMCQ (16)\n\n1) To check the data integrity when Alice sends a\n   message to Bob, Alice computes the hash value of the\n   data and transmits both data and hash together to\n   Bob. This scheme is unsafe because it is prone to ……\n   attack.\n\n   a) analytical\n   b) MitM\n   c) brute force\n   d) Timing\n\n2) A hash function having “m” bits output is prone to\n   the Birthday attack that has a level of effort\n   proportional to …… This is a/an …… attack.\n\n   a) 2^(m/2), brute force\n   b) 2^(m/2), analytic\n   c) 2^m, brute force\n   d) 2^m, analytic\n\n3) The …… property of the hash function means that it\n   is computationally infeasible to find y != x, with\n   H(y) = H(x).\n\n   a) Weak collision resistant\n   b) One-way\n   c) Strong collision resistant\n   d) Pseudorandomness\n\n4) The Birthday attack is a/an …… attack on the ……\n   function.\n\n   a) brute force, hash\n   b) analytic, MAC\n   c) brute force, MAC\n   d) analytic, hash\n\n5) The …… property of the hash function means that it\n   is computationally infeasible to find any pair “x”\n   and “y” such that H(x) = H(y).\n\n   a) Weak collision resistant\n   b) One-way\n   c) Strong collision resistant\n   d) Pseudorandomness\n\n6) The Birthday attack on a hash function is done by\n   trying to find ……\n\n   a) Any pair of messages “x” and “y” such that H(x) =\n   H(y)\n   b) A message “x” mapping to specific hash value “h”\n   c) A hash function with a very large size of the\n   hash value\n   d) Two different messages “x” and “y” with H(y) =\n   H(x)\n\n7) For any given hash value h, it is computationally\n   infeasible to find a message y such that H(y) = h.\n   Which requirement matches?\n\n   a) One-way property\n   b) Weak collision resistant\n   c) Strong collision resistant\n   d) Pseudo-randomness\n\n8) An attacker tries to find two messages x & y with\n   same hash i.e., H(x) = H(y). This attack is called\n   …… and the value …… determines the strength of the\n   hash code against this attack.\n\n   a) Birthday Attack, 2^(m/2)\n   b) Birthday Attack, 2^m\n   c) Cryptanalytic Attack, 2^(m/2)\n   d) Cryptanalytic Attack, 2^m\n\n9) To combine a valid digital signature with a\n   fabricated message, an attacker has to …… in order\n   to pass the signature verification at the receiver\n   side.\n\n   a) factorize a large prime number\n   b) find a discrete logarithm of a large number\n   c) launch a Birthday Attack\n   d) none of the above\n\n10) For a hash function having an m-bit hash value, the\n   Birthday Attack is expected to find two data blocks\n   with the same hash value within …… attempts.\n\n   a) 2^m\n   b) 2^(m/2)\n   c) 2^(m-1)\n   d) 2^(m+1)\n\n11) The MAC function can be implemented using the HMAC\n   algorithm which uses a hash function …… time(s)\n\n   a) one\n   b) two\n   c) three\n   d) many\n\n12) The MAC function can be implemented using the CMAC\n   algorithm which uses encryption operation(s) ……\n   time(s)\n\n   a) one\n   b) two\n   c) three\n   d) many\n\n13) Using both encryption and MAC provides secrecy and\n   authentication for transmitting messages. It is\n   better to do the encryption …… doing MAC; and to use\n   …… key(s) for encryption and MAC.\n\n   a) after, separate\n   b) before, separate\n   c) after, the same\n   d) before, the same\n\n14) Given a message M, and a private key PR used for\n   asymmetric encryption. What does E(PR, H(M))\n   represent?\n\n   a) message integrity\n   b) digital signature\n   c) message confidentiality\n   d) message authentication code (MAC)\n\n15) What are the cryptographic services offered by E(K,\n   [M || E(PR, H(M))])?\n\n   a) message integrity\n   b) message authentication\n   c) message confidentiality\n   d) both (b) and (c)\n\n16) …… condenses a variable-length message M using a\n   secret key K to a fixed-sized authenticator.\n\n   a) SHA-1\n   b) HMAC\n   c) PRNG\n   d) AES",
        "items": [
         {
          "en": "<b>Q1 · (a) Not safe:</b>",
@@ -1259,6 +1363,78 @@ window.SUBJECT={
          "ar": "الـ <bdi dir=\"ltr\">SHA-2</bdi> نزل سنة <bdi dir=\"ltr\">2002</bdi>، والـ <bdi dir=\"ltr\">SHA-3</bdi> سنة <bdi dir=\"ltr\">2015</bdi>، والـ <bdi dir=\"ltr\">MD5</bdi> والـ <bdi dir=\"ltr\">SHA-0</bdi> اتكسروا."
         },
         {
+         "en": "<b>Q5 · (1) Other uses:</b>",
+         "ar": "استخدامات الـ <bdi dir=\"ltr\">Hash</bdi> التانية وأمانه والـ <bdi dir=\"ltr\">SHA-512</bdi> — نقطة من السلايدز (مجاتش في امتحان قبل كده). سلايدات <bdi dir=\"ltr\">7</bdi> و<bdi dir=\"ltr\">12</bdi>."
+        },
+        {
+         "en": "One-way password file: the OS stores the hash of the password, not the password itself.",
+         "ar": "لو الملف اتسرق الباسوردات مش باينة."
+        },
+        {
+         "en": "Intrusion and virus detection: keep H(F) for each file and secure the hash values; a changed file gives a different hash.",
+         "ar": "بتقارن الـ <bdi dir=\"ltr\">hash</bdi> بعدين."
+        },
+        {
+         "en": "Pseudorandom function (PRF) or pseudorandom number generator (PRNG).",
+         "ar": "الـ <bdi dir=\"ltr\">hash</bdi> بيطلع شكله <bdi dir=\"ltr\">random</bdi>."
+        },
+        {
+         "en": "<b>Q5 (2) Security:</b>",
+         "ar": "سلايدات <bdi dir=\"ltr\">9</bdi> و<bdi dir=\"ltr\">12</bdi> و<bdi dir=\"ltr\">13</bdi>."
+        },
+        {
+         "en": "Brute force: the strength depends only on the hash length (preimage 2^m, collision 2^(m/2)); cryptanalysis: exploit logical weaknesses of the algorithm.",
+         "ar": "الطول <bdi dir=\"ltr\">128 bit</bdi> مش كفاية، و<bdi dir=\"ltr\">160</bdi> مشكوك فيه."
+        },
+        {
+         "en": "Hash functions use an iterative structure that processes the message in blocks (including the length); cryptanalytic attacks are faster than exhaustive search and focus on collisions in the function f.",
+         "ar": "الـ <bdi dir=\"ltr\">f</bdi> هي الـ <bdi dir=\"ltr\">compression function</bdi>."
+        },
+        {
+         "en": "<b>Q5 (3) SHA-512:</b>",
+         "ar": "سلايدات <bdi dir=\"ltr\">17</bdi> و<bdi dir=\"ltr\">18</bdi>."
+        },
+        {
+         "en": "The compression function F is the heart of SHA: the message is processed in 1024-bit blocks, F has 80 rounds, and \"+\" is word-by-word addition mod 2^64.",
+         "ar": "الـ <bdi dir=\"ltr\">digest</bdi> طوله <bdi dir=\"ltr\">512 bit</bdi>."
+        },
+        {
+         "en": "<b>Q6 · (1) Requirements:</b>",
+         "ar": "متطلبات أمان الرسالة والتشفير كـ <bdi dir=\"ltr\">authentication</bdi> — نقطة من السلايدز (مجاتش في امتحان قبل كده). سلايد <bdi dir=\"ltr\">4</bdi>."
+        },
+        {
+         "en": "Confidentiality attacks: disclosure (reading the contents) and traffic analysis.",
+         "ar": "دول بيتحلّوا بالتشفير."
+        },
+        {
+         "en": "Authentication attacks: masquerade, content modification, sequence modification, timing modification, source repudiation and destination repudiation.",
+         "ar": "دول بيتحلّوا بالـ <bdi dir=\"ltr\">authentication</bdi> والتوقيع."
+        },
+        {
+         "en": "Authenticators: a hash function, message encryption, or a message authentication code (MAC).",
+         "ar": "تلات أنواع."
+        },
+        {
+         "en": "<b>Q6 (2) Encryption as authentication:</b>",
+         "ar": "سلايدات <bdi dir=\"ltr\">5</bdi> و<bdi dir=\"ltr\">6</bdi>."
+        },
+        {
+         "en": "Symmetric: yes; the receiver knows the sender created it (only they share the key) and the content was not altered.",
+         "ar": "بشرط يقدر يعرف الرسالة المتلخبطة."
+        },
+        {
+         "en": "Public-key: encrypting with the receiver's public key gives no confidence of the sender. Signing with the sender's private key then encrypting with the receiver's public key gives secrecy and authentication, at the cost of two public-key uses.",
+         "ar": "ده نفس <bdi dir=\"ltr\">Z = E(PUb, E(PRa, X))</bdi>."
+        },
+        {
+         "en": "<b>Q6 (3) Attacks on MACs:</b>",
+         "ar": "سلايدات <bdi dir=\"ltr\">13</bdi> و<bdi dir=\"ltr\">14</bdi>."
+        },
+        {
+         "en": "Brute force on the key space or on the MAC value, with effort min(2^k, 2^m); cryptanalysis exploits a property of the algorithm. An ideal MAC needs cryptanalytic effort ≥ brute-force effort.",
+         "ar": "الـ <bdi dir=\"ltr\">MAC</bdi> لازم <bdi dir=\"ltr\">128 bit</bdi> على الأقل، و<bdi dir=\"ltr\">160</bdi> أحسن."
+        },
+        {
          "en": "<b>MCQ:</b>",
          "ar": "أسئلة الاختيار من الامتحانات اللي فاتت، وجنب كل واحد السنين اللي جه فيها."
         },
@@ -1327,7 +1503,7 @@ window.SUBJECT={
          "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">23</bdi>. ده تعريف الـ <bdi dir=\"ltr\">MAC</bdi> (سلايد <bdi dir=\"ltr\">11</bdi>)، والـ <bdi dir=\"ltr\">HMAC</bdi> هو الـ <bdi dir=\"ltr\">MAC</bdi> الوحيد في الاختيارات."
         }
        ],
-       "cnt": "4 أسئلة مقالي و16 سؤال اختيار",
+       "cnt": "6 أسئلة مقالي و16 سؤال اختيار",
        "lvl": 1
       },
       {
@@ -1519,7 +1695,7 @@ window.SUBJECT={
       {
        "type": "theory",
        "h": "أسئلة النظري والاختيار — التوقيع والمفاتيح",
-       "q": "Q1\n(1) Why is a digital signature needed beyond message\n    authentication? State its properties and\n    requirements.\n(2) What is a direct digital signature? In what\n    order are signing and encryption done?\n(3) Describe DSS and DSA.\n\nQ2\nIn a simple scheme for key sharing, Alice sends to\nBob her public key PUa and identity IDa. Next, Bob\ngenerates a random session key Ks and sends it to\nAlice encrypted by PUa.\n(a) How would Alice extract the session key?\n(b) What is the problem with this simple scheme?\n(c) What is the name of the attack on the given\n    scheme? Describe it.\n(d) Public announcement (e.g. posting to news groups\n    or email list) is another simple way to distribute\n    public keys. Is this method secure? Why, or why not?\n(e) How does a public-key certificate solve the\n    problem?\n\nQ3\n(1) A and B know each other's public keys. Write the\n    four steps that distribute a secret key with\n    confidentiality and authentication.\n(2) What is the importance of N1 and N2?\n(3) List the four ways to distribute public keys\n    with the weakness of each.\n(4) Describe X.509 certificates: fields, versions\n    and revocation.\n\nMCQ (7)\n\n1) Key distribution through a public-key authority is\n   …… but it …… real-time access to a directory when\n   keys are needed.\n\n   a) safe, does not require\n   b) safe, requires\n   c) vulnerable, requires\n   d) vulnerable, does not require\n\n2) Key distribution through public-key certificates is\n   …… It …… real-time access to a directory when keys\n   are needed.\n\n   a) safe, does not require\n   b) safe, requires\n   c) vulnerable, requires\n   d) vulnerable, does not require\n\n3) To verify Bob’s certificate, Alice must know the ……\n   key of Bob’s CA. It is impossible to know keys for\n   all CAs in the world; therefore, CAs make …… for\n   each other.\n\n   a) private, cross certification\n   b) private, revocation\n   c) public, cross certification\n   d) public, revocation\n\n4) Using public key certificates prevents the …… attack\n   when sending …… keys.\n\n   a) brute force, public\n   b) MitM, public\n   c) brute force, master\n   d) MitM, master\n\n5) All contents of a public key certificate are signed\n   by the …… key of a certificate authority. It can be\n   verified by anyone who knows the …… key of the\n   authority.\n\n   a) public, public\n   b) private, public\n   c) private, public\n   d) private, private\n\n6) …… schemes require both parties to share a common\n   secret key. Often secure system failures are due to\n   a ……\n\n   a) symmetric, weak encryption algorithm\n   b) public-key, weak encryption algorithm\n   c) public-key, break in the key distribution scheme\n   d) symmetric, break in the key distribution scheme\n\n7) To include more data in the public-key certificate,\n   version 2 added ……, and version 3 added ……\n\n   a) more fields, more fields\n   b) extensions, more fields\n   c) more fields, extensions\n   d) extensions, extensions",
+       "q": "Q1\n(1) Why is a digital signature needed beyond message\n    authentication? State its properties and\n    requirements.\n(2) What is a direct digital signature? In what\n    order are signing and encryption done?\n(3) Describe DSS and DSA.\n\nQ2\nIn a simple scheme for key sharing, Alice sends to\nBob her public key PUa and identity IDa. Next, Bob\ngenerates a random session key Ks and sends it to\nAlice encrypted by PUa.\n(a) How would Alice extract the session key?\n(b) What is the problem with this simple scheme?\n(c) What is the name of the attack on the given\n    scheme? Describe it.\n(d) Public announcement (e.g. posting to news groups\n    or email list) is another simple way to distribute\n    public keys. Is this method secure? Why, or why not?\n(e) How does a public-key certificate solve the\n    problem?\n\nQ3\n(1) A and B know each other's public keys. Write the\n    four steps that distribute a secret key with\n    confidentiality and authentication.\n(2) What is the importance of N1 and N2?\n(3) List the four ways to distribute public keys\n    with the weakness of each.\n(4) Describe X.509 certificates: fields, versions\n    and revocation.\n\nQ4\n(1) Draw the digital signature model.\n(2) Compare the RSA approach and the DSS approach to\n    digital signatures.\n(3) How is an X.509 certificate created and\n    verified? How can a user obtain one?\n(4) What are X.509 v3 extensions?\n(5) What is a PKI? Name its elements.\n\nMCQ (7)\n\n1) Key distribution through a public-key authority is\n   …… but it …… real-time access to a directory when\n   keys are needed.\n\n   a) safe, does not require\n   b) safe, requires\n   c) vulnerable, requires\n   d) vulnerable, does not require\n\n2) Key distribution through public-key certificates is\n   …… It …… real-time access to a directory when keys\n   are needed.\n\n   a) safe, does not require\n   b) safe, requires\n   c) vulnerable, requires\n   d) vulnerable, does not require\n\n3) To verify Bob’s certificate, Alice must know the ……\n   key of Bob’s CA. It is impossible to know keys for\n   all CAs in the world; therefore, CAs make …… for\n   each other.\n\n   a) private, cross certification\n   b) private, revocation\n   c) public, cross certification\n   d) public, revocation\n\n4) Using public key certificates prevents the …… attack\n   when sending …… keys.\n\n   a) brute force, public\n   b) MitM, public\n   c) brute force, master\n   d) MitM, master\n\n5) All contents of a public key certificate are signed\n   by the …… key of a certificate authority. It can be\n   verified by anyone who knows the …… key of the\n   authority.\n\n   a) public, public\n   b) private, public\n   c) private, public\n   d) private, private\n\n6) …… schemes require both parties to share a common\n   secret key. Often secure system failures are due to\n   a ……\n\n   a) symmetric, weak encryption algorithm\n   b) public-key, weak encryption algorithm\n   c) public-key, break in the key distribution scheme\n   d) symmetric, break in the key distribution scheme\n\n7) To include more data in the public-key certificate,\n   version 2 added ……, and version 3 added ……\n\n   a) more fields, more fields\n   b) extensions, more fields\n   c) more fields, extensions\n   d) extensions, extensions",
        "items": [
         {
          "en": "<b>Q1 · (1) Need and requirements:</b>",
@@ -1658,6 +1834,74 @@ window.SUBJECT={
          "ar": "الـ <bdi dir=\"ltr\">CRL</bdi> والـ <bdi dir=\"ltr\">cross certification</bdi> بييجوا <bdi dir=\"ltr\">MCQ</bdi>."
         },
         {
+         "en": "<b>Q4 · (1) DS model:</b>",
+         "ar": "الـ <bdi dir=\"ltr\">DS model</bdi>، والـ <bdi dir=\"ltr\">DSS</bdi> مقابل الـ <bdi dir=\"ltr\">RSA</bdi>، والـ <bdi dir=\"ltr\">PKI</bdi> — نقطة من السلايدز (مجاتش في امتحان قبل كده). السلايد ده صورة بس، والكلام ده من كتاب <bdi dir=\"ltr\">Stallings</bdi>."
+        },
+        {
+         "en": "Bob: message → hash → sign with Bob's private key → message + signature. Alice: verify the signature with Bob's public key → valid or not valid.",
+         "ar": "التوقيع بالـ <bdi dir=\"ltr\">private</bdi> والتحقق بالـ <bdi dir=\"ltr\">public</bdi>."
+        },
+        {
+         "en": "<b>Q4 (2) RSA vs DSS:</b>",
+         "ar": "السلايد ده صورة بس، والكلام ده من كتاب <bdi dir=\"ltr\">Stallings</bdi>."
+        },
+        {
+         "en": "RSA approach: the hash is encrypted with the sender's private key; the receiver decrypts it with the sender's public key and compares it with the hash he computes.",
+         "ar": "بيستخدم تشفير."
+        },
+        {
+         "en": "DSS approach: the hash, a random number k for this signature, the sender's private key and a global public key PU_G give a signature of two parts, s and r. The verifier uses the hash, s, r, the sender's public key and PU_G to compute a value that must equal r.",
+         "ar": "مفيش تشفير، وده سبب إنه للتوقيع بس."
+        },
+        {
+         "en": "<b>Q4 (3) X.509 certificate:</b>",
+         "ar": "سلايدات <bdi dir=\"ltr\">16</bdi> و<bdi dir=\"ltr\">17</bdi> و<bdi dir=\"ltr\">20</bdi>."
+        },
+        {
+         "en": "The CA hashes the unsigned certificate (user ID, user public key …) and encrypts the hash with its private key; anyone verifies it with the CA's public key.",
+         "ar": "نفس رسمة سؤال <bdi dir=\"ltr\">2026</bdi> س<bdi dir=\"ltr\">6</bdi>."
+        },
+        {
+         "en": "Certificates are unforgeable, so they can be placed in a directory without special protection or sent directly to other users; then B trusts that messages encrypted with A's public key are secret and messages signed with A's private key are unforgeable.",
+         "ar": "مفيش احتياج لحماية الـ <bdi dir=\"ltr\">directory</bdi>."
+        },
+        {
+         "en": "X.509 is part of the CCITT X.500 directory standards; algorithms are not standardised but RSA is recommended.",
+         "ar": "معلومة <bdi dir=\"ltr\">MCQ</bdi>."
+        },
+        {
+         "en": "<b>Q4 (4) v3 extensions:</b>",
+         "ar": "سلايدات <bdi dir=\"ltr\">22</bdi> و<bdi dir=\"ltr\">23</bdi>."
+        },
+        {
+         "en": "Extra information (email/URL, policy details, usage constraints) is added by a general extension method: extension identifier, criticality indicator and extension value.",
+         "ar": "تلات أجزاء لكل <bdi dir=\"ltr\">extension</bdi>."
+        },
+        {
+         "en": "Groups: key and policy information, subject and issuer attributes (alternative names), and certification path constraints.",
+         "ar": "تلات مجموعات."
+        },
+        {
+         "en": "<b>Q4 (5) PKI:</b>",
+         "ar": "السلايد ده صورة بس، والكلام ده من كتاب <bdi dir=\"ltr\">Stallings</bdi>."
+        },
+        {
+         "en": "A PKI is the hardware, software, people, policies and procedures needed to create, manage, store, distribute and revoke certificates based on asymmetric cryptography.",
+         "ar": "البنية اللي حوالين الـ <bdi dir=\"ltr\">certificates</bdi>."
+        },
+        {
+         "en": "Elements: end entity, certification authority (CA), registration authority (RA), CRL issuer and repository.",
+         "ar": "خمس عناصر."
+        },
+        {
+         "en": "<b>Q4 Key management basics:</b>",
+         "ar": "سلايدات <bdi dir=\"ltr\">2</bdi> و<bdi dir=\"ltr\">4</bdi> و<bdi dir=\"ltr\">5</bdi>."
+        },
+        {
+         "en": "Public-key systems are too slow for data, so they are used to encrypt secret keys for distribution; frequent key changes limit the data exposed if a key is learned.",
+         "ar": "الـ <bdi dir=\"ltr\">session key</bdi> للبيانات، والـ <bdi dir=\"ltr\">master key</bdi> لتشفير الـ <bdi dir=\"ltr\">session keys</bdi>."
+        },
+        {
          "en": "<b>MCQ:</b>",
          "ar": "أسئلة الاختيار من الامتحانات اللي فاتت، وجنب كل واحد السنين اللي جه فيها."
         },
@@ -1690,7 +1934,7 @@ window.SUBJECT={
          "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">25</bdi>. الـ <bdi dir=\"ltr\">v2</bdi> زوّد حقلين <bdi dir=\"ltr\">(unique identifiers)</bdi>، والـ <bdi dir=\"ltr\">v3</bdi> زوّد <bdi dir=\"ltr\">extensions</bdi>."
         }
        ],
-       "cnt": "3 أسئلة مقالي و7 سؤال اختيار",
+       "cnt": "4 أسئلة مقالي و7 سؤال اختيار",
        "lvl": 1
       },
       {
@@ -1735,7 +1979,7 @@ window.SUBJECT={
       {
        "type": "theory",
        "h": "أسئلة النظري والاختيار — الـ SSL",
-       "q": "Q1\nBriefly explain the importance of the following\nprotocols and draw a simple diagram to show their\nposition in the 5-layers network model.\n(a) The SSL handshake protocol.\n(b) The SSL record protocol.\n(c) The SSL alert protocol.\n(d) What is the importance of the HELLO messages?\n\nQ2\n(1) Distinguish between an SSL connection and an SSL\n    session.\n(2) What does the Change Cipher Spec protocol do?\n(3) How are the 6 secrets produced? Name them.\n(4) How does TLS differ from SSLv3? How does HTTPS\n    work?\n\nMCQ (13)\n\n1) In the SSL …… protocol, a one-time master secret of\n   48 bytes is exchanged between a client and a server.\n   For encryption and MAC, both client and server must\n   generate 6 secrets by …… the one-time master secret.\n\n   a) record, hashing\n   b) record, encrypting\n   c) handshake, hashing\n   d) handshake, encrypting\n\n2) The SSL …… protocol sends a single message that\n   causes pending state to become current hence\n   updating the SSL session.\n\n   a) Record\n   b) Handshake\n   c) Alert\n   d) Change Cipher Spec\n\n3) HTTPS is used for web security by inserting the SSL\n   record protocol between the …… layer and the\n   transport layer. It uses …… protocol to exchange\n   messages between a client and a server.\n\n   a) network, TCP\n   b) network, UDP\n   c) application, TCP\n   d) application, UDP\n\n4) In the SSL protocol a one-time master secret of ……\n   bytes is exchanged. From this master secret both\n   client and server must generate the required ……\n   secrets for encryption and MAC.\n\n   a) 48, 4\n   b) 48, 6\n   c) 96, 4\n   d) 96, 6\n\n5) In the SSL protocol, cryptographic parameters are\n   defined by the …… protocol and the encryptions are\n   done by the …… protocol\n\n   a) Change Cipher Spec, Record\n   b) Handshake, Record\n   c) Handshake, Alert\n   d) Alert, Change Cipher Spec\n\n6) HTTPS is used for web security by inserting the SSL\n   protocol …… the transport layer. It uses the ……\n   protocol to exchange messages.\n\n   a) before, TCP\n   b) before, UDP\n   c) above, TCP\n   d) above, UDP\n\n7) Which of the following conditions represent a fatal\n   alert in the SSL alert protocol?\n\n   a) no certificate\n   b) bad record MAC\n   c) certificate expired\n   d) all the above\n\n8) A one-time 48-byte secret value is generated using\n   secure key exchange. This value is used to generate\n   …… secret keys for encryption and ……\n\n   a) (2, hash)\n   b) (2, MAC)\n   c) (6, hash)\n   d) (6, MAC)\n\n9) …… is the security protocol used in the network\n   layer of the TCP/IP protocol stack.\n\n   a) Kerberos\n   b) S/MIME\n   c) IPSec\n   d) SSL\n\n10) The SSL protocol suite includes …… protocols\n   arranged in …… layer(s).\n\n   a) (2,1)\n   b) (4,1)\n   c) (2,2)\n   d) (4,2)\n\n11) In the SSL protocol suite, the …… protocol defines a\n   set of cryptographic parameters in an SSL ……\n\n   a) record, session\n   b) handshake, session\n   c) record, connection\n   d) handshake, connection\n\n12) In the SSL protocol, establishing security\n   capabilities including session ID, cipher suite,\n   etc. is done in the …… messages of the …… protocol.\n\n   a) finished, record\n   b) finished, handshake\n   c) hello, record\n   d) hello, handshake\n\n13) …… protocol is the combination of …… protocols to\n   secure communications between browser and server.\n\n   a) IPsec, HTTP and SSL/TLS\n   b) HTTPS, HTTP and SSL/TLS\n   c) IPsec, S/MIME and SMTP\n   d) HTTPS, S/MIME and SMTP",
+       "q": "Q1\nBriefly explain the importance of the following\nprotocols and draw a simple diagram to show their\nposition in the 5-layers network model.\n(a) The SSL handshake protocol.\n(b) The SSL record protocol.\n(c) The SSL alert protocol.\n(d) What is the importance of the HELLO messages?\n\nQ2\n(1) Distinguish between an SSL connection and an SSL\n    session.\n(2) What does the Change Cipher Spec protocol do?\n(3) How are the 6 secrets produced? Name them.\n(4) How does TLS differ from SSLv3? How does HTTPS\n    work?\n\nQ3\n(1) What are the threats to the Web?\n(2) Compare the three approaches to Web traffic\n    security and their position in the TCP/IP stack.\n\nMCQ (13)\n\n1) In the SSL …… protocol, a one-time master secret of\n   48 bytes is exchanged between a client and a server.\n   For encryption and MAC, both client and server must\n   generate 6 secrets by …… the one-time master secret.\n\n   a) record, hashing\n   b) record, encrypting\n   c) handshake, hashing\n   d) handshake, encrypting\n\n2) The SSL …… protocol sends a single message that\n   causes pending state to become current hence\n   updating the SSL session.\n\n   a) Record\n   b) Handshake\n   c) Alert\n   d) Change Cipher Spec\n\n3) HTTPS is used for web security by inserting the SSL\n   record protocol between the …… layer and the\n   transport layer. It uses …… protocol to exchange\n   messages between a client and a server.\n\n   a) network, TCP\n   b) network, UDP\n   c) application, TCP\n   d) application, UDP\n\n4) In the SSL protocol a one-time master secret of ……\n   bytes is exchanged. From this master secret both\n   client and server must generate the required ……\n   secrets for encryption and MAC.\n\n   a) 48, 4\n   b) 48, 6\n   c) 96, 4\n   d) 96, 6\n\n5) In the SSL protocol, cryptographic parameters are\n   defined by the …… protocol and the encryptions are\n   done by the …… protocol\n\n   a) Change Cipher Spec, Record\n   b) Handshake, Record\n   c) Handshake, Alert\n   d) Alert, Change Cipher Spec\n\n6) HTTPS is used for web security by inserting the SSL\n   protocol …… the transport layer. It uses the ……\n   protocol to exchange messages.\n\n   a) before, TCP\n   b) before, UDP\n   c) above, TCP\n   d) above, UDP\n\n7) Which of the following conditions represent a fatal\n   alert in the SSL alert protocol?\n\n   a) no certificate\n   b) bad record MAC\n   c) certificate expired\n   d) all the above\n\n8) A one-time 48-byte secret value is generated using\n   secure key exchange. This value is used to generate\n   …… secret keys for encryption and ……\n\n   a) (2, hash)\n   b) (2, MAC)\n   c) (6, hash)\n   d) (6, MAC)\n\n9) …… is the security protocol used in the network\n   layer of the TCP/IP protocol stack.\n\n   a) Kerberos\n   b) S/MIME\n   c) IPSec\n   d) SSL\n\n10) The SSL protocol suite includes …… protocols\n   arranged in …… layer(s).\n\n   a) (2,1)\n   b) (4,1)\n   c) (2,2)\n   d) (4,2)\n\n11) In the SSL protocol suite, the …… protocol defines a\n   set of cryptographic parameters in an SSL ……\n\n   a) record, session\n   b) handshake, session\n   c) record, connection\n   d) handshake, connection\n\n12) In the SSL protocol, establishing security\n   capabilities including session ID, cipher suite,\n   etc. is done in the …… messages of the …… protocol.\n\n   a) finished, record\n   b) finished, handshake\n   c) hello, record\n   d) hello, handshake\n\n13) …… protocol is the combination of …… protocols to\n   secure communications between browser and server.\n\n   a) IPsec, HTTP and SSL/TLS\n   b) HTTPS, HTTP and SSL/TLS\n   c) IPsec, S/MIME and SMTP\n   d) HTTPS, S/MIME and SMTP",
        "items": [
         {
          "en": "<b>Q1 · (a) Handshake:</b>",
@@ -1822,6 +2066,42 @@ window.SUBJECT={
          "ar": "الـ <bdi dir=\"ltr\">HTTP client</bdi> هو نفسه الـ <bdi dir=\"ltr\">TLS client</bdi>."
         },
         {
+         "en": "<b>Q3 · (1) Threats:</b>",
+         "ar": "الـ <bdi dir=\"ltr\">Web security</bdi> والطرق التلاتة لحمايته — نقطة من السلايدز (مجاتش في امتحان قبل كده). سلايد <bdi dir=\"ltr\">2</bdi>، والتفاصيل من جدول الكتاب."
+        },
+        {
+         "en": "Integrity: modification of user data or messages in transit; countermeasure: cryptographic checksums.",
+         "ar": "الـ <bdi dir=\"ltr\">MAC</bdi>."
+        },
+        {
+         "en": "Confidentiality: eavesdropping and theft of information from server or client; countermeasure: encryption and Web proxies.",
+         "ar": "التشفير."
+        },
+        {
+         "en": "Denial of service: killing user threads, flooding the machine, filling disk or memory; difficult to prevent.",
+         "ar": "مفيش حل كامل."
+        },
+        {
+         "en": "Authentication: impersonation of legitimate users and data forgery; countermeasure: cryptographic techniques.",
+         "ar": "التوقيع والـ <bdi dir=\"ltr\">certificates</bdi>."
+        },
+        {
+         "en": "<b>Q3 (2) Three approaches:</b>",
+         "ar": "السلايد ده صورة بس، والكلام ده من كتاب <bdi dir=\"ltr\">Stallings</bdi>."
+        },
+        {
+         "en": "Network level: IPsec under TCP; transparent to end users and applications and general-purpose.",
+         "ar": "بيحمي كل الـ <bdi dir=\"ltr\">traffic</bdi>."
+        },
+        {
+         "en": "Transport level: SSL/TLS just above TCP; can be part of the protocol suite or embedded in packages such as browsers.",
+         "ar": "ده موضوع الشابتر."
+        },
+        {
+         "en": "Application level: security built into the application itself (e.g. Kerberos, S/MIME, PGP), tailored to its needs.",
+         "ar": "لكل تطبيق لوحده."
+        },
+        {
          "en": "<b>MCQ:</b>",
          "ar": "أسئلة الاختيار من الامتحانات اللي فاتت، وجنب كل واحد السنين اللي جه فيها."
         },
@@ -1878,7 +2158,7 @@ window.SUBJECT={
          "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">27</bdi>. الـ <bdi dir=\"ltr\">HTTPS</bdi> هو <bdi dir=\"ltr\">HTTP + SSL/TLS</bdi>."
         }
        ],
-       "cnt": "2 أسئلة مقالي و13 سؤال اختيار",
+       "cnt": "3 أسئلة مقالي و13 سؤال اختيار",
        "lvl": 1
       },
       {
@@ -2116,7 +2396,7 @@ window.SUBJECT={
       {
        "type": "theory",
        "h": "أسئلة النظري والاختيار — الـ Firewalls",
-       "q": "Q1\n(1) Describe the four types of firewalls.\n(2) What is the difference between an\n    application-level gateway and a circuit-level\n    gateway?\n(3) What is a bastion host? What are host-based and\n    personal firewalls?\n\nQ2\n(1) What is a VPN? Which protocol is commonly used?\n(2) Describe the distributed firewall configuration.\n(3) List the firewall topologies.\n\nMCQ (13)\n\n1) The …… firewall must implement the code for every\n   specific supported higher-level protocol\n   (application).\n\n   a) packet filter\n   b) stateful inspection\n   c) circuit-level proxy\n   d) application proxy\n\n2) A virtual private network (VPN) allows secure\n   connection through the Internet by providing both ……\n   and …… encryption at the higher protocol layers.\n\n   a) authentication, symmetric\n   b) data integrity, symmetric\n   c) authentication, public key\n   d) data integrity, public key\n\n3) A VPN allows secure connection through the Internet\n   by providing both authentication and …… encryption\n   at the …… protocol layers.\n\n   a) symmetric, lower\n   b) symmetric, higher\n   c) public-key, lower\n   d) public-key, higher\n\n4) The …… firewall keeps a direct transport layer\n   connection through the firewall between a client in\n   the protected network and a server in the external\n   network.\n\n   a) packet filter\n   b) application proxy\n   c) circuit-level proxy\n   d) all of the above\n\n5) The …… firewall keeps a direct transport layer\n   connection through the firewall between a client in\n   the protected network and a server in the external\n   network.\n\n   a) packet filter\n   b) stateful inspection\n   c) circuit-level proxy\n   d) both a and b\n\n6) The …… firewall keeps a direct transport layer\n   connection through the firewall …\n\n   a) application proxy\n   b) circuit proxy\n   c) packet filter\n   d) all the above\n\n7) The …… firewall does not break the transport\n   connection between an internal client and an\n   external server into two separate transport\n   connections.\n\n   a) packet filter\n   b) application-level proxy\n   c) circuit-level proxy\n   d) both (b) and (c)\n\n8) In a dual-homed bastion host firewall configuration\n   the packet filtering router forwards each incoming\n   packet to the …… host. If the packet filtering\n   router is compromised, an intruder …… easily access\n   the internal private network hosts.\n\n   a) bastion, can\n   b) bastion, cannot\n   c) destination, can\n   d) destination, cannot\n\n9) A VPN uses encryption and …… to provide a secure\n   connection through the Internet. The most common\n   protocol mechanism used for this purpose is ……\n\n   a) authentication, IPSec\n   b) data integrity, IPSec\n   c) authentication, SSL\n   d) data integrity, SSL\n\n10) In the …… firewall, separate agents are needed to be\n   able to communicate with the Web, Email, and FTP\n   servers.\n\n   a) packet filter\n   b) application-level proxy\n   c) circuit-level proxy\n   d) both (b) and (c)\n\n11) A DMZ network in a firewall configuration contains\n   ……\n\n   a) Web servers\n   b) database servers\n   c) application servers\n   d) both (a) and (b)\n\n12) The single-homed bastion host configuration contains\n   two firewalls, a packet-filter in the ……, and a\n   proxy server in the ……\n\n   a) information server, bastion host\n   b) information server, edge router\n   c) edge router, bastion host\n   d) bastion host, edge router\n\n13) In the ……-homed bastion host firewall configuration,\n   if an intruder compromises the ……, he can by-pass\n   the bastion host.\n\n   a) double, packet-filtering router\n   b) double, information server\n   c) single, packet-filtering router\n   d) single, information server",
+       "q": "Q1\n(1) Describe the four types of firewalls.\n(2) What is the difference between an\n    application-level gateway and a circuit-level\n    gateway?\n(3) What is a bastion host? What are host-based and\n    personal firewalls?\n\nQ2\n(1) What is a VPN? Which protocol is commonly used?\n(2) Describe the distributed firewall configuration.\n(3) List the firewall topologies.\n\nQ3\n(1) Why are firewalls needed? State their\n    capabilities and limitations.\n(2) State the strengths and weaknesses of packet\n    filters. How are their rules applied?\n(3) Give three attacks on packet filters with the\n    countermeasure of each.\n(4) What does the connection state table of a\n    stateful firewall hold? What is a personal firewall?\n\nMCQ (13)\n\n1) The …… firewall must implement the code for every\n   specific supported higher-level protocol\n   (application).\n\n   a) packet filter\n   b) stateful inspection\n   c) circuit-level proxy\n   d) application proxy\n\n2) A virtual private network (VPN) allows secure\n   connection through the Internet by providing both ……\n   and …… encryption at the higher protocol layers.\n\n   a) authentication, symmetric\n   b) data integrity, symmetric\n   c) authentication, public key\n   d) data integrity, public key\n\n3) A VPN allows secure connection through the Internet\n   by providing both authentication and …… encryption\n   at the …… protocol layers.\n\n   a) symmetric, lower\n   b) symmetric, higher\n   c) public-key, lower\n   d) public-key, higher\n\n4) The …… firewall keeps a direct transport layer\n   connection through the firewall between a client in\n   the protected network and a server in the external\n   network.\n\n   a) packet filter\n   b) application proxy\n   c) circuit-level proxy\n   d) all of the above\n\n5) The …… firewall keeps a direct transport layer\n   connection through the firewall between a client in\n   the protected network and a server in the external\n   network.\n\n   a) packet filter\n   b) stateful inspection\n   c) circuit-level proxy\n   d) both a and b\n\n6) The …… firewall keeps a direct transport layer\n   connection through the firewall …\n\n   a) application proxy\n   b) circuit proxy\n   c) packet filter\n   d) all the above\n\n7) The …… firewall does not break the transport\n   connection between an internal client and an\n   external server into two separate transport\n   connections.\n\n   a) packet filter\n   b) application-level proxy\n   c) circuit-level proxy\n   d) both (b) and (c)\n\n8) In a dual-homed bastion host firewall configuration\n   the packet filtering router forwards each incoming\n   packet to the …… host. If the packet filtering\n   router is compromised, an intruder …… easily access\n   the internal private network hosts.\n\n   a) bastion, can\n   b) bastion, cannot\n   c) destination, can\n   d) destination, cannot\n\n9) A VPN uses encryption and …… to provide a secure\n   connection through the Internet. The most common\n   protocol mechanism used for this purpose is ……\n\n   a) authentication, IPSec\n   b) data integrity, IPSec\n   c) authentication, SSL\n   d) data integrity, SSL\n\n10) In the …… firewall, separate agents are needed to be\n   able to communicate with the Web, Email, and FTP\n   servers.\n\n   a) packet filter\n   b) application-level proxy\n   c) circuit-level proxy\n   d) both (b) and (c)\n\n11) A DMZ network in a firewall configuration contains\n   ……\n\n   a) Web servers\n   b) database servers\n   c) application servers\n   d) both (a) and (b)\n\n12) The single-homed bastion host configuration contains\n   two firewalls, a packet-filter in the ……, and a\n   proxy server in the ……\n\n   a) information server, bastion host\n   b) information server, edge router\n   c) edge router, bastion host\n   d) bastion host, edge router\n\n13) In the ……-homed bastion host firewall configuration,\n   if an intruder compromises the ……, he can by-pass\n   the bastion host.\n\n   a) double, packet-filtering router\n   b) double, information server\n   c) single, packet-filtering router\n   d) single, information server",
        "items": [
         {
          "en": "<b>Q1 · (1) Types:</b>",
@@ -2183,6 +2463,62 @@ window.SUBJECT={
          "ar": "سبع <bdi dir=\"ltr\">topologies</bdi>."
         },
         {
+         "en": "<b>Q3 · (1) Need and limits:</b>",
+         "ar": "الحاجة للـ <bdi dir=\"ltr\">Firewall</bdi> وحدوده، والـ <bdi dir=\"ltr\">packet filter</bdi> وهجماته — نقطة من السلايدز (مجاتش في امتحان قبل كده). السلايد ده صورة بس، والكلام ده من كتاب <bdi dir=\"ltr\">Stallings</bdi>."
+        },
+        {
+         "en": "Internet access is essential but exposes the network, so a firewall is placed between the premises network and the Internet as a perimeter defence and a single choke point for security and audit.",
+         "ar": "باب واحد للمراقبة."
+        },
+        {
+         "en": "Capabilities: keeps unauthorised users out and blocks vulnerable services, protects against IP spoofing and routing attacks, monitors security events, hosts functions such as NAT and usage logs, and can run IPsec VPNs.",
+         "ar": "خمس قدرات."
+        },
+        {
+         "en": "Limitations: cannot stop attacks that bypass it, may not protect against internal threats, an insecure wireless LAN can be reached from outside, and an infected laptop or USB device can be used inside.",
+         "ar": "دول بييجوا اختيار."
+        },
+        {
+         "en": "<b>Q3 (2) Packet filter:</b>",
+         "ar": "السلايد ده صورة بس، والكلام ده من كتاب <bdi dir=\"ltr\">Stallings</bdi>."
+        },
+        {
+         "en": "Rules are checked in order and the first match decides forward or discard; if none matches a default policy applies (discard is the safer default).",
+         "ar": "زي مسألة الـ <bdi dir=\"ltr\">ACL</bdi>."
+        },
+        {
+         "en": "Strengths: simple, transparent to users and very fast. Weaknesses: no check of application data, limited logging, no advanced user authentication, vulnerable to address spoofing, easy to misconfigure.",
+         "ar": "عشان كده بيتحط معاه <bdi dir=\"ltr\">proxy</bdi>."
+        },
+        {
+         "en": "<b>Q3 (3) Attacks and countermeasures:</b>",
+         "ar": "السلايد ده صورة بس، والكلام ده من كتاب <bdi dir=\"ltr\">Stallings</bdi>."
+        },
+        {
+         "en": "IP address spoofing: discard packets that arrive on the external interface with an internal source address.",
+         "ar": "المصدر الداخلي مايجيش من برا."
+        },
+        {
+         "en": "Source routing attacks: discard all packets that use the source routing option.",
+         "ar": "المهاجم بيحدد المسار بنفسه."
+        },
+        {
+         "en": "Tiny fragment attacks: require the first fragment to hold a minimum amount of the transport header, otherwise discard all its fragments.",
+         "ar": "عشان الـ <bdi dir=\"ltr\">header</bdi> مايتقسمش."
+        },
+        {
+         "en": "<b>Q3 (4) Stateful and personal:</b>",
+         "ar": "سلايدات <bdi dir=\"ltr\">12</bdi> و<bdi dir=\"ltr\">17</bdi>."
+        },
+        {
+         "en": "The connection state table holds the source and destination addresses and ports and the connection state of each open TCP connection; some also track sequence numbers against session hijacking.",
+         "ar": "بيسمح بالرد على <bdi dir=\"ltr\">connection</bdi> مفتوحة بس."
+        },
+        {
+         "en": "A personal firewall controls traffic between a PC and the Internet, in software on the PC or in a home router; its main role is to deny unauthorised remote access, and it may watch outgoing traffic for malware.",
+         "ar": "زي <bdi dir=\"ltr\">Windows Firewall</bdi>."
+        },
+        {
          "en": "<b>MCQ:</b>",
          "ar": "أسئلة الاختيار من الامتحانات اللي فاتت، وجنب كل واحد السنين اللي جه فيها."
         },
@@ -2239,7 +2575,7 @@ window.SUBJECT={
          "ar": "جه مرة: فاينل <bdi dir=\"ltr\">2022</bdi> س<bdi dir=\"ltr\">31</bdi>. سلايد <bdi dir=\"ltr\">21</bdi>."
         }
        ],
-       "cnt": "2 أسئلة مقالي و13 سؤال اختيار",
+       "cnt": "3 أسئلة مقالي و13 سؤال اختيار",
        "lvl": 1
       }
      ]
@@ -2260,7 +2596,7 @@ window.SUBJECT={
        "k": "ex",
        "h": "قبل ما تبدأ",
        "list": [
-        "الوقت <bdi dir=\"ltr\">3</bdi> ساعات، والدرجة <bdi dir=\"ltr\">70</bdi>، بنفس توزيع فاينل <bdi dir=\"ltr\">2025-2026: 25</bdi> و<bdi dir=\"ltr\">6</bdi> و<bdi dir=\"ltr\">8</bdi> و<bdi dir=\"ltr\">4</bdi> و<bdi dir=\"ltr\">4</bdi> و<bdi dir=\"ltr\">4</bdi> و<bdi dir=\"ltr\">7</bdi> و<bdi dir=\"ltr\">4</bdi> و<bdi dir=\"ltr\">8</bdi>.",
+        "الوقت <bdi dir=\"ltr\">3</bdi> ساعات، والدرجة <bdi dir=\"ltr\">70</bdi>، بنفس توزيع فاينل <bdi dir=\"ltr\">2025-2026</bdi>.",
         "الحل تحت كل سؤال مقفول. حل على ورق الأول، وبعدين دوس على كل جزء عشان تكشفه وتصحّح.",
         "بعد ما تخلص، ارجع لصفحة الموضوع اللي غلطت فيه، واقرا «خد بالك» بتاعته."
        ]
@@ -2269,10 +2605,10 @@ window.SUBJECT={
        "k": "ex",
        "h": "توزيع الأسئلة",
        "list": [
-        "السؤال <bdi dir=\"ltr\">1 (25)</bdi>: اختيار من متعدد على كل الشباتر.",
-        "السؤال <bdi dir=\"ltr\">2 (6)</bdi>: الـ <bdi dir=\"ltr\">RSA</bdi> كمهاجم. والسؤال <bdi dir=\"ltr\">3 (8)</bdi>: الـ <bdi dir=\"ltr\">Diffie-Hellman</bdi>.",
-        "السؤال <bdi dir=\"ltr\">4 (4): Encrypt-then-MAC</bdi>. والسؤال <bdi dir=\"ltr\">5 (4)</bdi>: الـ <bdi dir=\"ltr\">Hash</bdi> والـ <bdi dir=\"ltr\">Birthday</bdi>. والسؤال <bdi dir=\"ltr\">6 (4)</bdi>: توقيع مع سرية.",
-        "السؤال <bdi dir=\"ltr\">7 (7)</bdi>: توزيع مفتاح بالـ <bdi dir=\"ltr\">nonces</bdi>. والسؤال <bdi dir=\"ltr\">8 (4)</bdi>: الـ <bdi dir=\"ltr\">SSL</bdi>. والسؤال <bdi dir=\"ltr\">9 (8)</bdi>: الـ <bdi dir=\"ltr\">Screened subnet</bdi>."
+        "السؤال الأول، وعليه <bdi dir=\"ltr\">25</bdi> درجة: اختيار من متعدد على كل الشباتر.",
+        "السؤال التاني على الـ <bdi dir=\"ltr\">RSA</bdi> كمهاجم، وعليه <bdi dir=\"ltr\">6</bdi> درجات. والتالت على الـ <bdi dir=\"ltr\">Diffie-Hellman</bdi>، وعليه <bdi dir=\"ltr\">8</bdi> درجات.",
+        "الرابع على الـ <bdi dir=\"ltr\">Encrypt-then-MAC</bdi>، والخامس على الـ <bdi dir=\"ltr\">Hash</bdi> والـ <bdi dir=\"ltr\">Birthday</bdi>، والسادس على توقيع مع سرية. كل واحد عليه <bdi dir=\"ltr\">4</bdi> درجات.",
+        "السابع على توزيع مفتاح بالـ <bdi dir=\"ltr\">nonces</bdi>، وعليه <bdi dir=\"ltr\">7</bdi> درجات. والتامن على الـ <bdi dir=\"ltr\">SSL</bdi>، وعليه <bdi dir=\"ltr\">4</bdi> درجات. والتاسع على الـ <bdi dir=\"ltr\">Screened subnet</bdi>، وعليه <bdi dir=\"ltr\">8</bdi> درجات."
        ]
       }
      ]
