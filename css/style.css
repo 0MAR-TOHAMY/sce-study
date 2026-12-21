@@ -80,7 +80,7 @@ pre{font-family:"Cascadia Mono",Consolas,ui-monospace,monospace;font-size:.82rem
 .prob .row.on+.row{border-top-color:transparent}
 .row.locked .body{filter:blur(6px);opacity:.5;user-select:none;pointer-events:none}
 .row.locked{cursor:pointer}
-.prob .row.locked::after{content:"دوس أو Space عشان تكشف";position:absolute;inset:0;display:grid;place-items:center;
+.grp-b .row.locked::after{content:"دوس أو Space عشان تكشف";position:absolute;inset:0;display:grid;place-items:center;
   font-size:.78rem;color:var(--mute);direction:rtl}
 /* comparison tables */
 .tbl-b{padding:4px 6px;overflow-x:auto}
@@ -229,7 +229,7 @@ mark.uhl{color:inherit;border-radius:3px;padding:0 1px;cursor:pointer;-webkit-bo
   .panel{display:block!important;overflow:visible;max-height:none;box-shadow:none;margin-bottom:12px}
   .dock,.pop,.hlpop,.tabs{display:none!important}
   .row.locked .body{filter:none;opacity:1}
-  .prob .row.locked::after{display:none}
+  .grp-b .row.locked::after{display:none}
   .side{height:auto}
 }
 

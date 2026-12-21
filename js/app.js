@@ -71,6 +71,8 @@
 
   const HAS_LVL = ALL.some((q) => q.b.lvl);
   const LVL_TXT = { 1: "مستوى 1: لازم تحفظه", 2: "مستوى 2: جه في آخر امتحانين", 3: "مستوى 3: قراءة سريعة" };
+  /* topics with lock: true (the final mock exam) open with the solution hidden, like test mode */
+  const testOn = () => st.test || !!(list[idx] && list[idx].lec.lock);
   const isFinal = (q) => /فاينل/.test((q.b.h || "") + " " + (q.b.cnt || ""));
 
   function buildList() {
@@ -284,10 +286,10 @@
 
   function applyReveal() {
     const steps = document.querySelectorAll("#cIn .row[data-i]");
-    const n = st.test ? revealed : steps.length;
+    const n = testOn() ? revealed : steps.length;
     steps.forEach((el, i) => el.classList.toggle("locked", i >= n));
     document.querySelectorAll("#pL .note").forEach((el) => el.classList.toggle("hidden-note", +el.dataset.i >= n));
-    $("#bReveal").disabled = !st.test || revealed >= steps.length;
+    $("#bReveal").disabled = !testOn() || revealed >= steps.length;
   }
 
   /* ---------------- left panel: explanation as a timeline ---------------- */
@@ -582,7 +584,7 @@
   }
 
   function reveal() {
-    if (!st.test) return;
+    if (!testOn()) return;
     const n = document.querySelectorAll("#cIn .row[data-i]").length;
     if (revealed >= n) return;
     revealed++;
