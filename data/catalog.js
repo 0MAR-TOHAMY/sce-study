@@ -15,7 +15,7 @@ window.CATALOG = {
           t: "الترم الأول", subjects: [
             { id: "arch", code: "ARCH", name: "بنية حاسب", en: "Computer Architecture", exam: "2027-01-02", ready: true, files: ["tables", "explain"] },
             { id: "net", code: "NET", name: "شبكات وبرمجياتها", en: "Computer Networks", exam: "2027-01-04", ready: true, files: ["tables", "explain"] },
-            { id: "comp", code: "COMP", name: "Compiler", en: "", exam: "2027-01-06" },
+            { id: "comp", code: "COMP", name: "Compiler", en: "Compilers (SCE 410)", exam: "2027-01-06", ready: true, files: [] },
             { id: "sec", code: "SEC", name: "Systems and Information Security", en: "Systems and Data Security (SCE 422e)", exam: "2027-01-09", ready: true, files: [] },
             { id: "cad", code: "CAD", name: "تصميم وتصنيع حاسب", en: "Computer Aided Design", exam: "2027-01-11", ready: true, files: [] }
           ]
